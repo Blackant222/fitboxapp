@@ -6,7 +6,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Dumbbell, ScanLine, Utensils, Zap } from "lucide-react";
+import { Dumbbell, ScanLine, Utensils, Zap, Bell, Link as LinkIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 
@@ -55,12 +55,15 @@ export default function DashboardPage() {
         
         <Card className="shadow-soft">
           <CardHeader>
-            <CardTitle>یادآوری مکمل</CardTitle>
+            <CardTitle>یادآوری دارو و مکمل</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
-            <p>ویتامین D: ۸ صبح</p>
+            <p className="text-sm text-muted-foreground">یادآورهای خود را در اپلیکیشن سینا مدیریت کنید.</p>
              <Button variant="link" asChild className="p-0 text-accent">
-              <Link href="/supplements/add">ثبت</Link>
+              <Link href="/supplements">
+                باز کردن اپ سینا 
+                <LinkIcon className="mr-2 h-4 w-4" />
+              </Link>
             </Button>
           </CardContent>
         </Card>
