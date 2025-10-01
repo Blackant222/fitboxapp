@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import {
   Card,
@@ -6,7 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Dumbbell, ScanLine, Utensils, Zap, Bell, Link as LinkIcon } from "lucide-react";
+import { Dumbbell, ScanLine, Utensils, Zap, Link as LinkIcon, Users } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 
@@ -92,7 +93,7 @@ export default function DashboardPage() {
           <Link href="/calorie-tracker/add"><Utensils className="ml-2"/>اضافه کردن غذا</Link>
         </Button>
         <Button asChild className="bg-accent text-accent-foreground h-16">
-          <Link href="/meal-planner/add"><Zap className="ml-2"/>برنامه غذایی</Link>
+          <Link href="/teams"><Users className="ml-2"/>گروه‌ها</Link>
         </Button>
       </div>
     </div>

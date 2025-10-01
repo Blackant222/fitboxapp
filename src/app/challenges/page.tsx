@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -6,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
-import { Award, Star, Flame } from 'lucide-react';
+import { Award, Flame, Users, Star } from 'lucide-react';
 import Confetti from 'react-confetti';
 import Image from 'next/image';
 
@@ -20,10 +21,8 @@ const recommendedChallenges = [
   { id: 'yoga', name: 'چالش یوگا برای آرامش', description: 'انعطاف و آرامش ذهن را بهبود ببخشید.', difficulty: 'آسان', image: 'https://picsum.photos/seed/yoga/400/200' },
 ];
 
-const leaderboard = [
-    { name: 'سارا', progress: 80, avatar: 'https://picsum.photos/seed/sara/40/40' },
-    { name: 'علی', progress: 75, avatar: 'https://picsum.photos/seed/ali/40/40' },
-    { name: 'مریم', progress: 60, avatar: 'https://picsum.photos/seed/maryam/40/40' },
+const groupProgress = [
+    { id: 'friends', name: 'گروه دوستان', progress: 75 },
 ]
 
 export default function FitnessChallengesPage() {
@@ -47,9 +46,16 @@ export default function FitnessChallengesPage() {
     <div className="space-y-6">
       {showConfetti && <Confetti recycle={false} onConfettiComplete={() => setShowConfetti(false)} />}
       <Card className="shadow-soft">
-        <CardHeader>
-          <CardTitle className="text-2xl font-bold text-primary">چالش‌های شما</CardTitle>
-          <CardDescription>علی، آماده‌اید برای یک چالش جدید؟</CardDescription>
+        <CardHeader className="flex-row items-center justify-between">
+          <div>
+            <CardTitle className="text-2xl font-bold text-primary">چالش‌های شما</CardTitle>
+            <CardDescription>علی، آماده‌اید برای یک چالش جدید؟</CardDescription>
+          </div>
+          <Link href="/teams">
+            <Button variant="ghost" size="icon">
+                <Award className="h-6 w-6 text-accent" />
+            </Button>
+          </Link>
         </CardHeader>
         <CardContent>
           <Button asChild className="w-full bg-accent text-accent-foreground">
@@ -116,18 +122,19 @@ export default function FitnessChallengesPage() {
         </div>
         
          <div>
-          <h2 className="text-lg font-bold mb-2">جدول امتیازات</h2>
+          <h2 className="text-lg font-bold mb-2">پیشرفت گروه</h2>
             <Card className="shadow-soft">
                 <CardContent className="p-4 space-y-3">
-                    {leaderboard.map((user, index) => (
-                        <div key={index} className="flex items-center gap-3">
-                            <span className="font-bold text-lg">{index + 1}</span>
-                             <Image src={user.avatar} alt={user.name} width={40} height={40} className="rounded-full shadow-soft" />
+                    {groupProgress.map((group) => (
+                        <div key={group.id} className="flex items-center gap-3">
+                           <Users className="h-8 w-8 text-primary"/>
                             <div className="flex-1">
-                                <p className="font-semibold">{user.name}</p>
-                                <Progress value={user.progress} />
+                                <p className="font-semibold">{group.name}</p>
+                                <Progress value={group.progress} />
                             </div>
-                            <span className="text-sm font-bold text-primary">{user.progress}%</span>
+                            <Button asChild variant="link" className="p-0 text-accent">
+                                <Link href="/teams">مشاهده گروه‌ها</Link>
+                            </Button>
                         </div>
                     ))}
                 </CardContent>
@@ -153,7 +160,7 @@ export default function FitnessChallengesPage() {
             <Link href="/challenges/new">چالش جدید</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/sugar-detox">ترک شکر</Link>
+            <Link href="/teams">گروه‌ها</Link>
           </Button>
            <Button asChild variant="outline">
             <Link href="/challenges/history">تاریخچه چالش‌ها</Link>
