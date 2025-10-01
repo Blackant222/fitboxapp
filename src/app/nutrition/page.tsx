@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -23,21 +24,22 @@ const cardVariants = {
 };
 
 export default function NutritionPage() {
-  const { user, meals, fastingState, fastingStartTime } = useData();
+  const { user, meals, fastingState, fastingStartTime, recipes } = useData();
   const [fastingTimeLeft, setFastingTimeLeft] = useState('۰۰:۰۰:۰۰');
 
   const consumedCalories = meals
     .filter(meal => new Date(meal.date).toDateString() === new Date().toDateString())
     .reduce((total, meal) => total + meal.calories, 0);
   
-  const calorieGoal = 2000; // This should come from user profile
-  const calorieProgress = (consumedCalories / calorieGoal) * 100;
+  const calorieGoal = user.calorieGoal || 2000;
+  const calorieProgress = calorieGoal > 0 ? (consumedCalories / calorieGoal) * 100 : 0;
   
   useEffect(() => {
+    let interval: NodeJS.Timeout | undefined;
     if (fastingState === 'fasting' && fastingStartTime) {
-      const interval = setInterval(() => {
-        // Assuming a 16-hour fast for this display
-        const endTime = fastingStartTime + 16 * 60 * 60 * 1000;
+      const FAST_DURATION = 16 * 60 * 60 * 1000; // Assuming 16h for display
+      const updateTimer = () => {
+        const endTime = fastingStartTime + FAST_DURATION;
         const remaining = endTime - Date.now();
         if (remaining > 0) {
           const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
@@ -46,33 +48,37 @@ export default function NutritionPage() {
           setFastingTimeLeft(`${hours}:${minutes}:${seconds}`);
         } else {
           setFastingTimeLeft('۰۰:۰۰:۰۰');
+          setFastingState('eating');
         }
-      }, 1000);
-      return () => clearInterval(interval);
+      };
+      updateTimer();
+      interval = setInterval(updateTimer, 1000);
     } else {
       setFastingTimeLeft('۰۰:۰۰:۰۰');
     }
+    return () => clearInterval(interval);
   }, [fastingState, fastingStartTime]);
 
+  const latestRecipe = recipes[recipes.length - 1];
+  const lastScan = meals.find(m => m.photoUrl?.startsWith('data:image'));
 
   const nutritionFeatures = [
-    // Calorie tracker is special
     {
       href: '/meal-planner',
       title: 'برنامه‌ریز غذا',
-      description: 'شام امشب: سالاد مرغ',
+      description: latestRecipe ? `آخرین دستور: ${latestRecipe.name}` : 'دستورپخت‌های خود را مدیریت کنید',
       icon: ChefHat
     },
     {
       href: '/fasting',
       title: 'ردیاب روزه',
-      description: `ناشتا: ${fastingTimeLeft} باقی‌مانده`,
+      description: fastingState === 'fasting' ? `ناشتا: ${fastingTimeLeft} باقی‌مانده` : 'برای شروع تایمر را بزنید',
       icon: Timer
     },
     {
       href: '/scanner',
       title: 'اسکنر محصول',
-      description: 'آخرین اسکن: شیر, ۱۲۰ کالری',
+      description: lastScan ? `آخرین اسکن: ${lastScan.calories} کالری` : 'اطلاعات محصولات را اسکن کنید',
       icon: ScanLine
     },
   ];
@@ -102,40 +108,41 @@ export default function NutritionPage() {
       </motion.div>
       
       <div className="space-y-4">
-        <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={cardVariants}
-            custom={1}
-            className="glassmorphic border-l-4 border-primary rounded-xl p-4 flex items-center justify-between"
-        >
-            <div className='space-y-2'>
-                <CardTitle className='text-lg'>شمارنده کالری</CardTitle>
-                <p className='text-2xl font-bold text-accent'>{consumedCalories}<span className='text-sm text-muted-foreground'>/{calorieGoal} kcal</span></p>
-            </div>
-             <div className="relative h-20 w-20">
-                <svg className="h-full w-full" viewBox="0 0 36 36">
-                    <path
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                    fill="none"
-                    className="stroke-current text-muted/30"
-                    strokeWidth="3"
-                    />
-                    <motion.path
-                    className="stroke-current text-accent"
-                    strokeWidth="3"
-                    strokeDasharray={`${calorieProgress}, 100`}
-                    strokeLinecap="round"
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                    fill="none"
-                    initial={{ strokeDasharray: "0, 100" }}
-                    animate={{ strokeDasharray: `${calorieProgress}, 100` }}
-                    transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
-                    />
-                </svg>
-             </div>
-        </motion.div>
-
+        <Link href="/calorie-tracker/history">
+            <motion.div
+                initial="hidden"
+                animate="visible"
+                variants={cardVariants}
+                custom={1}
+                className="glassmorphic border-l-4 border-primary rounded-xl p-4 flex items-center justify-between"
+            >
+                <div className='space-y-2'>
+                    <CardTitle className='text-lg'>شمارنده کالری</CardTitle>
+                    <p className='text-2xl font-bold text-accent'>{consumedCalories}<span className='text-sm text-muted-foreground'>/{calorieGoal} kcal</span></p>
+                </div>
+                 <div className="relative h-20 w-20">
+                    <svg className="h-full w-full" viewBox="0 0 36 36">
+                        <path
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                        fill="none"
+                        className="stroke-current text-muted/30"
+                        strokeWidth="3"
+                        />
+                        <motion.path
+                        className="stroke-current text-accent"
+                        strokeWidth="3"
+                        strokeDasharray={`${calorieProgress}, 100`}
+                        strokeLinecap="round"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                        fill="none"
+                        initial={{ strokeDasharray: "0, 100" }}
+                        animate={{ strokeDasharray: `${calorieProgress}, 100` }}
+                        transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+                        />
+                    </svg>
+                 </div>
+            </motion.div>
+        </Link>
         {nutritionFeatures.map((feature, i) => (
           <Link href={feature.href} key={feature.href} className="block">
             <motion.div 

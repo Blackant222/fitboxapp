@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from "recharts";
@@ -15,19 +16,11 @@ import {
 import Image from "next/image";
 import { motion } from 'framer-motion';
 import { useData } from "@/hooks/use-data";
-
-const mockProgress = [
-  { date: "فروردین", volume: 2000 },
-  { date: "اردیبهشت", volume: 2200 },
-  { date: "خرداد", volume: 2500 },
-  { date: "تیر", volume: 2400 },
-  { date: "مرداد", volume: 2800 },
-  { date: "شهریور", volume: 3000 },
-];
+import { useMemo } from "react";
 
 const chartConfig = {
   volume: {
-    label: "حجم تمرین",
+    label: "حجم تمرین (kg)",
     color: "hsl(var(--secondary))",
   },
 };
@@ -48,6 +41,36 @@ const cardVariants = {
 
 export default function StrengthTrainingPage() {
   const { user, workouts } = useData();
+
+  const workoutProgress = useMemo(() => {
+    const monthNames = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+    const monthlyData: Record<string, number> = {};
+
+    workouts.forEach(workout => {
+        const date = new Date(workout.date);
+        const monthName = monthNames[date.getMonth()];
+        if (!monthlyData[monthName]) {
+            monthlyData[monthName] = 0;
+        }
+
+        const parts = workout.details.split(',');
+        const weightPart = parts.find(p => p.includes('kg'));
+        if (weightPart) {
+            const weight = parseFloat(weightPart.replace('kg', '').trim());
+            const setsReps = parts[0].split('x');
+            const sets = parseInt(setsReps[0].trim());
+            const reps = parseInt(setsReps[1].trim());
+            monthlyData[monthName] += (sets * reps * weight);
+        }
+    });
+
+    return monthNames.map(month => ({
+        date: month,
+        volume: monthlyData[month] || 0,
+    }));
+
+  }, [workouts]);
+
 
   return (
     <div className="space-y-6">
@@ -76,7 +99,7 @@ export default function StrengthTrainingPage() {
                     <AccordionItem value="recent-workouts">
                         <AccordionTrigger>نمایش تمرینات</AccordionTrigger>
                         <AccordionContent>
-                          {workouts.length > 0 ? workouts.map(workout => (
+                          {workouts.length > 0 ? workouts.sort((a,b) => new Date(b.date).getTime() - new Date(a.date).getTime()).map(workout => (
                             <Link href={`/workouts/${workout.id}`} key={workout.id} className="block my-2">
                                 <Card className="glassmorphic hover:bg-primary/10 transition-colors duration-300">
                                 <CardContent className="p-4 flex items-center gap-4">
@@ -103,10 +126,10 @@ export default function StrengthTrainingPage() {
               </CardHeader>
               <CardContent>
                 <ChartContainer config={chartConfig} className="h-[200px] w-full">
-                  <BarChart accessibilityLayer data={mockProgress}>
+                  <BarChart accessibilityLayer data={workoutProgress}>
                     <CartesianGrid vertical={false} />
-                    <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} />
-                    <YAxis tickLine={false} axisLine={false} />
+                    <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tick={{ fontSize: 10 }} />
+                    <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 10 }}/>
                     <ChartTooltip cursor={false} content={<ChartTooltipContent className="glassmorphic" />} />
                     <Bar dataKey="volume" fill="var(--color-volume)" radius={8} />
                   </BarChart>

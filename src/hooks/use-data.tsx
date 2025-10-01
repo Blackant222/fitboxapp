@@ -19,6 +19,7 @@ export interface User {
   bmr: number;
   calorieGoal: number;
   onboarded: boolean;
+  teams: { id: string; name: string; progress: number }[];
 }
 
 export interface Meal {
@@ -127,6 +128,7 @@ const defaultInitialState: AppData = {
     bmr: 0,
     calorieGoal: 0,
     onboarded: false,
+    teams: [],
   },
   meals: [],
   recipes: [],
@@ -160,7 +162,6 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
             ...defaultInitialState,
             ...parsedData,
             user: { ...defaultInitialState.user, ...parsedData.user },
-            // Make sure arrays are not undefined
             challenges: parsedData.challenges || [],
             meals: parsedData.meals || [],
             workouts: parsedData.workouts || [],
@@ -258,7 +259,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     // The redirect will happen in the component that calls this
   }
 
-  const value = {
+  const value: DataContextType = {
     ...data,
     updateUser,
     addMeal,
