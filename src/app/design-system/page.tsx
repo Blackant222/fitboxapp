@@ -73,7 +73,7 @@ export default function DesignSystemPage() {
       </div>
 
       {/* Colors Section */}
-      <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+      <Card className="glassmorphic">
         <CardHeader>
           <CardTitle>رنگ‌ها</CardTitle>
         </CardHeader>
@@ -91,7 +91,7 @@ export default function DesignSystemPage() {
       </Card>
       
       {/* Typography Section */}
-      <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+      <Card className="glassmorphic">
         <CardHeader>
           <CardTitle>تایپوگرافی (فونت وزیر)</CardTitle>
         </CardHeader>
@@ -116,7 +116,7 @@ export default function DesignSystemPage() {
       </Card>
 
        {/* Icons Section */}
-      <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+      <Card className="glassmorphic">
         <CardHeader>
           <CardTitle>آیکن‌ها</CardTitle>
         </CardHeader>
@@ -176,11 +176,11 @@ export default function DesignSystemPage() {
                 <AccordionTrigger>Card</AccordionTrigger>
                 <AccordionContent>
                      <p className='text-sm text-muted-foreground mb-4'>کارت با استایل Glassmorphic</p>
-                    <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+                    <Card className="glassmorphic">
                         <CardHeader><CardTitle>عنوان کارت</CardTitle></CardHeader>
                         <CardContent><p>این محتوای داخل کارت است.</p></CardContent>
                     </Card>
-                     <CodeBlock code={`<Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+                     <CodeBlock code={`<Card className="glassmorphic">
   <CardHeader><CardTitle>عنوان</CardTitle></CardHeader>
   <CardContent><p>محتوا</p></CardContent>
 </Card>`} />
@@ -196,24 +196,24 @@ export default function DesignSystemPage() {
                      <p className='text-sm text-muted-foreground mb-4'>دکمه‌ها با استایل مدرن</p>
                     <div className='space-y-4'>
                         <div className="flex gap-4 items-center">
-                            <Button>دکمه اصلی</Button>
+                            <Button className="glassmorphic">دکمه اصلی</Button>
                             <p className='text-xs font-mono'>variant="default" (primary color)</p>
                         </div>
                          <div className="flex gap-4 items-center">
-                            <Button variant="secondary">دکمه ثانویه</Button>
+                            <Button variant="secondary" className="glassmorphic">دکمه ثانویه</Button>
                              <p className='text-xs font-mono'>variant="secondary"</p>
                         </div>
                          <div className="flex gap-4 items-center">
-                            <Button variant="destructive">دکمه خطر</Button>
+                            <Button variant="destructive" className="glassmorphic">دکمه خطر</Button>
                             <p className='text-xs font-mono'>variant="destructive"</p>
                         </div>
                          <div className="flex gap-4 items-center">
-                            <Button variant="ghost">دکمه Ghost</Button>
+                            <Button variant="ghost" className="glassmorphic">دکمه Ghost</Button>
                             <p className='text-xs font-mono'>variant="ghost"</p>
                         </div>
                     </div>
-                     <CodeBlock code={`<Button>Click Me</Button>
-<Button variant="secondary">Secondary</Button>`} />
+                     <CodeBlock code={`<Button className="glassmorphic">Click Me</Button>
+<Button variant="secondary" className="glassmorphic">Secondary</Button>`} />
                 </AccordionContent>
             </AccordionItem>
         </Accordion>
@@ -226,7 +226,7 @@ export default function DesignSystemPage() {
                     <div className="space-y-6">
                         <div>
                              <Label htmlFor="text-input">ورودی متن</Label>
-                             <Input id="text-input" placeholder="مثال..." className="bg-glass"/>
+                             <Input id="text-input" placeholder="مثال..." className="bg-background/20"/>
                         </div>
                          <div>
                              <Label>گروه رادیویی</Label>
@@ -248,7 +248,7 @@ export default function DesignSystemPage() {
                             </div>
                         </div>
                     </div>
-                     <CodeBlock code={`<Input placeholder="Text" className="bg-glass"/>
+                     <CodeBlock code={`<Input placeholder="Text" className="bg-background/20"/>
 <RadioGroup>...</RadioGroup>
 <Checkbox />`} />
                 </AccordionContent>
@@ -261,7 +261,7 @@ export default function DesignSystemPage() {
                 <AccordionTrigger>Toggles & Modals</AccordionTrigger>
                 <AccordionContent>
                     <div className='space-y-6'>
-                        <div className="flex items-center justify-between rounded-lg border p-4 shadow-glass bg-glass/80 backdrop-blur-2xl">
+                        <div className="flex items-center justify-between rounded-lg border p-4 glassmorphic">
                             <Label htmlFor="airplane-mode">حالت هواپیما</Label>
                             <Switch id="airplane-mode" />
                         </div>
@@ -269,9 +269,9 @@ export default function DesignSystemPage() {
                         <div className="flex gap-4">
                             <Dialog>
                                 <DialogTrigger asChild>
-                                    <Button variant="outline">باز کردن دیالوگ</Button>
+                                    <Button variant="outline" className="glassmorphic">باز کردن دیالوگ</Button>
                                 </DialogTrigger>
-                                <DialogContent className="bg-glass/80 backdrop-blur-2xl">
+                                <DialogContent className="glassmorphic">
                                     <DialogHeader>
                                     <DialogTitle>آیا مطمئن هستید؟</DialogTitle>
                                     <DialogDescription>
@@ -282,9 +282,9 @@ export default function DesignSystemPage() {
                             </Dialog>
                              <AlertDialog>
                                 <AlertDialogTrigger asChild>
-                                    <Button variant="destructive">نمایش آلرت</Button>
+                                    <Button variant="destructive" className="glassmorphic">نمایش آلرت</Button>
                                 </AlertDialogTrigger>
-                                <AlertDialogContent className="bg-glass/80 backdrop-blur-2xl">
+                                <AlertDialogContent className="glassmorphic">
                                     <AlertDialogHeader>
                                     <AlertDialogTitle>هشدار</AlertDialogTitle>
                                     <AlertDialogDescription>
@@ -339,7 +339,7 @@ export default function DesignSystemPage() {
       </div>
 
        {/* Modes Section */}
-      <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+      <Card className="glassmorphic">
         <CardHeader>
           <CardTitle>حالت‌ها (Light/Dark)</CardTitle>
         </CardHeader>
