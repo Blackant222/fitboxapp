@@ -29,10 +29,10 @@ export default function SignupPage() {
             <div className="flex items-center space-x-2 space-x-reverse">
                 <Checkbox id="terms" />
                 <Label htmlFor="terms" className="text-xs">
-                    با <Link href="/terms" className="text-accent underline">شرایط خدمات</Link> و <Link href="/privacy" className="text-accent underline">سیاست حفظ حریم خصوصی</Link> موافقم.
+                    با <Link href="/terms" className="text-secondary underline">شرایط خدمات</Link> و <Link href="/privacy" className="text-secondary underline">سیاست حفظ حریم خصوصی</Link> موافقم.
                 </Label>
             </div>
-            <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">ثبت‌نام</Button>
+            <Button className="w-full">ثبت‌نام</Button>
             <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t" />

@@ -27,8 +27,8 @@ export default function ForgotPasswordPage() {
               className="shadow-soft-inset text-center"
               dir="ltr"
             />
-            <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">ارسال کد</Button>
-            <Button variant="link" asChild className="w-full text-accent">
+            <Button className="w-full">ارسال کد</Button>
+            <Button variant="link" asChild className="w-full text-secondary">
                 <Link href="/login" className="flex items-center justify-center gap-1">
                      بازگشت به صفحه ورود
                     <ChevronLeft className="h-4 w-4" />

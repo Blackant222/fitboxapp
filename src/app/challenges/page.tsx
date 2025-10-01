@@ -53,12 +53,12 @@ export default function FitnessChallengesPage() {
           </div>
           <Link href="/teams">
             <Button variant="ghost" size="icon">
-                <Award className="h-6 w-6 text-accent" />
+                <Award className="h-6 w-6 text-secondary" />
             </Button>
           </Link>
         </CardHeader>
         <CardContent>
-          <Button asChild className="w-full bg-accent text-accent-foreground">
+          <Button asChild className="w-full">
             <Link href="/challenges/new">شروع چالش جدید</Link>
           </Button>
         </CardContent>
@@ -81,9 +81,9 @@ export default function FitnessChallengesPage() {
                   <CardDescription>{challenge.description}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <Progress value={challenge.progress} />
+                  <Progress value={challenge.progress} className="[&>div]:bg-accent" />
                   <div className='flex gap-2'>
-                    <Button onClick={handleTaskComplete} size="sm" className="flex-1 bg-accent text-accent-foreground">
+                    <Button onClick={handleTaskComplete} size="sm" className="flex-1">
                       انجام شد: {challenge.dailyTask}
                     </Button>
                      <Button size="sm" variant="outline" asChild className="flex-1">
@@ -112,7 +112,7 @@ export default function FitnessChallengesPage() {
                         <CardDescription>{challenge.description}</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <Button asChild className="w-full bg-accent text-accent-foreground">
+                        <Button asChild className="w-full">
                             <Link href={`/challenges/${challenge.id}`}>شروع</Link>
                         </Button>
                     </CardContent>
@@ -130,9 +130,9 @@ export default function FitnessChallengesPage() {
                            <Users className="h-8 w-8 text-primary"/>
                             <div className="flex-1">
                                 <p className="font-semibold">{group.name}</p>
-                                <Progress value={group.progress} />
+                                <Progress value={group.progress} className="[&>div]:bg-accent"/>
                             </div>
-                            <Button asChild variant="link" className="p-0 text-accent">
+                            <Button asChild variant="link" className="p-0 text-secondary">
                                 <Link href="/teams">مشاهده گروه‌ها</Link>
                             </Button>
                         </div>
@@ -145,7 +145,7 @@ export default function FitnessChallengesPage() {
             <h2 className="text-lg font-bold mb-2">نکته انگیزشی</h2>
             <Card className="shadow-soft bg-primary/10 border-primary/20">
                 <CardContent className="p-4 flex items-center gap-3">
-                    <Flame className="h-8 w-8 text-primary" />
+                    <Flame className="h-8 w-8 text-accent" />
                     <p className="text-primary font-semibold">۵ روز مداومت عالیه! ادامه بدید تا به هدف برسید!</p>
                 </CardContent>
             </Card>

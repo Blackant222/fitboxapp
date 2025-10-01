@@ -7,7 +7,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
-    <header className="fixed top-0 w-full max-w-md mx-auto h-16 bg-background/80 backdrop-blur-sm border-b flex items-center justify-between px-4 z-50 left-1/2 -translate-x-1/2">
+    <header className="fixed top-0 w-full max-w-md mx-auto h-16 bg-card/80 backdrop-blur-sm border-b flex items-center justify-between px-4 z-50 left-1/2 -translate-x-1/2">
        <Link href="/" className="flex items-center gap-2">
         <Icons.logo className="h-8 w-8 text-primary" />
         <h1 className="text-xl font-bold text-primary">فیت‌باکس</h1>

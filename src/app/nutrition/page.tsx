@@ -53,7 +53,7 @@ export default function NutritionPage() {
                 </div>
               </CardHeader>
               <CardContent>
-                 <Button variant="link" className="p-0 text-accent">مشاهده</Button>
+                 <Button variant="link" className="p-0 text-secondary">مشاهده</Button>
               </CardContent>
             </Card>
           </Link>

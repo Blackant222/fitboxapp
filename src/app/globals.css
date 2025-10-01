@@ -4,65 +4,65 @@
 
 @layer base {
   :root {
-    --background: 220 20% 96%; /* Light Gray */
-    --foreground: 240 10% 3.9%;
+    --background: 220 14% 96%; /* #F3F4F6 */
+    --foreground: 222 21% 16%; /* #1F2937 */
     
-    --card: 220 20% 98%;
-    --card-foreground: 240 10% 3.9%;
+    --card: 220 14% 97%;
+    --card-foreground: 222 21% 16%;
     
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    --popover-foreground: 222 21% 16%;
     
-    --primary: 244 100% 80%; /* Soft Purple */
-    --primary-foreground: 240 5.9% 10%;
+    --primary: 258 90% 76%; /* #A78BFA */
+    --primary-foreground: 222 21% 16%;
     
-    --secondary: 220 20% 91%;
-    --secondary-foreground: 240 5.9% 10%;
+    --secondary: 217 96% 77%; /* #93C5FD */
+    --secondary-foreground: 222 21% 16%;
     
-    --muted: 220 20% 85%;
-    --muted-foreground: 240 3.8% 46.1%;
+    --muted: 220 13% 91%;
+    --muted-foreground: 220 9% 46%;
     
-    --accent: 206 58% 66%; /* Light Blue */
-    --accent-foreground: 240 5.9% 10%;
+    --accent: 0 91% 81%; /* #FCA5A5 */
+    --accent-foreground: 222 21% 16%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 206 58% 66%;
+    --ring: 258 90% 76%;
 
     --radius: 0.75rem; /* rounded-xl */
   }
 
   .dark {
-    --background: 222 47% 11%; /* Dark Blue */
-    --foreground: 210 40% 98%;
+    --background: 222 39% 19%; /* #1F2A44 */
+    --foreground: 220 14% 86%; /* #D1D5DB */
     
-    --card: 222 47% 14%;
-    --card-foreground: 210 40% 98%;
+    --card: 222 39% 22%;
+    --card-foreground: 220 14% 86%;
 
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 222 39% 19%;
+    --popover-foreground: 220 14% 86%;
 
-    --primary: 244 100% 80%; /* Soft Purple */
-    --primary-foreground: 240 5.9% 10%;
+    --primary: 258 90% 76%; /* #A78BFA */
+    --primary-foreground: 222 21% 16%;
 
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 217 96% 77%; /* #93C5FD */
+    --secondary-foreground: 222 21% 16%;
     
-    --muted: 217 33% 22%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 222 39% 25%;
+    --muted-foreground: 220 14% 65%;
 
-    --accent: 206 58% 66%; /* Light Blue */
-    --accent-foreground: 240 5.9% 10%;
+    --accent: 0 91% 81%; /* #FCA5A5 */
+    --accent-foreground: 222 21% 16%;
 
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 91% 81%;
+    --destructive-foreground: 222 21% 16%;
     
-    --border: 217 33% 25%;
-    --input: 217 33% 25%;
-    --ring: 206 58% 66%;
+    --border: 222 39% 25%;
+    --input: 222 39% 25%;
+    --ring: 258 90% 76%;
   }
 }
 
@@ -78,16 +78,16 @@
 
 @layer components {
   .shadow-soft {
-    box-shadow: 6px 6px 12px hsl(var(--background) / 0.6), -6px -6px 12px rgba(255, 255, 255, 0.6);
+    box-shadow: 6px 6px 12px hsl(220 13% 85%), -6px -6px 12px #FFFFFF;
   }
   .dark .shadow-soft {
-     box-shadow: 8px 8px 16px hsl(var(--background)), -8px -8px 16px hsl(var(--card) / 0.9);
+     box-shadow: 8px 8px 16px hsl(222 39% 15%), -8px -8px 16px hsl(222 39% 22%);
   }
 
   .shadow-soft-inset {
-    box-shadow: inset 4px 4px 8px hsl(var(--muted) / 0.7), inset -4px -4px 8px rgba(255, 255, 255, 0.7);
+    box-shadow: inset 4px 4px 8px hsl(220 13% 85%), inset -4px -4px 8px #FFFFFF;
   }
    .dark .shadow-soft-inset {
-    box-shadow: inset 4px 4px 8px hsl(var(--background)), inset -4px -4px 8px hsl(var(--card) / 0.8);
+    box-shadow: inset 4px 4px 8px hsl(222 39% 15%), inset -4px -4px 8px hsl(222 39% 22%);
   }
 }

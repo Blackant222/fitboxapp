@@ -26,13 +26,13 @@ export default function ChallengeDetailPage({ params }: { params: { id: string }
                 <CardTitle>{challengeDetails.name}</CardTitle>
                 <Link href={`/challenges/${params.id}/share`}>
                     <Button variant="ghost" size="icon">
-                        <Share2 className="h-5 w-5 text-accent"/>
+                        <Share2 className="h-5 w-5 text-secondary"/>
                     </Button>
                 </Link>
             </div>
           <div className="pt-2">
-            <div className="relative h-2 w-full overflow-hidden rounded-full bg-secondary shadow-soft-inset">
-              <div className="h-full bg-primary transition-all" style={{ width: `${progressPercentage}%` }} />
+            <div className="relative h-2 w-full overflow-hidden rounded-full bg-muted shadow-soft-inset">
+              <div className="h-full bg-accent transition-all" style={{ width: `${progressPercentage}%` }} />
             </div>
             <p className="text-sm text-muted-foreground mt-1 text-left">
               روز {challengeDetails.progress} از ۳۰ ({Math.round(progressPercentage)}٪)
@@ -46,7 +46,7 @@ export default function ChallengeDetailPage({ params }: { params: { id: string }
           </div>
           <Button 
             size="lg" 
-            className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+            className="w-full"
             onClick={() => setIsCompleted(true)}
             disabled={isCompleted}
           >

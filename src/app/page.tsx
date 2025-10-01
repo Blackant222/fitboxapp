@@ -36,7 +36,7 @@ export default function DashboardPage() {
           <CardContent className="space-y-2">
             <p className="text-sm text-muted-foreground">روز ۵ از ۳۰</p>
             <Progress value={16} />
-            <Button variant="link" asChild className="p-0 text-accent">
+            <Button variant="link" asChild className="p-0 text-secondary">
               <Link href="/challenges/plank">مشاهده</Link>
             </Button>
           </CardContent>
@@ -48,7 +48,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             <p className="text-lg font-bold">ناشتا: ۲ ساعت باقی‌مانده</p>
-             <Button variant="link" asChild className="p-0 text-accent">
+             <Button variant="link" asChild className="p-0 text-secondary">
               <Link href="/fasting">جزئیات</Link>
             </Button>
           </CardContent>
@@ -60,7 +60,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             <p className="text-sm text-muted-foreground">یادآورهای خود را در اپلیکیشن سینا مدیریت کنید.</p>
-             <Button variant="link" asChild className="p-0 text-accent">
+             <Button variant="link" asChild className="p-0 text-secondary">
               <Link href="/supplements">
                 باز کردن اپ سینا 
                 <LinkIcon className="mr-2 h-4 w-4" />
@@ -75,7 +75,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             <p>پرس سینه, ۱۴۰۳/۰۴/۲۲, ۳ ست ۱۰ تکرار</p>
-             <Button variant="link" asChild className="p-0 text-accent">
+             <Button variant="link" asChild className="p-0 text-secondary">
               <Link href="/workouts/1">مشاهده</Link>
             </Button>
           </CardContent>
@@ -83,16 +83,16 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <Button asChild className="bg-accent text-accent-foreground h-16">
+        <Button asChild className="bg-primary text-primary-foreground h-16">
           <Link href="/workouts/new"><Dumbbell className="ml-2"/>ثبت تمرین</Link>
         </Button>
-        <Button asChild className="bg-accent text-accent-foreground h-16">
+        <Button asChild className="bg-primary text-primary-foreground h-16">
           <Link href="/scanner/new"><ScanLine className="ml-2"/>اسکن محصول</Link>
         </Button>
-        <Button asChild className="bg-accent text-accent-foreground h-16">
+        <Button asChild className="bg-primary text-primary-foreground h-16">
           <Link href="/calorie-tracker/add"><Utensils className="ml-2"/>اضافه کردن غذا</Link>
         </Button>
-        <Button asChild className="bg-accent text-accent-foreground h-16">
+        <Button asChild className="bg-primary text-primary-foreground h-16">
           <Link href="/teams"><Users className="ml-2"/>گروه‌ها</Link>
         </Button>
       </div>

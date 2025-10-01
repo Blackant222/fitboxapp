@@ -32,9 +32,9 @@ export default function LoginPage() {
                 className="shadow-soft-inset text-center"
                 dir="ltr"
               />
-             <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">ورود</Button>
+             <Button className="w-full">ورود</Button>
              <div className="text-center text-sm">
-                <Link href="/forgot-password" prefetch={false} className="text-accent hover:underline">
+                <Link href="/forgot-password" prefetch={false} className="text-secondary hover:underline">
                     رمز عبور خود را فراموش کرده‌اید؟
                 </Link>
              </div>

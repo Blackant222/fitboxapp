@@ -36,7 +36,7 @@ export default function StrengthTrainingPage() {
           <CardTitle className="text-primary">تمرینات قدرتی</CardTitle>
         </CardHeader>
         <CardContent>
-          <Button asChild className="w-full bg-accent text-accent-foreground">
+          <Button asChild className="w-full">
             <Link href="/workouts/new">ثبت تمرین جدید</Link>
           </Button>
         </CardContent>
@@ -64,7 +64,7 @@ export default function StrengthTrainingPage() {
         <Card className="shadow-soft">
           <CardHeader>
             <CardTitle>پیشرفت حجم کل</CardTitle>
-             <Button variant="link" asChild className="p-0 h-auto text-accent text-sm">
+             <Button variant="link" asChild className="p-0 h-auto text-secondary text-sm">
                 <Link href="/workouts/history">مشاهده تاریخچه</Link>
             </Button>
           </CardHeader>
@@ -87,7 +87,7 @@ export default function StrengthTrainingPage() {
             <CardDescription>تمرینات کوتاه ۱-۵ دقیقه‌ای برای رفع خستگی در محیط کار.</CardDescription>
           </CardHeader>
           <CardContent>
-            <Button asChild className="w-full bg-accent text-accent-foreground">
+            <Button asChild className="w-full">
                 <Link href="/office-workout">شروع</Link>
             </Button>
           </CardContent>

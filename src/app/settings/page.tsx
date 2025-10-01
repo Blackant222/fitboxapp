@@ -28,7 +28,7 @@ export default function SettingsPage() {
                 <CardDescription>علی حسینی - ali@example.com</CardDescription>
             </CardHeader>
             <CardContent>
-                <Button asChild variant="link" className="p-0 text-accent">
+                <Button asChild variant="link" className="p-0 text-secondary">
                     <Link href="/settings/profile">ویرایش پروفایل</Link>
                 </Button>
             </CardContent>
@@ -39,7 +39,7 @@ export default function SettingsPage() {
                 <CardDescription>نوتیفیکیشن‌های روزه: روشن</CardDescription>
             </CardHeader>
             <CardContent>
-                 <Button asChild variant="link" className="p-0 text-accent">
+                 <Button asChild variant="link" className="p-0 text-secondary">
                     <Link href="/settings/notifications">مدیریت نوتیفیکیشن‌ها</Link>
                 </Button>
             </CardContent>

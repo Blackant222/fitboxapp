@@ -42,7 +42,7 @@ import { Spinner } from '@/components/Spinner';
 
 function CodeBlock({ code }: { code: string }) {
   return (
-    <pre className="mt-4 p-4 bg-secondary rounded-lg shadow-soft-inset text-xs overflow-x-auto">
+    <pre className="mt-4 p-4 bg-muted rounded-lg shadow-soft-inset text-xs overflow-x-auto">
       <code>{code}</code>
     </pre>
   );
@@ -56,8 +56,9 @@ export default function DesignSystemPage() {
 //   }
 
   const colors = [
-    { name: 'Primary', class: 'bg-primary', description: 'Used for logos and key highlights.' },
-    { name: 'Accent', class: 'bg-accent', description: 'Used for CTAs, links, and active states.' },
+    { name: 'Primary', class: 'bg-primary', description: 'Brand logo, primary buttons, active states.' },
+    { name: 'Secondary', class: 'bg-secondary', description: 'Secondary buttons, icons, links.' },
+    { name: 'Accent', class: 'bg-accent', description: 'Progress bars, badges, highlights.' },
     { name: 'Background', class: 'bg-background border', description: 'Main app background.' },
     { name: 'Foreground', class: 'bg-foreground', description: 'Default text color.' },
     { name: 'Card', class: 'bg-card border', description: 'Background for card components.' },
@@ -195,8 +196,8 @@ export default function DesignSystemPage() {
                      <p className='text-sm text-muted-foreground mb-4'>دکمه‌ها با استایل Neumorphic</p>
                     <div className='space-y-4'>
                         <div className="flex gap-4 items-center">
-                            <Button className="bg-accent text-accent-foreground">دکمه اصلی</Button>
-                            <p className='text-xs font-mono'>variant="default" (accent color)</p>
+                            <Button>دکمه اصلی</Button>
+                            <p className='text-xs font-mono'>variant="default" (primary color)</p>
                         </div>
                          <div className="flex gap-4 items-center">
                             <Button variant="secondary">دکمه ثانویه</Button>
@@ -211,7 +212,7 @@ export default function DesignSystemPage() {
                             <p className='text-xs font-mono'>variant="ghost"</p>
                         </div>
                     </div>
-                     <CodeBlock code={`<Button className="bg-accent text-accent-foreground">Click Me</Button>
+                     <CodeBlock code={`<Button>Click Me</Button>
 <Button variant="secondary">Secondary</Button>`} />
                 </AccordionContent>
             </AccordionItem>
@@ -356,5 +357,3 @@ export default function DesignSystemPage() {
     </div>
   );
 }
-
-    
