@@ -8,10 +8,16 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     return (
     <div className="space-y-6">
@@ -67,11 +73,13 @@ export default function SettingsPage() {
             <CardContent>
                  <div className="flex items-center justify-between">
                     <Label htmlFor="dark-mode-toggle">حالت تیره</Label>
-                    <Switch 
-                        id="dark-mode-toggle"
-                        checked={theme === 'dark'}
-                        onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
-                    />
+                    {mounted && (
+                      <Switch 
+                          id="dark-mode-toggle"
+                          checked={theme === 'dark'}
+                          onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
+                      />
+                    )}
                 </div>
             </CardContent>
         </Card>
