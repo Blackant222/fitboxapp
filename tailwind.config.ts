@@ -62,7 +62,7 @@ const config: Config = {
         headline: ['Vazirmatn', 'sans-serif'],
       },
       boxShadow: {
-        glass: 'var(--shadow-glass)',
+        glass: '0 8px 40px rgba(0, 0, 0, 0.15), 0 0 10px rgba(124, 58, 237, 0.1)',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(circle, var(--tw-gradient-stops))',

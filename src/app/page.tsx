@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   Card,
@@ -7,7 +6,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Dumbbell, ScanLine, Utensils, Zap, Link as LinkIcon, Users } from "lucide-react";
+import { Dumbbell, ScanLine, Utensils, Link as LinkIcon, Users } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 
@@ -15,7 +14,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+      <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
         <CardContent className="p-4 flex items-center gap-4">
           <Avatar className="h-16 w-16">
             <AvatarImage src="https://picsum.photos/seed/user/100/100" />
@@ -29,7 +28,7 @@ export default function DashboardPage() {
       </Card>
 
       <div className="space-y-6">
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
           <CardHeader>
             <CardTitle>چالش فعال: چالش پلانک</CardTitle>
           </CardHeader>
@@ -42,7 +41,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
           <CardHeader>
             <CardTitle>وضعیت روزه‌داری</CardTitle>
           </CardHeader>
@@ -54,7 +53,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
         
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
           <CardHeader>
             <CardTitle>یادآوری دارو و مکمل</CardTitle>
           </CardHeader>
@@ -69,7 +68,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
           <CardHeader>
             <CardTitle>آخرین تمرین</CardTitle>
           </CardHeader>

@@ -1,29 +1,22 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export default function SettingsPage() {
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
 
     return (
     <div className="space-y-6">
-       <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+       <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle className="text-primary text-opacity-90">تنظیمات</CardTitle>
         </CardHeader>
       </Card>
 
       <div className="space-y-6">
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
             <CardHeader>
                 <CardTitle className="text-lg text-foreground/80">پروفایل</CardTitle>
                 <CardDescription>علی حسینی - ali@example.com</CardDescription>
@@ -34,7 +27,7 @@ export default function SettingsPage() {
                 </Button>
             </CardContent>
         </Card>
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
             <CardHeader>
                 <CardTitle className="text-lg text-foreground/80">نوتیفیکیشن‌ها</CardTitle>
                 <CardDescription>نوتیفیکیشن‌های روزه: روشن</CardDescription>

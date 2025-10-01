@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%; /* #F9FAFB */
-    --foreground: 224 76% 12%; /* #111827 */
+    --background: 210 20% 98%;
+    --foreground: 224 76% 12%;
     
     --card: 210 20% 100%;
     --card-foreground: 224 76% 12%;
@@ -13,16 +13,16 @@
     --popover: 210 20% 100%;
     --popover-foreground: 224 76% 12%;
     
-    --primary: 262 84% 59%; /* #7C3AED */
+    --primary: 262 84% 59%;
     --primary-foreground: 210 20% 98%;
     
-    --secondary: 217 91% 60%; /* #3B82F6 */
+    --secondary: 217 91% 60%;
     --secondary-foreground: 210 20% 98%;
     
     --muted: 210 20% 94%;
     --muted-foreground: 215 14% 45%;
     
-    --accent: 0 92% 75%; /* #F87171 */
+    --accent: 0 92% 75%;
     --accent-foreground: 210 20% 98%;
 
     --destructive: 0 84% 60%;
@@ -34,14 +34,14 @@
 
     --radius: 0.75rem;
 
-    --glass: 255 100% 100% / 0.5;
+    --glass: 255 100% 100% / 0.6;
     --glass-border: 255 100% 100% / 0.2;
     --shadow-glass: 0 8px 40px rgba(0, 0, 0, 0.15), 0 0 10px rgba(124, 58, 237, 0.1);
   }
 
   .dark {
-    --background: 222 84% 5%; /* #0F172A */
-    --foreground: 210 20% 98%; /* #F9FAFB */
+    --background: 222 84% 5%;
+    --foreground: 210 20% 98%;
     
     --card: 222 84% 8%;
     --card-foreground: 210 20% 98%;
@@ -49,16 +49,16 @@
     --popover: 222 84% 5%;
     --popover-foreground: 210 20% 98%;
 
-    --primary: 259 92% 77%; /* #A78BFA */
+    --primary: 259 92% 77%;
     --primary-foreground: 224 76% 12%;
 
-    --secondary: 217 91% 70%; /* #60A5FA */
+    --secondary: 217 91% 70%;
     --secondary-foreground: 210 20% 98%;
     
     --muted: 223 47% 19%;
     --muted-foreground: 215 14% 65%;
 
-    --accent: 0 95% 84%; /* #FCA5A5 */
+    --accent: 0 95% 84%;
     --accent-foreground: 224 76% 12%;
 
     --destructive: 0 72% 51%;
@@ -68,7 +68,7 @@
     --input: 223 47% 19%;
     --ring: 259 92% 77%;
 
-    --glass: 30 5% 12% / 0.5;
+    --glass: 30 5% 12% / 0.6;
     --glass-border: 255 100% 100% / 0.1;
     --shadow-glass: 0 8px 40px rgba(0, 0, 0, 0.25), 0 0 10px rgba(167, 139, 250, 0.1);
   }
@@ -83,7 +83,7 @@
     font-family: 'Vazirmatn', sans-serif;
   }
   .light {
-    @apply bg-gradient-to-br from-background via-gray-50 to-blue-50;
+    @apply bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50;
   }
   .dark {
      @apply bg-gradient-to-br from-background via-slate-900 to-slate-800;
@@ -91,5 +91,5 @@
 }
 
 .inner-glow {
-  box-shadow: inset 0 0 10px hsla(var(--primary), 0.2);
+  box-shadow: inset 0 0 10px hsla(var(--primary), 0.15);
 }

@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Camera, ChefHat, Timer, ScanLine } from 'lucide-react';
+import { Camera, ChefHat, Timer, ScanLine, ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { motion } from 'framer-motion';
@@ -42,9 +42,7 @@ const cardVariants = {
     y: 0,
     scale: 1,
     transition: {
-      type: "spring",
-      stiffness: 120,
-      damping: 20,
+      type: "spring", stiffness: 120, damping: 20,
       delay: i * 0.1,
     },
   }),
@@ -60,7 +58,7 @@ export default function NutritionPage() {
         variants={cardVariants}
         custom={0}
        >
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
           <CardHeader>
             <div className='flex justify-between items-center'>
               <div>
@@ -82,7 +80,7 @@ export default function NutritionPage() {
             animate="visible"
             variants={cardVariants}
             custom={1}
-            className="bg-glass backdrop-blur-lg border-l-4 border-primary rounded-xl shadow-glass p-4 flex items-center justify-between"
+            className="bg-glass/80 backdrop-blur-2xl border-l-4 border-primary rounded-xl shadow-glass p-4 flex items-center justify-between"
         >
             <div className='space-y-2'>
                 <CardTitle className='text-lg'>شمارنده کالری</CardTitle>
@@ -105,7 +103,7 @@ export default function NutritionPage() {
                     fill="none"
                     initial={{ strokeDasharray: "0, 100" }}
                     animate={{ strokeDasharray: "60, 100" }}
-                    transition={{ duration: 1, ease: "easeInOut" }}
+                    transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
                     />
                 </svg>
              </div>
@@ -119,7 +117,7 @@ export default function NutritionPage() {
                 variants={cardVariants}
                 custom={i + 2}
             >
-              <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass hover:bg-white/10 transition-colors duration-300">
+              <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass hover:bg-white/20 transition-colors duration-300">
                 <CardContent className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <feature.icon className="h-8 w-8 text-primary text-opacity-90" />
@@ -170,8 +168,3 @@ export default function NutritionPage() {
     </div>
   );
 }
-
-// Dummy ChevronLeft for now
-const ChevronLeft = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="m15 18-6-6 6-6"/></svg>
-)

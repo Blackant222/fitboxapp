@@ -73,7 +73,7 @@ export default function DesignSystemPage() {
       </div>
 
       {/* Colors Section */}
-      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+      <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>رنگ‌ها</CardTitle>
         </CardHeader>
@@ -91,7 +91,7 @@ export default function DesignSystemPage() {
       </Card>
       
       {/* Typography Section */}
-      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+      <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>تایپوگرافی (فونت وزیر)</CardTitle>
         </CardHeader>
@@ -116,7 +116,7 @@ export default function DesignSystemPage() {
       </Card>
 
        {/* Icons Section */}
-      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+      <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>آیکن‌ها</CardTitle>
         </CardHeader>
@@ -176,11 +176,11 @@ export default function DesignSystemPage() {
                 <AccordionTrigger>Card</AccordionTrigger>
                 <AccordionContent>
                      <p className='text-sm text-muted-foreground mb-4'>کارت با استایل Glassmorphic</p>
-                    <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+                    <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
                         <CardHeader><CardTitle>عنوان کارت</CardTitle></CardHeader>
                         <CardContent><p>این محتوای داخل کارت است.</p></CardContent>
                     </Card>
-                     <CodeBlock code={`<Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+                     <CodeBlock code={`<Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
   <CardHeader><CardTitle>عنوان</CardTitle></CardHeader>
   <CardContent><p>محتوا</p></CardContent>
 </Card>`} />
@@ -261,7 +261,7 @@ export default function DesignSystemPage() {
                 <AccordionTrigger>Toggles & Modals</AccordionTrigger>
                 <AccordionContent>
                     <div className='space-y-6'>
-                        <div className="flex items-center justify-between rounded-lg border p-4 shadow-glass bg-glass">
+                        <div className="flex items-center justify-between rounded-lg border p-4 shadow-glass bg-glass/80 backdrop-blur-2xl">
                             <Label htmlFor="airplane-mode">حالت هواپیما</Label>
                             <Switch id="airplane-mode" />
                         </div>
@@ -271,7 +271,7 @@ export default function DesignSystemPage() {
                                 <DialogTrigger asChild>
                                     <Button variant="outline">باز کردن دیالوگ</Button>
                                 </DialogTrigger>
-                                <DialogContent className="bg-glass">
+                                <DialogContent className="bg-glass/80 backdrop-blur-2xl">
                                     <DialogHeader>
                                     <DialogTitle>آیا مطمئن هستید؟</DialogTitle>
                                     <DialogDescription>
@@ -284,7 +284,7 @@ export default function DesignSystemPage() {
                                 <AlertDialogTrigger asChild>
                                     <Button variant="destructive">نمایش آلرت</Button>
                                 </AlertDialogTrigger>
-                                <AlertDialogContent className="bg-glass">
+                                <AlertDialogContent className="bg-glass/80 backdrop-blur-2xl">
                                     <AlertDialogHeader>
                                     <AlertDialogTitle>هشدار</AlertDialogTitle>
                                     <AlertDialogDescription>
@@ -339,7 +339,7 @@ export default function DesignSystemPage() {
       </div>
 
        {/* Modes Section */}
-      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+      <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>حالت‌ها (Light/Dark)</CardTitle>
         </CardHeader>

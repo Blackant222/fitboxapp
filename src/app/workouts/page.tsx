@@ -44,9 +44,7 @@ const cardVariants = {
     y: 0,
     scale: 1,
     transition: {
-      type: "spring",
-      stiffness: 120,
-      damping: 20,
+      type: "spring", stiffness: 120, damping: 20,
       delay: i * 0.1,
     },
   }),
@@ -57,7 +55,7 @@ export default function StrengthTrainingPage() {
   return (
     <div className="space-y-6">
       <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={0}>
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
           <CardHeader>
             <CardTitle className="text-primary text-opacity-90">تمرینات شما</CardTitle>
             <CardDescription>علی، آماده یه تمرین قدرتی جدید هستی؟</CardDescription>
@@ -72,7 +70,7 @@ export default function StrengthTrainingPage() {
 
       <div className="space-y-4">
         <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={1}>
-            <Card className="bg-glass backdrop-blur-lg border-l-4 border-primary rounded-xl shadow-glass">
+            <Card className="bg-glass/80 backdrop-blur-2xl border-l-4 border-primary rounded-xl shadow-glass">
               <CardHeader>
                 <CardTitle>تمرینات اخیر</CardTitle>
               </CardHeader>
@@ -83,7 +81,7 @@ export default function StrengthTrainingPage() {
                         <AccordionContent>
                             {mockRecentWorkouts.map(workout => (
                             <Link href={`/workouts/${workout.id}`} key={workout.id} className="block my-2">
-                                <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass hover:bg-white/10 transition-colors duration-300">
+                                <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass hover:bg-white/20 transition-colors duration-300">
                                 <CardContent className="p-4 flex items-center gap-4">
                                     <Image src={workout.image} alt={workout.name} width={50} height={50} className="rounded-lg"/>
                                     <div>
@@ -102,7 +100,7 @@ export default function StrengthTrainingPage() {
         </motion.div>
 
         <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={2}>
-            <Card className="bg-glass backdrop-blur-lg border-l-4 border-accent rounded-xl shadow-glass">
+            <Card className="bg-glass/80 backdrop-blur-2xl border-l-4 border-accent rounded-xl shadow-glass">
               <CardHeader>
                 <CardTitle>پیشرفت حجم کل</CardTitle>
               </CardHeader>
@@ -124,7 +122,7 @@ export default function StrengthTrainingPage() {
         </motion.div>
 
         <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={3}>
-            <Card className="bg-glass backdrop-blur-lg border-l-4 border-secondary rounded-xl shadow-glass">
+            <Card className="bg-glass/80 backdrop-blur-2xl border-l-4 border-secondary rounded-xl shadow-glass">
               <CardHeader>
                 <CardTitle>تمرینات پشت میز</CardTitle>
                 <CardDescription>تمرینات کوتاه ۱-۵ دقیقه‌ای برای رفع خستگی.</CardDescription>
