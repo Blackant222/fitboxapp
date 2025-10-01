@@ -1,62 +1,82 @@
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Camera, ChefHat, Timer, ScanLine, ChevronLeft } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Camera, ChefHat, Timer, ScanLine } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const nutritionFeatures = [
   {
     href: '/calorie-tracker',
     title: 'شمارنده کالری',
-    description: 'کالری و مواد مغذی را با عکس یا دستی ثبت کنید.',
+    description: 'هدف: ۲۰۰۰, مصرف: ۱۲۰۰ کالری',
     icon: Camera
   },
   {
     href: '/meal-planner',
     title: 'برنامه‌ریز غذا',
-    description: 'بر اساس مواد اولیه خود دستور پخت دریافت کنید.',
+    description: 'شام امشب: سالاد مرغ',
     icon: ChefHat
   },
   {
     href: '/fasting',
     title: 'ردیاب روزه',
-    description: 'پنجره‌های روزه‌داری و خوردن خود را دنبال کنید.',
+    description: 'ناشتا: ۳ ساعت باقی‌مانده',
     icon: Timer
   },
   {
     href: '/scanner',
     title: 'اسکنر محصول',
-    description: 'اطلاعات تغذیه‌ای محصولات را با اسکن برچسب بدست آورید.',
+    description: 'آخرین اسکن: شیر, ۱۲۰ کالری',
     icon: ScanLine
   },
 ];
 
 export default function NutritionPage() {
   return (
-    <div className="space-y-8">
-       <div>
-        <h1 className="text-3xl font-bold tracking-tight">تغذیه</h1>
-        <p className="text-muted-foreground">
-          ابزارهای خود برای مدیریت رژیم غذایی و تغذیه سالم را انتخاب کنید.
-        </p>
-      </div>
+    <div className="space-y-6">
+       <Card className="shadow-soft">
+        <CardHeader>
+          <CardTitle className="text-primary">تغذیه</CardTitle>
+        </CardHeader>
+      </Card>
       
       <div className="space-y-4">
         {nutritionFeatures.map(feature => (
           <Link href={feature.href} key={feature.href} className="block">
             <Card className="shadow-soft hover:bg-secondary/50 transition-colors">
-              <CardContent className="p-4 flex items-center justify-between">
+              <CardHeader>
                 <div className="flex items-center gap-4">
                   <feature.icon className="h-8 w-8 text-primary" />
                   <div>
-                    <p className="font-bold">{feature.title}</p>
-                    <p className="text-sm text-muted-foreground">{feature.description}</p>
+                    <CardTitle className="text-lg">{feature.title}</CardTitle>
+                    <CardDescription>{feature.description}</CardDescription>
                   </div>
                 </div>
-                <ChevronLeft className="h-6 w-6 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                 <Button variant="link" className="p-0 text-accent">مشاهده</Button>
               </CardContent>
             </Card>
           </Link>
         ))}
       </div>
+
+       <div className="space-y-4 pt-4">
+            <h3 className="text-lg font-bold text-center">دسترسی سریع</h3>
+            <div className="grid grid-cols-2 gap-4">
+                <Button asChild variant="outline">
+                    <Link href="/calorie-tracker/add">اضافه کردن غذا</Link>
+                </Button>
+                <Button asChild variant="outline">
+                    <Link href="/meal-planner/add">برنامه غذایی</Link>
+                </Button>
+                <Button asChild variant="outline">
+                    <Link href="/scanner/new">اسکن محصول</Link>
+                </Button>
+                 <Button asChild variant="outline">
+                    <Link href="/fasting/setup">تنظیم روزه</Link>
+                </Button>
+            </div>
+       </div>
     </div>
   );
 }

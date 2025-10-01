@@ -1,41 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from "recharts";
-import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import Link from "next/link";
+import { Dumbbell } from "lucide-react";
 
-const workoutSchema = z.object({
-  exercise: z.string().min(1, "نام حرکت الزامی است."),
-  sets: z.coerce.number().min(1, "حداقل ۱ ست باید باشد."),
-  reps: z.coerce.number().min(1, "حداقل ۱ تکرار باید باشد."),
-  weight: z.coerce.number().min(0, "وزن نمی‌تواند منفی باشد."),
-  rest: z.coerce.number().min(0, "زمان استراحت نمی‌تواند منفی باشد."),
-});
-
-type Workout = z.infer<typeof workoutSchema> & { id: number; date: Date };
+const mockRecentWorkouts = [
+  { id: '1', name: "پرس سینه", date: "۱۴۰۳/۰۴/۲۲", details: "3x10, 80kg" },
+  { id: '2', name: "اسکوات", date: "۱۴۰۳/۰۴/۲۰", details: "4x8, 100kg" },
+];
 
 const mockProgress = [
   { date: "فروردین", volume: 2000 },
@@ -54,119 +29,47 @@ const chartConfig = {
 };
 
 export default function StrengthTrainingPage() {
-  const [workouts, setWorkouts] = useState<Workout[]>([]);
-
-  const form = useForm<z.infer<typeof workoutSchema>>({
-    resolver: zodResolver(workoutSchema),
-    defaultValues: {
-      exercise: "",
-      sets: 3,
-      reps: 10,
-      weight: 0,
-      rest: 60,
-    },
-  });
-
-  function onSubmit(values: z.infer<typeof workoutSchema>) {
-    const newWorkout: Workout = {
-      ...values,
-      id: Date.now(),
-      date: new Date(),
-    };
-    setWorkouts((prev) => [newWorkout, ...prev]);
-    form.reset();
-  }
-
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">گزارش تمرین قدرتی</h1>
-        <p className="text-muted-foreground">
-          تمرینات خود را ثبت کنید و پیشرفت خود را در طول زمان دنبال کنید.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <Card className="shadow-soft">
+        <CardHeader>
+          <CardTitle className="text-primary">تمرینات قدرتی</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Button asChild className="w-full bg-accent text-accent-foreground">
+            <Link href="/workouts/new">ثبت تمرین جدید</Link>
+          </Button>
+        </CardContent>
+      </Card>
 
-      <div className="space-y-8">
+      <div className="space-y-6">
         <Card className="shadow-soft">
           <CardHeader>
-            <CardTitle>ثبت تمرین جدید</CardTitle>
+            <CardTitle>تمرینات اخیر</CardTitle>
           </CardHeader>
-          <CardContent>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="exercise"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>نام حرکت</FormLabel>
-                      <FormControl>
-                        <Input placeholder="مثلا: پرس سینه" {...field} className="shadow-soft-inset" />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <div className="grid grid-cols-2 gap-4">
-                  <FormField control={form.control} name="sets" render={({ field }) => (<FormItem><FormLabel>ست</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
-                  <FormField control={form.control} name="reps" render={({ field }) => (<FormItem><FormLabel>تکرار</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                    <FormField control={form.control} name="weight" render={({ field }) => (<FormItem><FormLabel>وزن (kg)</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name="rest" render={({ field }) => (<FormItem><FormLabel>استراحت (sec)</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
-                </div>
-                <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">افزودن تمرین</Button>
-              </form>
-            </Form>
-          </CardContent>
-        </Card>
-        
-        <Card className="shadow-soft">
-          <CardHeader>
-            <CardTitle>تاریخچه تمرینات</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>حرکت</TableHead>
-                    <TableHead>ست</TableHead>
-                    <TableHead>تکرار</TableHead>
-                    <TableHead>وزن</TableHead>
-                    <TableHead>تاریخ</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {workouts.length > 0 ? (
-                    workouts.map((workout) => (
-                      <TableRow key={workout.id}>
-                        <TableCell className="font-medium">{workout.exercise}</TableCell>
-                        <TableCell>{workout.sets}</TableCell>
-                        <TableCell>{workout.reps}</TableCell>
-                        <TableCell>{workout.weight} kg</TableCell>
-                        <TableCell>{workout.date.toLocaleDateString('fa-IR')}</TableCell>
-                      </TableRow>
-                    ))
-                  ) : (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center h-24">
-                        هنوز تمرینی ثبت نشده است.
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </div>
+          <CardContent className="space-y-4">
+            {mockRecentWorkouts.map(workout => (
+              <Link href={`/workouts/${workout.id}`} key={workout.id}>
+                <Card className="shadow-soft hover:bg-secondary/50">
+                  <CardContent className="p-4">
+                    <p className="font-bold">{workout.name}</p>
+                    <p className="text-sm text-muted-foreground">{workout.date} - {workout.details}</p>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
           </CardContent>
         </Card>
 
         <Card className="shadow-soft">
           <CardHeader>
             <CardTitle>پیشرفت حجم کل</CardTitle>
+             <Button variant="link" asChild className="p-0 h-auto text-accent text-sm">
+                <Link href="/workouts/history">مشاهده تاریخچه</Link>
+            </Button>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={chartConfig} className="h-[250px] w-full">
+            <ChartContainer config={chartConfig} className="h-[200px] w-full">
               <BarChart accessibilityLayer data={mockProgress}>
                 <CartesianGrid vertical={false} />
                 <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} />
@@ -177,7 +80,35 @@ export default function StrengthTrainingPage() {
             </ChartContainer>
           </CardContent>
         </Card>
+
+        <Card className="shadow-soft">
+          <CardHeader>
+            <CardTitle>تمرینات پشت میز</CardTitle>
+            <CardDescription>تمرینات کوتاه ۱-۵ دقیقه‌ای برای رفع خستگی در محیط کار.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild className="w-full bg-accent text-accent-foreground">
+                <Link href="/office-workout">شروع</Link>
+            </Button>
+          </CardContent>
+        </Card>
       </div>
+      
+       <div className="space-y-4">
+            <h3 className="text-lg font-bold text-center">دسترسی سریع</h3>
+            <div className="grid grid-cols-1 gap-4">
+                <Button asChild variant="outline">
+                    <Link href="/workouts/new">تمرین جدید</Link>
+                </Button>
+                <Button asChild variant="outline">
+                    <Link href="/workouts/history">تاریخچه تمرینات</Link>
+                </Button>
+                 <Button asChild variant="outline">
+                    <Link href="/office-workout">تمرینات پشت میز</Link>
+                </Button>
+            </div>
+       </div>
+
     </div>
   );
 }
