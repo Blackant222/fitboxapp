@@ -32,7 +32,7 @@ export default function RootLayout({
     '/onboarding',
   ];
   const isAuthRoute =
-    authRoutes.includes(pathname) || pathname.startsWith('/reset-password');
+    authRoutes.includes(pathname) || pathname.startsWith('/reset-password') || pathname.startsWith('/invite');
 
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
@@ -65,8 +65,8 @@ export default function RootLayout({
                 {isAuthRoute ? <AuthHeader /> : <SiteHeader />}
                 <main
                   className={cn(
-                    'flex-1 overflow-y-auto w-full',
-                    !isAuthRoute && 'pb-20 pt-16 px-4'
+                    'flex-1 overflow-y-auto w-full px-4',
+                    isAuthRoute ? 'pt-20' : 'pb-20 pt-20'
                   )}
                 >
                   {children}
