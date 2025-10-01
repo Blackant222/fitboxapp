@@ -22,7 +22,7 @@ export default function FastingSetupPage() {
 
   return (
     <div className="space-y-8">
-      <Card className="shadow-soft">
+      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>تنظیم برنامه روزه‌داری</CardTitle>
           <CardDescription>برنامه روزه‌داری متناوب خود را انتخاب و سفارشی کنید.</CardDescription>

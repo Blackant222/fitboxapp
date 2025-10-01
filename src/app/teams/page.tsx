@@ -16,7 +16,7 @@ const teams = [
 export default function TeamsPage() {
   return (
     <div className="space-y-6">
-      <Card className="bg-card/60 backdrop-blur-sm">
+      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle className="text-primary">گروه‌های شما</CardTitle>
           <CardDescription>پیشرفت خود را با دوستان و خانواده به اشتراک بگذارید.</CardDescription>
@@ -31,7 +31,7 @@ export default function TeamsPage() {
       <div className="space-y-4">
         {teams.map(team => (
            <Link href={`/teams/${team.id}`} key={team.id} className="block">
-                <Card className="bg-card/80 border border-border/50 hover:bg-secondary/30 transition-colors">
+                <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass hover:bg-white/20 transition-colors duration-300">
                     <CardContent className="p-4 flex justify-between items-center">
                         <div className="flex items-center gap-4">
                             <Users className="h-8 w-8 text-primary" />

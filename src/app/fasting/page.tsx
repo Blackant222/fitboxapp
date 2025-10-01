@@ -71,7 +71,7 @@ export default function FastingTrackerPage() {
           پنجره‌های خوردن و روزه‌داری خود را با یک تایمر ساده نظارت کنید.
         </p>
       </div>
-      <Card className="max-w-2xl mx-auto shadow-soft">
+      <Card className="max-w-2xl mx-auto bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader className="text-center">
             <CardTitle className="text-2xl">{statusInfo.title}</CardTitle>
             <p className="text-muted-foreground">{statusInfo.description}</p>

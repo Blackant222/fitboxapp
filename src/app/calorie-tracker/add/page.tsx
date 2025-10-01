@@ -83,7 +83,7 @@ export default function AddMealPage() {
           <TabsTrigger value="manual"><PenSquare className="ml-2 h-4 w-4"/>دستی</TabsTrigger>
         </TabsList>
         <TabsContent value="photo">
-            <Card className="bg-card/60 backdrop-blur-sm">
+            <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
                 <CardHeader>
                     <CardTitle>تخمین با هوش مصنوعی</CardTitle>
                     <CardDescription>یک عکس از غذای خود آپلود کنید.</CardDescription>
@@ -133,7 +133,7 @@ export default function AddMealPage() {
             </Card>
         </TabsContent>
         <TabsContent value="manual">
-             <Card className="bg-card/60 backdrop-blur-sm">
+             <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
                 <CardHeader>
                     <CardTitle>ورود دستی</CardTitle>
                     <CardDescription>اطلاعات وعده غذایی را به صورت دستی وارد کنید.</CardDescription>

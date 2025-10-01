@@ -25,7 +25,7 @@ export default function ResetPasswordPage({ params }: { params: { token: string 
              <h1 className="text-3xl font-bold text-primary">فیت‌باکس</h1>
            </Link>
          </div>
-        <Card className="bg-card/60 backdrop-blur-sm">
+        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
           <CardHeader>
             <CardTitle>بازنشانی رمز عبور</CardTitle>
             <CardDescription>رمز عبور جدید خود را وارد کنید.</CardDescription>

@@ -95,7 +95,7 @@ export default function OnboardingPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
       <div className="w-full max-w-md space-y-6">
-        <Card className="text-center p-8 bg-card/60 backdrop-blur-sm">
+        <Card className="text-center p-8 bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
           <CardHeader>
             <Icon className="h-20 w-20 text-primary mx-auto mb-4" strokeWidth={1.5} />
             <CardTitle className="text-2xl font-bold">{step.title}</CardTitle>

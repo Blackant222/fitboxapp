@@ -7,14 +7,14 @@ import { Filter } from "lucide-react";
 const mockHistory = [
     { id: '1', date: "۱۴۰۳/۰۴/۲۰", duration: "۱۶:۰۵:۱۰", schedule: "16:8" },
     { id: '2', date: "۱۴۰۳/۰۴/۱۹", duration: "۱۶:۰۱:۴۵", schedule: "16:8" },
-    { id: a: '3', date: "۱۴۰۳/۰۴/۱۸", duration: "۱۵:۵۸:۳۰", schedule: "16:8" },
+    { id: 'a', date: "۱۴۰۳/۰۴/۱۸", duration: "۱۵:۵۸:۳۰", schedule: "16:8" },
 ];
 
 
 export default function FastingHistoryPage() {
   return (
     <div className="space-y-8">
-      <Card className="shadow-soft">
+      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader className="flex-row items-center justify-between">
             <div>
                 <CardTitle>تاریخچه روزه‌داری</CardTitle>
@@ -26,7 +26,7 @@ export default function FastingHistoryPage() {
         </CardHeader>
         <CardContent className="space-y-4">
             {mockHistory.map(log => (
-                <Card key={log.id} className="shadow-soft hover:bg-secondary/50 transition-colors">
+                <Card key={log.id} className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass hover:bg-white/20 transition-colors duration-300">
                     <CardContent className="p-4 flex justify-between items-center">
                         <div>
                             <p className="font-semibold">{log.date}</p>

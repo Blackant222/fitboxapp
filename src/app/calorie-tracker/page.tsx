@@ -77,7 +77,7 @@ export default function CalorieTrackerPage() {
         </p>
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        <Card className="bg-card/60 backdrop-blur-sm">
+        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
           <CardHeader>
             <CardTitle>تخمین از روی عکس</CardTitle>
             <CardDescription>برای تخمین با هوش مصنوعی، یک عکس از وعده غذایی خود آپلود کنید.</CardDescription>
@@ -124,7 +124,7 @@ export default function CalorieTrackerPage() {
           </CardFooter>
         </Card>
 
-        <Card className="bg-card/60 backdrop-blur-sm">
+        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
           <CardHeader>
             <CardTitle>ورود دستی</CardTitle>
              <CardDescription>یک وعده یا میان‌وعده را به صورت دستی ثبت کنید.</CardDescription>

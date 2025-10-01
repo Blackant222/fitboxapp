@@ -47,7 +47,7 @@ export default function AddIngredientsPage() {
 
   return (
     <div className="space-y-8">
-      <Card className="bg-card/60 backdrop-blur-sm">
+      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>ایجاد دستور پخت</CardTitle>
           <CardDescription>مواد اولیه و ترجیحات خود را وارد کنید تا هوش مصنوعی برایتان دستور پخت پیشنهاد دهد.</CardDescription>
@@ -86,7 +86,7 @@ export default function AddIngredientsPage() {
       </Card>
       
       {(isLoading || result) && (
-        <Card className="bg-card/60 backdrop-blur-sm">
+        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
             <CardHeader>
                 <CardTitle>دستور پخت‌های پیشنهادی</CardTitle>
             </CardHeader>

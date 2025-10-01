@@ -27,7 +27,7 @@ export default function ShoppingListPage() {
 
   return (
     <div className="space-y-8">
-      <Card className="bg-card/60 backdrop-blur-sm">
+      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>لیست خرید</CardTitle>
         </CardHeader>

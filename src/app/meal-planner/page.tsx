@@ -60,7 +60,7 @@ export default function MealPlannerPage() {
         </p>
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        <Card className="shadow-soft">
+        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
           <CardHeader>
             <CardTitle>آشپزخانه شما</CardTitle>
             <CardDescription>به ما بگویید در یخچال و کابینت چه دارید.</CardDescription>
@@ -74,7 +74,7 @@ export default function MealPlannerPage() {
                 value={ingredients}
                 onChange={(e) => setIngredients(e.target.value)}
                 rows={4}
-                className="shadow-soft-inset"
+                className="bg-background/20"
               />
             </div>
              <div>
@@ -84,7 +84,7 @@ export default function MealPlannerPage() {
                 placeholder="مثلا: گیاهی، بدون گلوتن"
                 value={preferences}
                 onChange={(e) => setPreferences(e.target.value)}
-                className="shadow-soft-inset"
+                className="bg-background/20"
               />
             </div>
           </CardContent>
@@ -99,7 +99,7 @@ export default function MealPlannerPage() {
             </Button>
           </CardFooter>
         </Card>
-        <Card className="shadow-soft">
+        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
           <CardHeader>
             <CardTitle>پیشنهادهای دستور پخت</CardTitle>
             <CardDescription>این‌ها غذاهایی هستند که می‌توانید درست کنید:</CardDescription>
@@ -113,7 +113,7 @@ export default function MealPlannerPage() {
             {result && result.recipes.length > 0 && (
               <ul className="space-y-2">
                 {result.recipes.map((recipe, index) => (
-                  <li key={index} className="flex items-center gap-2 p-3 rounded-lg bg-secondary shadow-soft">
+                  <li key={index} className="flex items-center gap-2 p-3 rounded-lg bg-secondary/30">
                     <Utensils className="h-5 w-5 text-primary" />
                     <span>{recipe}</span>
                   </li>
