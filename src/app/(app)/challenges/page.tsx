@@ -8,19 +8,19 @@ import { cn } from "@/lib/utils";
 
 const challenges = {
   plank: {
-    name: "Plank Challenge",
-    description: "Build core strength with daily planks, increasing duration over 30 days.",
-    days: Array.from({ length: 30 }, (_, i) => ({ day: i + 1, task: `${(i + 1) * 5 + 15} seconds` })),
+    name: "چالش پلانک",
+    description: "قدرت مرکز بدن خود را با پلانک روزانه افزایش دهید و هر روز مدت زمان را بیشتر کنید.",
+    days: Array.from({ length: 30 }, (_, i) => ({ day: i + 1, task: `${(i + 1) * 5 + 15} ثانیه` })),
   },
   squat: {
-    name: "Squat Challenge",
-    description: "Strengthen your legs and glutes. More reps every day!",
-    days: Array.from({ length: 30 }, (_, i) => ({ day: i + 1, task: `${i * 5 + 50} reps` })),
+    name: "چالش اسکات",
+    description: "پاها و عضلات سرینی خود را تقویت کنید. هر روز تکرارهای بیشتر!",
+    days: Array.from({ length: 30 }, (_, i) => ({ day: i + 1, task: `${i * 5 + 50} تکرار` })),
   },
   pushup: {
-    name: "Push-up Challenge",
-    description: "Improve upper body strength with this progressive push-up plan.",
-    days: Array.from({ length: 30 }, (_, i) => ({ day: i + 1, task: `${Math.floor(i / 2) * 2 + 10} reps` })),
+    name: "چالش شنا",
+    description: "قدرت بالاتنه خود را با این برنامه پیشرونده شنا بهبود بخشید.",
+    days: Array.from({ length: 30 }, (_, i) => ({ day: i + 1, task: `${Math.floor(i / 2) * 2 + 10} تکرار` })),
   },
 };
 
@@ -46,32 +46,32 @@ export default function FitnessChallengesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">30-Day Fitness Challenges</h1>
+        <h1 className="text-3xl font-bold tracking-tight">چالش‌های ۳۰ روزه فیتنس</h1>
         <p className="text-muted-foreground">
-          Commit to a challenge and build a new healthy habit.
+          به یک چالش متعهد شوید و یک عادت سالم جدید بسازید.
         </p>
       </div>
 
       <Tabs defaultValue="plank" className="w-full">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="plank">Plank</TabsTrigger>
-          <TabsTrigger value="squat">Squat</TabsTrigger>
-          <TabsTrigger value="pushup">Push-up</TabsTrigger>
+          <TabsTrigger value="plank">پلانک</TabsTrigger>
+          <TabsTrigger value="squat">اسکات</TabsTrigger>
+          <TabsTrigger value="pushup">شنا</TabsTrigger>
         </TabsList>
         {(Object.keys(challenges) as ChallengeKey[]).map((key) => {
           const challenge = challenges[key];
           const progress = (completedDays[key].length / 30) * 100;
           return (
             <TabsContent value={key} key={key}>
-              <Card>
+              <Card className="shadow-soft">
                 <CardHeader>
                   <CardTitle>{challenge.name}</CardTitle>
                   <CardDescription>{challenge.description}</CardDescription>
                    <div className="pt-2">
-                        <div className="relative h-2 w-full overflow-hidden rounded-full bg-secondary">
+                        <div className="relative h-2 w-full overflow-hidden rounded-full bg-secondary shadow-soft-inset">
                             <div className="h-full bg-primary transition-all" style={{ width: `${progress}%` }}/>
                         </div>
-                        <p className="text-sm text-muted-foreground mt-1 text-right">{Math.round(progress)}% Complete</p>
+                        <p className="text-sm text-muted-foreground mt-1 text-left">{Math.round(progress)}% تکمیل شده</p>
                     </div>
                 </CardHeader>
                 <CardContent>
@@ -83,7 +83,7 @@ export default function FitnessChallengesPage() {
                           key={day}
                           onClick={() => toggleDay(key, day)}
                           className={cn(
-                            "flex flex-col items-center justify-center p-2 border rounded-lg cursor-pointer transition-colors aspect-square text-center",
+                            "flex flex-col items-center justify-center p-2 border rounded-lg cursor-pointer transition-colors aspect-square text-center shadow-soft",
                             isCompleted
                               ? "bg-primary text-primary-foreground"
                               : "hover:bg-accent hover:text-accent-foreground"

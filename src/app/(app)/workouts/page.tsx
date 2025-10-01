@@ -28,27 +28,27 @@ import {
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
 const workoutSchema = z.object({
-  exercise: z.string().min(1, "Exercise name is required."),
-  sets: z.coerce.number().min(1, "Must be at least 1 set."),
-  reps: z.coerce.number().min(1, "Must be at least 1 rep."),
-  weight: z.coerce.number().min(0, "Weight can't be negative."),
-  rest: z.coerce.number().min(0, "Rest time can't be negative."),
+  exercise: z.string().min(1, "نام حرکت الزامی است."),
+  sets: z.coerce.number().min(1, "حداقل ۱ ست باید باشد."),
+  reps: z.coerce.number().min(1, "حداقل ۱ تکرار باید باشد."),
+  weight: z.coerce.number().min(0, "وزن نمی‌تواند منفی باشد."),
+  rest: z.coerce.number().min(0, "زمان استراحت نمی‌تواند منفی باشد."),
 });
 
 type Workout = z.infer<typeof workoutSchema> & { id: number; date: Date };
 
 const mockProgress = [
-  { date: "Jan", volume: 2000 },
-  { date: "Feb", volume: 2200 },
-  { date: "Mar", volume: 2500 },
-  { date: "Apr", volume: 2400 },
-  { date: "May", volume: 2800 },
-  { date: "Jun", volume: 3000 },
+  { date: "فروردین", volume: 2000 },
+  { date: "اردیبهشت", volume: 2200 },
+  { date: "خرداد", volume: 2500 },
+  { date: "تیر", volume: 2400 },
+  { date: "مرداد", volume: 2800 },
+  { date: "شهریور", volume: 3000 },
 ];
 
 const chartConfig = {
   volume: {
-    label: "Volume",
+    label: "حجم تمرین",
     color: "hsl(var(--primary))",
   },
 };
@@ -80,16 +80,16 @@ export default function StrengthTrainingPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Strength Training Log</h1>
+        <h1 className="text-3xl font-bold tracking-tight">گزارش تمرین قدرتی</h1>
         <p className="text-muted-foreground">
-          Log your workouts and track your progress over time.
+          تمرینات خود را ثبت کنید و پیشرفت خود را در طول زمان دنبال کنید.
         </p>
       </div>
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-1">
-          <Card>
+          <Card className="shadow-soft">
             <CardHeader>
-              <CardTitle>Log New Workout</CardTitle>
+              <CardTitle>ثبت تمرین جدید</CardTitle>
             </CardHeader>
             <CardContent>
               <Form {...form}>
@@ -99,42 +99,42 @@ export default function StrengthTrainingPage() {
                     name="exercise"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Exercise Name</FormLabel>
+                        <FormLabel>نام حرکت</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g., Bench Press" {...field} />
+                          <Input placeholder="مثلا: پرس سینه" {...field} className="shadow-soft-inset" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
                   <div className="grid grid-cols-2 gap-4">
-                    <FormField control={form.control} name="sets" render={({ field }) => (<FormItem><FormLabel>Sets</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name="reps" render={({ field }) => (<FormItem><FormLabel>Reps</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="sets" render={({ field }) => (<FormItem><FormLabel>ست</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="reps" render={({ field }) => (<FormItem><FormLabel>تکرار</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
-                     <FormField control={form.control} name="weight" render={({ field }) => (<FormItem><FormLabel>Weight (kg)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                     <FormField control={form.control} name="rest" render={({ field }) => (<FormItem><FormLabel>Rest (sec)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                     <FormField control={form.control} name="weight" render={({ field }) => (<FormItem><FormLabel>وزن (kg)</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
+                     <FormField control={form.control} name="rest" render={({ field }) => (<FormItem><FormLabel>استراحت (sec)</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
                   </div>
-                  <Button type="submit" className="w-full">Add Workout</Button>
+                  <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">افزودن تمرین</Button>
                 </form>
               </Form>
             </CardContent>
           </Card>
         </div>
         <div className="lg:col-span-2 space-y-8">
-          <Card>
+          <Card className="shadow-soft">
             <CardHeader>
-              <CardTitle>Workout History</CardTitle>
+              <CardTitle>تاریخچه تمرینات</CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Exercise</TableHead>
-                    <TableHead>Sets</TableHead>
-                    <TableHead>Reps</TableHead>
-                    <TableHead>Weight</TableHead>
-                    <TableHead>Date</TableHead>
+                    <TableHead>حرکت</TableHead>
+                    <TableHead>ست</TableHead>
+                    <TableHead>تکرار</TableHead>
+                    <TableHead>وزن</TableHead>
+                    <TableHead>تاریخ</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -145,13 +145,13 @@ export default function StrengthTrainingPage() {
                         <TableCell>{workout.sets}</TableCell>
                         <TableCell>{workout.reps}</TableCell>
                         <TableCell>{workout.weight} kg</TableCell>
-                        <TableCell>{workout.date.toLocaleDateString()}</TableCell>
+                        <TableCell>{workout.date.toLocaleDateString('fa-IR')}</TableCell>
                       </TableRow>
                     ))
                   ) : (
                     <TableRow>
                       <TableCell colSpan={5} className="text-center h-24">
-                        No workouts logged yet.
+                        هنوز تمرینی ثبت نشده است.
                       </TableCell>
                     </TableRow>
                   )}
@@ -159,9 +159,9 @@ export default function StrengthTrainingPage() {
               </Table>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="shadow-soft">
             <CardHeader>
-              <CardTitle>Total Volume Progress</CardTitle>
+              <CardTitle>پیشرفت حجم کل</CardTitle>
             </CardHeader>
             <CardContent>
               <ChartContainer config={chartConfig} className="h-[250px] w-full">

@@ -16,7 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 import { generateRecipesFromIngredients, GenerateRecipesOutput } from "@/ai/flows/generate-recipes-from-ingredients";
 import { Input } from "@/components/ui/input";
 
-export default function DietChefPage() {
+export default function MealPlannerPage() {
   const [ingredients, setIngredients] = useState("");
   const [preferences, setPreferences] = useState("");
   const [result, setResult] = useState<GenerateRecipesOutput | null>(null);
@@ -26,8 +26,8 @@ export default function DietChefPage() {
   const handleGeneration = async () => {
     if (!ingredients) {
       toast({
-        title: "No ingredients provided",
-        description: "Please list the ingredients you have.",
+        title: "موادی وارد نشده",
+        description: "لطفا موادی که در دسترس دارید را وارد کنید.",
         variant: "destructive",
       });
       return;
@@ -42,8 +42,8 @@ export default function DietChefPage() {
     } catch (error) {
       console.error(error);
       toast({
-        title: "Generation Failed",
-        description: "Could not generate recipes. Please try again.",
+        title: "ایجاد دستور پخت ناموفق بود",
+        description: "امکان ایجاد دستور پخت وجود ندارد. لطفا دوباره تلاش کنید.",
         variant: "destructive",
       });
     } finally {
@@ -54,53 +54,55 @@ export default function DietChefPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Personal Diet Chef</h1>
+        <h1 className="text-3xl font-bold tracking-tight">آشپز شخصی رژیمی</h1>
         <p className="text-muted-foreground">
-          Get healthy recipe ideas based on what you have at home.
+          بر اساس موادی که در خانه دارید، ایده‌های غذای سالم دریافت کنید.
         </p>
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        <Card>
+        <Card className="shadow-soft">
           <CardHeader>
-            <CardTitle>Your Kitchen</CardTitle>
-            <CardDescription>Tell us what's in your fridge and pantry.</CardDescription>
+            <CardTitle>آشپزخانه شما</CardTitle>
+            <CardDescription>به ما بگویید در یخچال و کابینت چه دارید.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <label htmlFor="ingredients" className="text-sm font-medium">Ingredients</label>
+              <label htmlFor="ingredients" className="text-sm font-medium">مواد اولیه</label>
               <Textarea
                 id="ingredients"
-                placeholder="e.g., chicken breast, broccoli, quinoa, garlic"
+                placeholder="مثلا: سینه مرغ، بروکلی، کینوا، سیر"
                 value={ingredients}
                 onChange={(e) => setIngredients(e.target.value)}
                 rows={4}
+                className="shadow-soft-inset"
               />
             </div>
              <div>
-              <label htmlFor="preferences" className="text-sm font-medium">Dietary Preferences (optional)</label>
+              <label htmlFor="preferences" className="text-sm font-medium">ترجیحات غذایی (اختیاری)</label>
               <Input
                 id="preferences"
-                placeholder="e.g., vegetarian, gluten-free"
+                placeholder="مثلا: گیاهی، بدون گلوتن"
                 value={preferences}
                 onChange={(e) => setPreferences(e.target.value)}
+                className="shadow-soft-inset"
               />
             </div>
           </CardContent>
           <CardFooter>
-            <Button onClick={handleGeneration} disabled={isLoading} className="w-full">
+            <Button onClick={handleGeneration} disabled={isLoading} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
               {isLoading ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="ml-2 h-4 w-4 animate-spin" />
               ) : (
-                <Sparkles className="mr-2 h-4 w-4" />
+                <Sparkles className="ml-2 h-4 w-4" />
               )}
-              {isLoading ? "Generating..." : "Generate Recipes"}
+              {isLoading ? "در حال ایجاد..." : "ایجاد دستور پخت"}
             </Button>
           </CardFooter>
         </Card>
-        <Card>
+        <Card className="shadow-soft">
           <CardHeader>
-            <CardTitle>Recipe Suggestions</CardTitle>
-            <CardDescription>Here's what you can make:</CardDescription>
+            <CardTitle>پیشنهادهای دستور پخت</CardTitle>
+            <CardDescription>این‌ها غذاهایی هستند که می‌توانید درست کنید:</CardDescription>
           </CardHeader>
           <CardContent>
             {isLoading && (
@@ -111,7 +113,7 @@ export default function DietChefPage() {
             {result && result.recipes.length > 0 && (
               <ul className="space-y-2">
                 {result.recipes.map((recipe, index) => (
-                  <li key={index} className="flex items-center gap-2 p-3 rounded-lg bg-secondary">
+                  <li key={index} className="flex items-center gap-2 p-3 rounded-lg bg-secondary shadow-soft">
                     <Utensils className="h-5 w-5 text-primary" />
                     <span>{recipe}</span>
                   </li>
@@ -120,7 +122,7 @@ export default function DietChefPage() {
             )}
             {!isLoading && !result && (
               <div className="flex items-center justify-center h-48 text-muted-foreground">
-                <p>Your recipes will appear here.</p>
+                <p>دستور پخت‌های شما اینجا نمایش داده می‌شوند.</p>
               </div>
             )}
           </CardContent>

@@ -41,8 +41,8 @@ export default function LabelScannerPage() {
   const handleAnalysis = async () => {
     if (!preview) {
       toast({
-        title: "No photo selected",
-        description: "Please select a photo of the product label.",
+        title: "عکسی انتخاب نشده",
+        description: "لطفا یک عکس از برچسب محصول انتخاب کنید.",
         variant: "destructive",
       });
       return;
@@ -57,8 +57,8 @@ export default function LabelScannerPage() {
     } catch (error) {
       console.error(error);
       toast({
-        title: "Analysis Failed",
-        description: "Could not analyze the label. Please try again with a clear photo.",
+        title: "تحلیل ناموفق بود",
+        description: "امکان تحلیل برچسب وجود ندارد. لطفا با یک عکس واضح دوباره تلاش کنید.",
         variant: "destructive",
       });
     } finally {
@@ -69,25 +69,25 @@ export default function LabelScannerPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Product Label Scanner</h1>
+        <h1 className="text-3xl font-bold tracking-tight">اسکنر برچسب محصول</h1>
         <p className="text-muted-foreground">
-          Scan a product label to get nutritional info and health warnings.
+          یک برچسب محصول را اسکن کنید تا اطلاعات تغذیه‌ای و هشدارهای سلامتی را دریافت کنید.
         </p>
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        <Card>
+        <Card className="shadow-soft">
           <CardHeader>
-            <CardTitle>Scan Label</CardTitle>
-            <CardDescription>Upload a clear photo of the product's nutritional label.</CardDescription>
+            <CardTitle>اسکن برچسب</CardTitle>
+            <CardDescription>یک عکس واضح از برچسب تغذیه‌ای محصول آپلود کنید.</CardDescription>
           </CardHeader>
           <CardContent>
-             <div className="relative flex justify-center items-center h-64 border-2 border-dashed rounded-lg">
+             <div className="relative flex justify-center items-center h-64 border-2 border-dashed rounded-lg shadow-soft-inset">
               {preview ? (
-                <Image src={preview} alt="Label preview" fill className="object-contain rounded-lg" />
+                <Image src={preview} alt="پیش‌نمایش برچسب" fill className="object-contain rounded-lg" />
               ) : (
                 <div className="text-center text-muted-foreground">
                   <Camera className="mx-auto h-12 w-12" />
-                  <p>Label photo preview</p>
+                  <p>پیش‌نمایش عکس برچسب</p>
                 </div>
               )}
                <Input
@@ -100,21 +100,21 @@ export default function LabelScannerPage() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button onClick={handleAnalysis} disabled={isLoading || !preview} className="w-full">
+            <Button onClick={handleAnalysis} disabled={isLoading || !preview} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
               {isLoading ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="ml-2 h-4 w-4 animate-spin" />
               ) : (
-                <Send className="mr-2 h-4 w-4" />
+                <Send className="ml-2 h-4 w-4" />
               )}
-              {isLoading ? "Analyzing..." : "Analyze Label"}
+              {isLoading ? "در حال تحلیل..." : "تحلیل برچسب"}
             </Button>
           </CardFooter>
         </Card>
         
-        <Card>
+        <Card className="shadow-soft">
             <CardHeader>
-                <CardTitle>Analysis Result</CardTitle>
-                <CardDescription>Here's what the AI found on the label.</CardDescription>
+                <CardTitle>نتیجه تحلیل</CardTitle>
+                <CardDescription>اینجا چیزی است که هوش مصنوعی روی برچسب پیدا کرد.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
                  {isLoading && (
@@ -124,20 +124,20 @@ export default function LabelScannerPage() {
                 )}
                 {!isLoading && !result && (
                     <div className="flex items-center justify-center h-full min-h-[200px] text-muted-foreground">
-                        <p>Results will appear here.</p>
+                        <p>نتایج اینجا نمایش داده می‌شوند.</p>
                     </div>
                 )}
                 {result && (
                     <div className="space-y-4">
                         <div>
-                            <h3 className="font-semibold mb-1">Nutritional Information</h3>
+                            <h3 className="font-semibold mb-1">اطلاعات تغذیه‌ای</h3>
                             <p className="text-sm whitespace-pre-wrap">{result.nutritionalInformation}</p>
                         </div>
                          <Alert variant="destructive">
                             <AlertCircle className="h-4 w-4" />
-                            <AlertTitle>Health Warnings</AlertTitle>
+                            <AlertTitle>هشدارهای سلامتی</AlertTitle>
                             <AlertDescription>
-                                {result.healthWarnings || "No specific warnings identified."}
+                                {result.healthWarnings || "هشدار خاصی شناسایی نشد."}
                             </AlertDescription>
                         </Alert>
                     </div>
