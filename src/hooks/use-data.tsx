@@ -123,7 +123,7 @@ const defaultInitialState: AppData = {
     notifications: 'push',
     bmi: 0,
     bmr: 0,
-    calorieGoal: 2000,
+    calorieGoal: 0,
     onboarded: false,
   },
   meals: [],
@@ -136,23 +136,7 @@ const defaultInitialState: AppData = {
   fastingStartTime: null,
   fastingLogs: [],
   workouts: [],
-  teams: [
-    { 
-        id: 'friends-workout', 
-        name: 'گروه دوستان', 
-        description: 'چالش‌های تناسب اندام با دوستان',
-        challengeName: 'چالش پلانک گروهی',
-        members: [
-            { id: 'user1', name: 'علی', progress: 75, avatar: 'https://picsum.photos/seed/ali/40/40' },
-            { id: 'user2', name: 'سارا', progress: 80, avatar: 'https://picsum.photos/seed/sara/40/40' },
-            { id: 'user3', name: 'مریم', progress: 60, avatar: 'https://picsum.photos/seed/maryam/40/40' },
-        ],
-        messages: [
-            { userId: 'user2', text: 'عالی بود، علی!', timestamp: 'دیروز' },
-            { userId: 'user1', text: 'ممنون! امروز هم ادامه می‌دیم.', timestamp: 'امروز' },
-        ]
-    }
-  ]
+  teams: []
 };
 
 // Create the context
