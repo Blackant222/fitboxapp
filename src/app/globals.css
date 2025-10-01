@@ -87,4 +87,6 @@
     box-shadow: inset 4px 4px 8px hsl(var(--background) / 0.7), inset -4px -4px 8px #ffffff;
   }
    .dark .shadow-soft-inset {
-    box-shadow: inset 4px 4px 8px hsl(var(--background) / 0.7), inset -4px -4px 
+    box-shadow: inset 4px 4px 8px hsl(var(--background) / 0.7), inset -4px -4px 8px hsl(var(--card) / 0.5);
+  }
+}
