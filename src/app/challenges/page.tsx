@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -10,12 +9,9 @@ import { Badge } from '@/components/ui/badge';
 import { Award, Flame, Users, Star } from 'lucide-react';
 import Confetti from 'react-confetti';
 import Image from 'next/image';
+import { useData } from '@/hooks/use-data';
 
-const activeChallenges = [
-  { id: 'plank', name: 'چالش پلانک ۳۰ روزه', progress: 16, description: 'روز ۵ از ۳۰', dailyTask: 'پلانک ۶۰ ثانیه' },
-  { id: 'squat', name: 'چالش اسکوات ۳۰ روزه', progress: 6, description: 'روز ۲ از ۳۰', dailyTask: '۲۰ اسکوات' },
-];
-
+// This would come from a static config or an API in a real app
 const recommendedChallenges = [
   { id: 'running', name: 'چالش دویدن برای استقامت', description: 'قدرت هوازی خود را افزایش دهید.', difficulty: 'متوسط', image: 'https://picsum.photos/seed/running/400/200' },
   { id: 'yoga', name: 'چالش یوگا برای آرامش', description: 'انعطاف و آرامش ذهن را بهبود ببخشید.', difficulty: 'آسان', image: 'https://picsum.photos/seed/yoga/400/200' },
@@ -27,9 +23,14 @@ const groupProgress = [
 
 export default function FitnessChallengesPage() {
   const [showConfetti, setShowConfetti] = useState(false);
+  const { user, challenges, updateChallenge } = useData();
 
-  const handleTaskComplete = () => {
+  const handleTaskComplete = (challengeId: string) => {
     setShowConfetti(true);
+    const challenge = challenges.find(c => c.id === challengeId);
+    if(challenge && challenge.progress < challenge.totalDays) {
+      updateChallenge(challengeId, { progress: challenge.progress + 1 });
+    }
     setTimeout(() => setShowConfetti(false), 5000);
   };
 
@@ -49,10 +50,10 @@ export default function FitnessChallengesPage() {
         <CardHeader className="flex-row items-center justify-between">
           <div>
             <CardTitle className="text-2xl font-bold text-primary">چالش‌های شما</CardTitle>
-            <CardDescription>علی، آماده‌اید برای یک چالش جدید؟</CardDescription>
+            <CardDescription>{user.name}، آماده‌اید برای یک چالش جدید؟</CardDescription>
           </div>
           <Link href="/teams">
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" className="glassmorphic">
                 <Award className="h-6 w-6 text-secondary" />
             </Button>
           </Link>
@@ -68,22 +69,22 @@ export default function FitnessChallengesPage() {
         <div>
           <h2 className="text-lg font-bold mb-2">چالش‌های فعال</h2>
           <div className="space-y-4">
-            {activeChallenges.map((challenge) => (
+            {challenges.length > 0 ? challenges.map((challenge) => (
               <Card key={challenge.id} className="glassmorphic overflow-hidden">
                 <CardHeader>
                   <div className="flex justify-between items-center">
                     <CardTitle className="text-base text-foreground/80">{challenge.name}</CardTitle>
                     <Badge variant="outline" className="border-primary text-primary">
                         <Star className="ml-1 h-3 w-3" />
-                        روز ۵
+                        روز {challenge.progress}
                     </Badge>
                   </div>
                   <CardDescription>{challenge.description}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <Progress value={challenge.progress} />
+                  <Progress value={(challenge.progress / challenge.totalDays) * 100} />
                   <div className='flex gap-2'>
-                    <Button onClick={handleTaskComplete} size="sm" className="flex-1 glassmorphic">
+                    <Button onClick={() => handleTaskComplete(challenge.id)} size="sm" className="flex-1 glassmorphic">
                       انجام شد: {challenge.dailyTask}
                     </Button>
                      <Button size="sm" variant="outline" asChild className="flex-1 glassmorphic">
@@ -92,7 +93,7 @@ export default function FitnessChallengesPage() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+            )) : <p className="text-center text-muted-foreground py-4">چالشی فعال نیست.</p>}
           </div>
         </div>
 

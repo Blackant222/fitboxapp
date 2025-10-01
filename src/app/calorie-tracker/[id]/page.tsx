@@ -4,35 +4,44 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Edit, Trash2 } from 'lucide-react';
 import Image from 'next/image';
-
-// Mock data, in a real app this would be fetched from an API
-const mealData = {
-  id: '1',
-  name: 'ناهار: سالاد مرغ',
-  calories: 450,
-  nutrients: 'پروتئین: ۳۰ گرم، کربوهیدرات: ۱۵ گرم، چربی: ۲۰ گرم',
-  date: '۱۴۰۳/۰۴/۲۰',
-  photoUrl: 'https://picsum.photos/seed/salad/600/400',
-};
+import { useData } from '@/hooks/use-data';
+import { notFound, useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 export default function MealEntryPage({ params }: { params: { id: string } }) {
-  // Fetch meal data based on params.id
-  const meal = mealData;
+  const { meals, removeMeal } = useData();
+  const router = useRouter();
+  const { toast } = useToast();
+  const meal = meals.find(m => m.id === params.id);
+
+  if (!meal) {
+    return notFound();
+  }
+
+  const handleDelete = () => {
+    removeMeal(params.id);
+    toast({
+      title: 'وعده غذایی حذف شد',
+      description: `"${meal.name}" از تاریخچه شما پاک شد.`,
+      variant: 'destructive',
+    });
+    router.push('/calorie-tracker/history');
+  };
 
   return (
     <div className="space-y-8">
-      <Card className="shadow-soft">
+      <Card className="glassmorphic">
         <CardHeader>
           <div className="flex justify-between items-start">
             <div>
               <CardTitle>{meal.name}</CardTitle>
-              <CardDescription>{meal.date}</CardDescription>
+              <CardDescription>{new Date(meal.date).toLocaleDateString('fa-IR')}</CardDescription>
             </div>
             <div className="flex gap-2">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className='glassmorphic'>
                 <Edit className="h-5 w-5" />
               </Button>
-              <Button variant="ghost" size="icon" className="text-destructive">
+              <Button variant="ghost" size="icon" className="text-destructive glassmorphic" onClick={handleDelete}>
                 <Trash2 className="h-5 w-5" />
               </Button>
             </div>
@@ -40,11 +49,11 @@ export default function MealEntryPage({ params }: { params: { id: string } }) {
         </CardHeader>
         <CardContent className="space-y-4">
           {meal.photoUrl && (
-            <div className="relative h-64 w-full rounded-lg overflow-hidden shadow-soft-inset">
+            <div className="relative h-64 w-full rounded-lg overflow-hidden shadow-inner">
               <Image src={meal.photoUrl} alt={meal.name} layout="fill" objectFit="cover" />
             </div>
           )}
-          <Card className="bg-secondary shadow-soft">
+          <Card className="bg-secondary/20 glassmorphic">
             <CardContent className="p-4 space-y-2">
               <div>
                 <p className="text-sm font-semibold text-muted-foreground">کالری</p>

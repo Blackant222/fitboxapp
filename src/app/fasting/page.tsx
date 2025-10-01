@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -7,46 +6,63 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
+import { useData } from "@/hooks/use-data";
+import { useToast } from "@/hooks/use-toast";
 
 type FastingState = "idle" | "fasting" | "eating";
 
 export default function FastingTrackerPage() {
-  const [fastingState, setFastingState] = useState<FastingState>("idle");
-  const [startTime, setStartTime] = useState<number | null>(null);
+  const { user, fastingState, setFastingState, fastingStartTime, setFastingStartTime, addFastingLog } = useData();
   const [elapsedTime, setElapsedTime] = useState(0);
+  const { toast } = useToast();
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
-    if (fastingState === "fasting" && startTime) {
+    if (fastingState === "fasting" && fastingStartTime) {
+      // Recalculate elapsed time on load
+      setElapsedTime(Date.now() - fastingStartTime);
       timer = setInterval(() => {
-        setElapsedTime(Date.now() - startTime);
+        setElapsedTime(Date.now() - fastingStartTime);
       }, 1000);
+    } else {
+        setElapsedTime(0);
     }
     return () => clearInterval(timer);
-  }, [fastingState, startTime]);
-
-  const startFast = () => {
-    setFastingState("fasting");
-    setStartTime(Date.now());
-    setElapsedTime(0);
-  };
-
-  const endFast = () => {
-    setFastingState("eating");
-  };
-  
-  const resetTracker = () => {
-    setFastingState("idle");
-    setStartTime(null);
-    setElapsedTime(0);
-  };
+  }, [fastingState, fastingStartTime]);
 
   const formatTime = (ms: number) => {
+    if (ms < 0) ms = 0;
     const totalSeconds = Math.floor(ms / 1000);
     const hours = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
     const minutes = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
     const seconds = (totalSeconds % 60).toString().padStart(2, '0');
     return `${hours}:${minutes}:${seconds}`;
+  };
+
+  const startFast = () => {
+    const now = Date.now();
+    setFastingStartTime(now);
+    setFastingState("fasting");
+    toast({ title: 'روزه شروع شد!', description: 'پنجره روزه‌داری شما آغاز شد.' });
+  };
+
+  const endFast = () => {
+    setFastingState("eating");
+    if(fastingStartTime) {
+        addFastingLog({
+            id: crypto.randomUUID(),
+            date: new Date().toISOString(),
+            duration: formatTime(elapsedTime),
+            schedule: '16:8' // This should be dynamic based on user settings
+        });
+    }
+    toast({ title: 'روزه تمام شد!', description: 'نوش جان! پنجره خوردن شما شروع شد.' });
+  };
+  
+  const resetTracker = () => {
+    setFastingState("idle");
+    setFastingStartTime(null);
+    setElapsedTime(0);
   };
 
   const clockImage = PlaceHolderImages.find(img => img.id === "fastingClock")!;

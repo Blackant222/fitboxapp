@@ -17,6 +17,14 @@ import { useToast } from '@/hooks/use-toast';
 import { estimateCaloriesFromPhoto, CalorieEstimationFromPhotoOutput } from '@/ai/flows/calorie-estimation-from-photo';
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useData } from '@/hooks/use-data';
+import { useForm, SubmitHandler } from 'react-hook-form';
+
+type ManualMealForm = {
+  name: string;
+  calories: number;
+  nutrients: string;
+}
 
 export default function AddMealPage() {
   const [photo, setPhoto] = useState<File | null>(null);
@@ -25,6 +33,9 @@ export default function AddMealPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
+  const { addMeal } = useData();
+
+  const { register, handleSubmit, reset } = useForm<ManualMealForm>();
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -59,13 +70,41 @@ export default function AddMealPage() {
     }
   };
 
-  const handleSave = () => {
-    // Logic to save meal data
+  const handleSaveFromPhoto = () => {
+    if(!result || !preview) return;
+    
+    addMeal({
+      id: crypto.randomUUID(),
+      name: `وعده تخمینی`,
+      calories: result.estimatedCalories,
+      nutrients: result.estimatedNutrients,
+      date: new Date().toISOString(),
+      photoUrl: preview
+    });
+    
     toast({
         title: "وعده غذایی ذخیره شد",
         description: "این وعده به گزارش روزانه شما اضافه شد.",
     });
-    router.push('/calorie-tracker');
+    router.push('/calorie-tracker/history');
+  }
+
+  const onManualSubmit: SubmitHandler<ManualMealForm> = (data) => {
+    addMeal({
+      id: crypto.randomUUID(),
+      name: data.name,
+      calories: Number(data.calories),
+      nutrients: data.nutrients,
+      date: new Date().toISOString(),
+      photoUrl: `https://picsum.photos/seed/${data.name}/600/400`, // Placeholder image
+    });
+
+    toast({
+      title: "وعده غذایی ذخیره شد",
+      description: `${data.name} به گزارش روزانه شما اضافه شد.`,
+    });
+    reset();
+    router.push('/calorie-tracker/history');
   }
 
   return (
@@ -78,12 +117,12 @@ export default function AddMealPage() {
       </div>
 
        <Tabs defaultValue="photo" className="w-full">
-        <TabsList className="grid w-full grid-cols-2">
+        <TabsList className="grid w-full grid-cols-2 glassmorphic">
           <TabsTrigger value="photo"><Camera className="ml-2 h-4 w-4"/>با عکس</TabsTrigger>
           <TabsTrigger value="manual"><PenSquare className="ml-2 h-4 w-4"/>دستی</TabsTrigger>
         </TabsList>
         <TabsContent value="photo">
-            <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+            <Card className="glassmorphic">
                 <CardHeader>
                     <CardTitle>تخمین با هوش مصنوعی</CardTitle>
                     <CardDescription>یک عکس از غذای خود آپلود کنید.</CardDescription>
@@ -113,7 +152,7 @@ export default function AddMealPage() {
                         </div>
                     )}
                     {result && (
-                        <Card className="mt-4 bg-secondary/30">
+                        <Card className="mt-4 bg-secondary/30 glassmorphic">
                             <CardHeader>
                             <CardTitle className="text-xl">نتیجه تخمین</CardTitle>
                             </CardHeader>
@@ -125,7 +164,7 @@ export default function AddMealPage() {
                     )}
                 </CardContent>
                  <CardFooter>
-                    <Button onClick={handleSave} disabled={!result} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Button onClick={handleSaveFromPhoto} disabled={!result || isLoading} className="w-full glassmorphic">
                         <Save className="ml-2 h-4 w-4" />
                         ذخیره وعده غذایی
                     </Button>
@@ -133,25 +172,25 @@ export default function AddMealPage() {
             </Card>
         </TabsContent>
         <TabsContent value="manual">
-             <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
-                <CardHeader>
-                    <CardTitle>ورود دستی</CardTitle>
-                    <CardDescription>اطلاعات وعده غذایی را به صورت دستی وارد کنید.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <Input placeholder="نام غذا" className="bg-background/20"/>
-                    <Input type="number" placeholder="کالری" className="bg-background/20"/>
-                     <Input placeholder="پروتئین (گرم)" className="bg-background/20"/>
-                     <Input placeholder="کربوهیدرات (گرم)" className="bg-background/20"/>
-                     <Input placeholder="چربی (گرم)" className="bg-background/20"/>
-                </CardContent>
-                <CardFooter>
-                    <Button onClick={handleSave} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                        <Save className="ml-2 h-4 w-4" />
-                        ذخیره وعده غذایی
-                    </Button>
-                </CardFooter>
-            </Card>
+             <form onSubmit={handleSubmit(onManualSubmit)}>
+              <Card className="glassmorphic">
+                  <CardHeader>
+                      <CardTitle>ورود دستی</CardTitle>
+                      <CardDescription>اطلاعات وعده غذایی را به صورت دستی وارد کنید.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                      <Input {...register('name', { required: true })} placeholder="نام غذا" className="bg-background/20"/>
+                      <Input {...register('calories', { required: true })} type="number" placeholder="کالری" className="bg-background/20"/>
+                      <Input {...register('nutrients')} placeholder="مواد مغذی (مثلا: پروتئین ۳۰گرم...)" className="bg-background/20"/>
+                  </CardContent>
+                  <CardFooter>
+                      <Button type="submit" className="w-full glassmorphic">
+                          <Save className="ml-2 h-4 w-4" />
+                          ذخیره وعده غذایی
+                      </Button>
+                  </CardFooter>
+              </Card>
+             </form>
         </TabsContent>
       </Tabs>
     </div>

@@ -1,17 +1,13 @@
-
 "use client";
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useData } from "@/hooks/use-data";
 
 export default function SettingsPage() {
-    // Client-side rendering guard
-    const [isClient, setIsClient] = useState(false);
-    useEffect(() => {
-        setIsClient(true);
-    }, []);
+    const { user } = useData();
 
     return (
     <div className="space-y-6">
@@ -25,22 +21,22 @@ export default function SettingsPage() {
         <Card className="glassmorphic">
             <CardHeader>
                 <CardTitle className="text-lg">پروفایل</CardTitle>
-                <CardDescription>علی حسینی - ali@example.com</CardDescription>
+                <CardDescription>{user.name} - (برای ویرایش کلیک کنید)</CardDescription>
             </CardHeader>
             <CardContent>
                 <Button asChild variant="link" className="p-0 text-secondary">
-                    <Link href="/settings/profile">ویرایش پروفایل</Link>
+                    <Link href="/onboarding">ویرایش پروفایل و اهداف</Link>
                 </Button>
             </CardContent>
         </Card>
         <Card className="glassmorphic">
             <CardHeader>
                 <CardTitle className="text-lg">نوتیفیکیشن‌ها</CardTitle>
-                <CardDescription>نوتیفیکیشن‌های روزه: روشن</CardDescription>
-            </CardHeader>
+                <CardDescription>ترجیح فعلی: {user.notifications}</CardDescription>
+            </Header>
             <CardContent>
                  <Button asChild variant="link" className="p-0 text-secondary">
-                    <Link href="/settings/notifications">مدیریت نوتیفیکیشن‌ها</Link>
+                    <Link href="/fasting/setup">مدیریت نوتیفیکیشن‌ها</Link>
                 </Button>
             </CardContent>
         </Card>
@@ -50,10 +46,10 @@ export default function SettingsPage() {
             <h3 className="text-lg font-bold text-center">دسترسی سریع</h3>
             <div className="grid grid-cols-1 gap-4">
                 <Button asChild variant="outline" className="glassmorphic">
-                    <Link href="/settings/profile">ویرایش پروفایل</Link>
+                    <Link href="/onboarding">ویرایش پروفایل</Link>
                 </Button>
                 <Button asChild variant="outline" className="glassmorphic">
-                    <Link href="/settings/notifications">نوتیفیکیشن‌ها</Link>
+                    <Link href="/fasting/setup">نوتیفیکیشن‌ها</Link>
                 </Button>
                  <Button asChild variant="outline" className="glassmorphic">
                     <Link href="/privacy">سیاست حفظ حریم خصوصی</Link>

@@ -1,4 +1,3 @@
-// src/app/nutrition/page.tsx
 'use client';
 
 import Link from 'next/link';
@@ -7,33 +6,8 @@ import { Camera, ChefHat, Timer, ScanLine, ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { motion } from 'framer-motion';
-
-const nutritionFeatures = [
-  {
-    href: '/calorie-tracker',
-    title: 'شمارنده کالری',
-    description: 'هدف: ۲۰۰۰, مصرف: ۱۲۰۰ کالری',
-    icon: Camera
-  },
-  {
-    href: '/meal-planner',
-    title: 'برنامه‌ریز غذا',
-    description: 'شام امشب: سالاد مرغ',
-    icon: ChefHat
-  },
-  {
-    href: '/fasting',
-    title: 'ردیاب روزه',
-    description: 'ناشتا: ۳ ساعت باقی‌مانده',
-    icon: Timer
-  },
-  {
-    href: '/scanner',
-    title: 'اسکنر محصول',
-    description: 'آخرین اسکن: شیر, ۱۲۰ کالری',
-    icon: ScanLine
-  },
-];
+import { useData } from '@/hooks/use-data';
+import { useEffect, useState } from 'react';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20, scale: 0.95 },
@@ -49,6 +23,59 @@ const cardVariants = {
 };
 
 export default function NutritionPage() {
+  const { user, meals, fastingState, fastingStartTime } = useData();
+  const [fastingTimeLeft, setFastingTimeLeft] = useState('۰۰:۰۰:۰۰');
+
+  const consumedCalories = meals
+    .filter(meal => new Date(meal.date).toDateString() === new Date().toDateString())
+    .reduce((total, meal) => total + meal.calories, 0);
+  
+  const calorieGoal = 2000; // This should come from user profile
+  const calorieProgress = (consumedCalories / calorieGoal) * 100;
+  
+  useEffect(() => {
+    if (fastingState === 'fasting' && fastingStartTime) {
+      const interval = setInterval(() => {
+        // Assuming a 16-hour fast for this display
+        const endTime = fastingStartTime + 16 * 60 * 60 * 1000;
+        const remaining = endTime - Date.now();
+        if (remaining > 0) {
+          const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
+          const minutes = Math.floor((remaining / 1000 / 60) % 60).toString().padStart(2, '0');
+          const seconds = Math.floor((remaining / 1000) % 60).toString().padStart(2, '0');
+          setFastingTimeLeft(`${hours}:${minutes}:${seconds}`);
+        } else {
+          setFastingTimeLeft('۰۰:۰۰:۰۰');
+        }
+      }, 1000);
+      return () => clearInterval(interval);
+    } else {
+      setFastingTimeLeft('۰۰:۰۰:۰۰');
+    }
+  }, [fastingState, fastingStartTime]);
+
+
+  const nutritionFeatures = [
+    // Calorie tracker is special
+    {
+      href: '/meal-planner',
+      title: 'برنامه‌ریز غذا',
+      description: 'شام امشب: سالاد مرغ',
+      icon: ChefHat
+    },
+    {
+      href: '/fasting',
+      title: 'ردیاب روزه',
+      description: `ناشتا: ${fastingTimeLeft} باقی‌مانده`,
+      icon: Timer
+    },
+    {
+      href: '/scanner',
+      title: 'اسکنر محصول',
+      description: 'آخرین اسکن: شیر, ۱۲۰ کالری',
+      icon: ScanLine
+    },
+  ];
 
   return (
     <div className="space-y-6">
@@ -58,16 +85,16 @@ export default function NutritionPage() {
         variants={cardVariants}
         custom={0}
        >
-        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <div className='flex justify-between items-center'>
               <div>
                   <CardTitle className="text-primary text-opacity-90">تغذیه شما</CardTitle>
-                  <CardDescription>علی، امروز چطور به هدفت نزدیک می‌شی؟</CardDescription>
+                  <CardDescription>{user.name}، امروز چطور به هدفت نزدیک می‌شی؟</CardDescription>
               </div>
               <Avatar className="h-12 w-12 border-2 border-primary/50">
                 <AvatarImage src="https://picsum.photos/seed/user/100/100" />
-                <AvatarFallback>ش</AvatarFallback>
+                <AvatarFallback>{user.name?.[0]}</AvatarFallback>
               </Avatar>
             </div>
           </CardHeader>
@@ -80,11 +107,11 @@ export default function NutritionPage() {
             animate="visible"
             variants={cardVariants}
             custom={1}
-            className="bg-glass/80 backdrop-blur-2xl border-l-4 border-primary rounded-xl shadow-glass p-4 flex items-center justify-between"
+            className="glassmorphic border-l-4 border-primary rounded-xl p-4 flex items-center justify-between"
         >
             <div className='space-y-2'>
                 <CardTitle className='text-lg'>شمارنده کالری</CardTitle>
-                <p className='text-2xl font-bold text-accent'>۱۲۰۰<span className='text-sm text-muted-foreground'>/۲۰۰۰ kcal</span></p>
+                <p className='text-2xl font-bold text-accent'>{consumedCalories}<span className='text-sm text-muted-foreground'>/{calorieGoal} kcal</span></p>
             </div>
              <div className="relative h-20 w-20">
                 <svg className="h-full w-full" viewBox="0 0 36 36">
@@ -97,19 +124,19 @@ export default function NutritionPage() {
                     <motion.path
                     className="stroke-current text-accent"
                     strokeWidth="3"
-                    strokeDasharray="60, 100"
+                    strokeDasharray={`${calorieProgress}, 100`}
                     strokeLinecap="round"
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                     fill="none"
                     initial={{ strokeDasharray: "0, 100" }}
-                    animate={{ strokeDasharray: "60, 100" }}
+                    animate={{ strokeDasharray: `${calorieProgress}, 100` }}
                     transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
                     />
                 </svg>
              </div>
         </motion.div>
 
-        {nutritionFeatures.slice(1).map((feature, i) => (
+        {nutritionFeatures.map((feature, i) => (
           <Link href={feature.href} key={feature.href} className="block">
             <motion.div 
                 initial="hidden"
@@ -117,7 +144,7 @@ export default function NutritionPage() {
                 variants={cardVariants}
                 custom={i + 2}
             >
-              <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass hover:bg-white/20 transition-colors duration-300">
+              <Card className="glassmorphic hover:bg-primary/10 transition-colors duration-300">
                 <CardContent className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <feature.icon className="h-8 w-8 text-primary text-opacity-90" />
@@ -138,26 +165,26 @@ export default function NutritionPage() {
 
        <div className="space-y-4 pt-4">
             <h3 className="text-lg font-bold text-center">دسترسی سریع</h3>
-            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
-                <Button asChild variant="secondary" className='snap-center flex-shrink-0'>
+            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 no-scrollbar">
+                <Button asChild variant="secondary" className='snap-center flex-shrink-0 glassmorphic'>
                     <Link href="/calorie-tracker/add" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <Camera className='h-6 w-6'/>
                         <span className='text-xs mt-1'>اضافه کردن غذا</span>
                     </Link>
                 </Button>
-                <Button asChild variant="secondary" className='snap-center flex-shrink-0'>
+                <Button asChild variant="secondary" className='snap-center flex-shrink-0 glassmorphic'>
                     <Link href="/meal-planner/add" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <ChefHat className='h-6 w-6'/>
                         <span className='text-xs mt-1'>برنامه غذایی</span>
                     </Link>
                 </Button>
-                <Button asChild variant="secondary" className='snap-center flex-shrink-0'>
+                <Button asChild variant="secondary" className='snap-center flex-shrink-0 glassmorphic'>
                     <Link href="/scanner/new" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <ScanLine className='h-6 w-6'/>
                         <span className='text-xs mt-1'>اسکن محصول</span>
                     </Link>
                 </Button>
-                 <Button asChild variant="secondary" className='snap-center flex-shrink-0'>
+                 <Button asChild variant="secondary" className='snap-center flex-shrink-0 glassmorphic'>
                     <Link href="/fasting/setup" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <Timer className='h-6 w-6'/>
                         <span className='text-xs mt-1'>تنظیم روزه</span>

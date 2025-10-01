@@ -1,5 +1,4 @@
-// src/app/workouts/page.tsx
-"use client";
+'use client';
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
@@ -15,11 +14,7 @@ import {
 } from "@/components/ui/accordion";
 import Image from "next/image";
 import { motion } from 'framer-motion';
-
-const mockRecentWorkouts = [
-  { id: '1', name: "پرس سینه", date: "۱۴۰۳/۰۴/۲۲", details: "3x10, 80kg", image: "https://picsum.photos/seed/benchpress/100/100" },
-  { id: '2', name: "اسکوات", date: "۱۴۰۳/۰۴/۲۰", details: "4x8, 100kg", image: "https://picsum.photos/seed/squat/100/100" },
-];
+import { useData } from "@/hooks/use-data";
 
 const mockProgress = [
   { date: "فروردین", volume: 2000 },
@@ -52,16 +47,18 @@ const cardVariants = {
 
 
 export default function StrengthTrainingPage() {
+  const { user, workouts } = useData();
+
   return (
     <div className="space-y-6">
       <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={0}>
-        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <CardTitle className="text-primary text-opacity-90">تمرینات شما</CardTitle>
-            <CardDescription>علی، آماده یه تمرین قدرتی جدید هستی؟</CardDescription>
+            <CardDescription>{user.name}، آماده یه تمرین قدرتی جدید هستی؟</CardDescription>
           </CardHeader>
           <CardContent>
-            <Button asChild className="w-full">
+            <Button asChild className="w-full glassmorphic">
               <Link href="/workouts/new">ثبت تمرین جدید</Link>
             </Button>
           </CardContent>
@@ -70,7 +67,7 @@ export default function StrengthTrainingPage() {
 
       <div className="space-y-4">
         <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={1}>
-            <Card className="bg-glass/80 backdrop-blur-2xl border-l-4 border-primary rounded-xl shadow-glass">
+            <Card className="glassmorphic border-l-4 border-primary rounded-xl">
               <CardHeader>
                 <CardTitle>تمرینات اخیر</CardTitle>
               </CardHeader>
@@ -79,19 +76,19 @@ export default function StrengthTrainingPage() {
                     <AccordionItem value="recent-workouts">
                         <AccordionTrigger>نمایش تمرینات</AccordionTrigger>
                         <AccordionContent>
-                            {mockRecentWorkouts.map(workout => (
+                          {workouts.length > 0 ? workouts.map(workout => (
                             <Link href={`/workouts/${workout.id}`} key={workout.id} className="block my-2">
-                                <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass hover:bg-white/20 transition-colors duration-300">
+                                <Card className="glassmorphic hover:bg-primary/10 transition-colors duration-300">
                                 <CardContent className="p-4 flex items-center gap-4">
                                     <Image src={workout.image} alt={workout.name} width={50} height={50} className="rounded-lg"/>
                                     <div>
                                         <p className="font-bold">{workout.name}</p>
-                                        <p className="text-sm text-muted-foreground">{workout.date} - {workout.details}</p>
+                                        <p className="text-sm text-muted-foreground">{new Date(workout.date).toLocaleDateString('fa-IR')} - {workout.details}</p>
                                     </div>
                                 </CardContent>
                                 </Card>
                             </Link>
-                            ))}
+                            )) : <p className="text-muted-foreground text-center py-4">هنوز تمرینی ثبت نشده است.</p>}
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
@@ -100,7 +97,7 @@ export default function StrengthTrainingPage() {
         </motion.div>
 
         <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={2}>
-            <Card className="bg-glass/80 backdrop-blur-2xl border-l-4 border-accent rounded-xl shadow-glass">
+            <Card className="glassmorphic border-l-4 border-accent rounded-xl">
               <CardHeader>
                 <CardTitle>پیشرفت حجم کل</CardTitle>
               </CardHeader>
@@ -110,7 +107,7 @@ export default function StrengthTrainingPage() {
                     <CartesianGrid vertical={false} />
                     <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} />
                     <YAxis tickLine={false} axisLine={false} />
-                    <ChartTooltip cursor={false} content={<ChartTooltipContent className="bg-glass backdrop-blur-lg" />} />
+                    <ChartTooltip cursor={false} content={<ChartTooltipContent className="glassmorphic" />} />
                     <Bar dataKey="volume" fill="var(--color-volume)" radius={8} />
                   </BarChart>
                 </ChartContainer>
@@ -122,13 +119,13 @@ export default function StrengthTrainingPage() {
         </motion.div>
 
         <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={3}>
-            <Card className="bg-glass/80 backdrop-blur-2xl border-l-4 border-secondary rounded-xl shadow-glass">
+            <Card className="glassmorphic border-l-4 border-secondary rounded-xl">
               <CardHeader>
                 <CardTitle>تمرینات پشت میز</CardTitle>
                 <CardDescription>تمرینات کوتاه ۱-۵ دقیقه‌ای برای رفع خستگی.</CardDescription>
               </CardHeader>
               <CardContent>
-                <Button asChild className="w-full">
+                <Button asChild className="w-full glassmorphic">
                     <Link href="/office-workout">شروع تمرین</Link>
                 </Button>
               </CardContent>
@@ -138,20 +135,20 @@ export default function StrengthTrainingPage() {
       
        <div className="space-y-4 pt-4">
             <h3 className="text-lg font-bold text-center">دسترسی سریع</h3>
-            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
-                <Button asChild variant="secondary" className="snap-center flex-shrink-0">
+            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 no-scrollbar">
+                <Button asChild variant="secondary" className="snap-center flex-shrink-0 glassmorphic">
                      <Link href="/workouts/new" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <Dumbbell className='h-6 w-6'/>
                         <span className="text-xs mt-1">تمرین جدید</span>
                     </Link>
                 </Button>
-                <Button asChild variant="secondary" className="snap-center flex-shrink-0">
+                <Button asChild variant="secondary" className="snap-center flex-shrink-0 glassmorphic">
                      <Link href="/workouts/history" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <History className='h-6 w-6'/>
                         <span className="text-xs mt-1">تاریخچه</span>
                     </Link>
                 </Button>
-                 <Button asChild variant="secondary" className="snap-center flex-shrink-0">
+                 <Button asChild variant="secondary" className="snap-center flex-shrink-0 glassmorphic">
                      <Link href="/office-workout" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <Briefcase className='h-6 w-6'/>
                         <span className="text-xs mt-1">پشت میز</span>

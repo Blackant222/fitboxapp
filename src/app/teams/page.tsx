@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -6,14 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Users, ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
-
-// Mock data
-const teams = [
-    { id: 'friends-workout', name: 'گروه دوستان', progress: 75, members: 3 },
-    { id: 'family-challenge', name: 'چالش خانوادگی', progress: 50, members: 5 },
-];
+import { useData } from '@/hooks/use-data';
 
 export default function TeamsPage() {
+  const { teams } = useData();
+
   return (
     <div className="space-y-6">
       <Card className="glassmorphic">
@@ -29,7 +25,9 @@ export default function TeamsPage() {
       </Card>
 
       <div className="space-y-4">
-        {teams.map(team => (
+        {teams.length > 0 ? teams.map(team => {
+          const teamProgress = team.members.reduce((acc, m) => acc + m.progress, 0) / team.members.length;
+          return (
            <Link href={`/teams/${team.id}`} key={team.id} className="block">
                 <Card className="glassmorphic">
                     <CardContent className="p-4 flex justify-between items-center">
@@ -37,17 +35,20 @@ export default function TeamsPage() {
                             <Users className="h-8 w-8 text-primary" />
                             <div>
                                 <p className="font-semibold">{team.name}</p>
-                                <p className="text-sm text-muted-foreground">{team.members} عضو - میانگین {team.progress}%</p>
+                                <p className="text-sm text-muted-foreground">{team.members.length} عضو - میانگین {Math.round(teamProgress)}%</p>
                             </div>
                         </div>
                         <ChevronLeft className="h-6 w-6 text-muted-foreground" />
                     </CardContent>
                     <CardContent className="px-4 pb-4">
-                         <Progress value={team.progress} />
+                         <Progress value={teamProgress} />
                     </CardContent>
                 </Card>
             </Link>
-        ))}
+          )}
+        ) : (
+          <p className="text-muted-foreground text-center py-8">شما در هیچ گروهی عضو نیستید.</p>
+        )}
       </div>
     </div>
   );

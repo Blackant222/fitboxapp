@@ -9,13 +9,16 @@ import { useToast } from "@/hooks/use-toast";
 import { suggestRecipes, RecipeSuggestionOutput } from "@/ai/flows/recipe-suggestion-based-on-ingredients";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
+import { useData } from "@/hooks/use-data";
+import type { Recipe } from "@/hooks/use-data";
 
 export default function AddIngredientsPage() {
   const [ingredients, setIngredients] = useState("");
   const [preferences, setPreferences] = useState("");
-  const [result, setResult] = useState<RecipeSuggestionOutput | null>(null);
+  const [suggestedRecipes, setSuggestedRecipes] = useState<string[] | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const { addRecipe } = useData();
 
   const handleGeneration = async () => {
     if (!ingredients) {
@@ -28,11 +31,11 @@ export default function AddIngredientsPage() {
     }
 
     setIsLoading(true);
-    setResult(null);
+    setSuggestedRecipes(null);
 
     try {
-      const recipesResult = await suggestRecipes({ ingredients, dietaryPreferences: preferences });
-      setResult(recipesResult);
+      const { recipes } = await suggestRecipes({ ingredients, dietaryPreferences: preferences });
+      setSuggestedRecipes(recipes);
     } catch (error) {
       console.error(error);
       toast({
@@ -45,9 +48,25 @@ export default function AddIngredientsPage() {
     }
   };
 
+  const handleSaveRecipe = (recipeName: string) => {
+    // In a real app, you'd probably fetch full recipe details here
+    const newRecipe: Recipe = {
+        id: `recipe-${crypto.randomUUID()}`,
+        name: recipeName,
+        ingredients: ingredients.split(','),
+        instructions: "دستور پخت توسط هوش مصنوعی ایجاد شده است.",
+        nutrients: "اطلاعات تغذیه‌ای توسط هوش مصنوعی تخمین زده شده است.",
+    };
+    addRecipe(newRecipe);
+    toast({
+        title: "ذخیره شد!",
+        description: `"${recipeName}" به کتاب دستور پخت شما اضافه شد.`
+    });
+  }
+
   return (
     <div className="space-y-8">
-      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+      <Card className="glassmorphic">
         <CardHeader>
           <CardTitle>ایجاد دستور پخت</CardTitle>
           <CardDescription>مواد اولیه و ترجیحات خود را وارد کنید تا هوش مصنوعی برایتان دستور پخت پیشنهاد دهد.</CardDescription>
@@ -74,7 +93,7 @@ export default function AddIngredientsPage() {
               className="bg-background/20"
             />
           </div>
-          <Button onClick={handleGeneration} disabled={isLoading} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+          <Button onClick={handleGeneration} disabled={isLoading} className="w-full glassmorphic">
             {isLoading ? (
               <Loader2 className="ml-2 h-4 w-4 animate-spin" />
             ) : (
@@ -85,8 +104,8 @@ export default function AddIngredientsPage() {
         </CardContent>
       </Card>
       
-      {(isLoading || result) && (
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+      {(isLoading || suggestedRecipes) && (
+        <Card className="glassmorphic">
             <CardHeader>
                 <CardTitle>دستور پخت‌های پیشنهادی</CardTitle>
             </CardHeader>
@@ -96,24 +115,23 @@ export default function AddIngredientsPage() {
                     <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 </div>
                 )}
-                {result && result.recipes.length > 0 && (
+                {suggestedRecipes && suggestedRecipes.length > 0 && (
                 <ul className="space-y-2">
-                    {result.recipes.map((recipe, index) => (
-                    <li key={index} className="flex items-center justify-between gap-2 p-3 rounded-lg bg-secondary/30">
+                    {suggestedRecipes.map((recipe, index) => (
+                    <li key={index} className="flex items-center justify-between gap-2 p-3 rounded-lg bg-secondary/30 glassmorphic">
                         <div className="flex items-center gap-2">
                             <Utensils className="h-5 w-5 text-primary" />
-                            <Link href={`/meal-planner/recipe-${index}`} className="hover:underline">
-                                <span>{recipe}</span>
-                            </Link>
+                            {/* In a real app, clicking this would fetch details before viewing */}
+                            <span className="hover:underline cursor-pointer">{recipe}</span>
                         </div>
-                         <Button size="sm" variant="ghost">
+                         <Button size="sm" variant="ghost" className="glassmorphic" onClick={() => handleSaveRecipe(recipe)}>
                             <Save className="h-4 w-4"/>
                         </Button>
                     </li>
                     ))}
                 </ul>
                 )}
-                {!isLoading && !result && (
+                {!isLoading && !suggestedRecipes && (
                 <div className="flex items-center justify-center h-24 text-muted-foreground">
                     <p>دستور پخت‌ها اینجا نمایش داده می‌شوند.</p>
                 </div>

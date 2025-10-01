@@ -4,38 +4,49 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Trash2, PlusCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-
-// Mock data, in a real app this would be fetched
-const recipeData = {
-  id: 'recipe-0',
-  name: 'سالاد مرغ و کینوا',
-  ingredients: [
-    '۲۰۰ گرم سینه مرغ',
-    '۱ پیمانه کینوا پخته',
-    '۱ عدد خیار',
-    '۱ عدد گوجه فرنگی',
-    '۱/۴ پیمانه پیاز قرمز',
-    'سس لیمو و روغن زیتون',
-  ],
-  instructions: 'مرغ پخته را خرد کنید. کینوا، سبزیجات خرد شده و مرغ را مخلوط کنید. سس را اضافه کرده و سرو کنید.',
-  nutrients: 'کالری: ۴۵۰، پروتئین: ۴۰ گرم، کربوهیدrat: ۳۰ گرم، چربی: ۲۰ گرم',
-};
+import { useData } from '@/hooks/use-data';
+import { notFound, useRouter } from 'next/navigation';
 
 export default function RecipePage({ params }: { params: { id: string } }) {
-  // Fetch recipe based on params.id
-  const recipe = recipeData;
+  const { recipes, mealPlans, addRecipeToPlan, removeRecipe } = useData();
+  const recipe = recipes.find(r => r.id === params.id);
   const { toast } = useToast();
+  const router = useRouter();
+
+  if (!recipe) {
+    return notFound();
+  }
 
   const handleAddToPlan = () => {
+    // For simplicity, adding to the first plan. A real app would let you choose.
+    if (mealPlans.length > 0) {
+      addRecipeToPlan(mealPlans[0].id, recipe.id);
+      toast({
+          title: "به برنامه اضافه شد",
+          description: `${recipe.name} به برنامه غذایی شما اضافه شد.`
+      });
+    } else {
+       toast({
+          title: "برنامه‌ای یافت نشد",
+          description: `لطفا ابتدا یک برنامه غذایی بسازید.`,
+          variant: 'destructive'
+      });
+    }
+  }
+
+  const handleDelete = () => {
+    removeRecipe(recipe.id);
     toast({
-        title: "به برنامه اضافه شد",
-        description: `${recipe.name} به برنامه غذایی شما اضافه شد.`
-    })
+        title: "دستور پخت حذف شد",
+        description: `${recipe.name} از لیست شما حذف شد.`,
+        variant: 'destructive'
+    });
+    router.push('/meal-planner');
   }
 
   return (
     <div className="space-y-8">
-      <Card className="shadow-soft">
+      <Card className="glassmorphic">
         <CardHeader>
           <div className="flex justify-between items-start">
             <div>
@@ -43,7 +54,7 @@ export default function RecipePage({ params }: { params: { id: string } }) {
               <CardDescription>{recipe.nutrients}</CardDescription>
             </div>
             <div className="flex gap-2">
-              <Button variant="ghost" size="icon" className="text-destructive">
+              <Button variant="ghost" size="icon" className="text-destructive glassmorphic" onClick={handleDelete}>
                 <Trash2 className="h-5 w-5" />
               </Button>
             </div>
@@ -60,7 +71,7 @@ export default function RecipePage({ params }: { params: { id: string } }) {
             <h3 className="font-semibold mb-2 text-foreground">دستور پخت</h3>
             <p className="text-muted-foreground whitespace-pre-wrap">{recipe.instructions}</p>
           </div>
-           <Button onClick={handleAddToPlan} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+           <Button onClick={handleAddToPlan} className="w-full glassmorphic">
              <PlusCircle className="ml-2 h-4 w-4" />
              اضافه به برنامه
            </Button>
