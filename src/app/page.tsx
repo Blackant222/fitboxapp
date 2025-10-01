@@ -14,7 +14,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+      <Card className="glassmorphic">
         <CardContent className="p-4 flex items-center gap-4">
           <Avatar className="h-16 w-16">
             <AvatarImage src="https://picsum.photos/seed/user/100/100" />
@@ -28,7 +28,7 @@ export default function DashboardPage() {
       </Card>
 
       <div className="space-y-6">
-        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <CardTitle>چالش فعال: چالش پلانک</CardTitle>
           </CardHeader>
@@ -41,7 +41,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <CardTitle>وضعیت روزه‌داری</CardTitle>
           </CardHeader>
@@ -53,7 +53,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
         
-        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <CardTitle>یادآوری دارو و مکمل</CardTitle>
           </CardHeader>
@@ -68,7 +68,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-glass/80 backdrop-blur-2xl border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <CardTitle>آخرین تمرین</CardTitle>
           </CardHeader>
@@ -82,16 +82,16 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <Button asChild className="bg-primary/80 text-primary-foreground h-16 hover:bg-primary">
+        <Button asChild className="glassmorphic h-16">
           <Link href="/workouts/new"><Dumbbell className="ml-2"/>ثبت تمرین</Link>
         </Button>
-        <Button asChild className="bg-primary/80 text-primary-foreground h-16 hover:bg-primary">
+        <Button asChild className="glassmorphic h-16">
           <Link href="/scanner/new"><ScanLine className="ml-2"/>اسکن محصول</Link>
         </Button>
-        <Button asChild className="bg-primary/80 text-primary-foreground h-16 hover:bg-primary">
+        <Button asChild className="glassmorphic h-16">
           <Link href="/calorie-tracker/add"><Utensils className="ml-2"/>اضافه کردن غذا</Link>
         </Button>
-        <Button asChild className="bg-primary/80 text-primary-foreground h-16 hover:bg-primary">
+        <Button asChild className="glassmorphic h-16">
           <Link href="/teams"><Users className="ml-2"/>گروه‌ها</Link>
         </Button>
       </div>
