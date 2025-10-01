@@ -16,6 +16,7 @@ export interface User {
   notifications: 'push' | 'email' | 'none';
   bmi: number;
   bmr: number;
+  calorieGoal: number;
   onboarded: boolean;
 }
 
@@ -63,7 +64,7 @@ export interface Workout {
     id: string;
     name: string;
     date: string;
-    details: string;
+    details: string; // e.g. "3x10, 80kg"
     image: string;
 }
 
@@ -110,18 +111,19 @@ interface DataContextType extends AppData {
 // Default initial state
 const defaultInitialState: AppData = {
   user: {
-    name: 'علی', // Default name
-    age: 30,
+    name: '',
+    age: 18,
     gender: 'male',
-    weight: 75,
-    height: 180,
-    fitnessLevel: 'intermediate',
-    goals: ['muscle_gain'],
+    weight: 70,
+    height: 170,
+    fitnessLevel: 'beginner',
+    goals: [],
     diet: 'omnivore',
-    fasting: true,
+    fasting: false,
     notifications: 'push',
-    bmi: 23.1,
-    bmr: 1734,
+    bmi: 0,
+    bmr: 0,
+    calorieGoal: 2000,
     onboarded: false,
   },
   meals: [],

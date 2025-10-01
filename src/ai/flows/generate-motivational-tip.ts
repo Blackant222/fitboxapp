@@ -17,8 +17,9 @@ const GenerateMotivationalTipInputSchema = z.object({
   fitnessLevel: z.string().describe("The user's fitness level."),
   progress: z.object({
     challenges: z.object({
-      id: z.string(),
-      progress: z.number().describe('Progress percentage, e.g., 5/30'),
+      name: z.string(),
+      progress: z.number().describe('Progress in days, e.g., 5'),
+      totalDays: z.number(),
     }).optional(),
     workouts: z.object({
       count: z.number(),
@@ -47,7 +48,7 @@ Goals: {{{goals}}}
 Fitness Level: {{{fitnessLevel}}}
 Progress: {{{progress}}}
 
-Example: "علی، 5 روز مداومت در چالش پلانک عالیه! ادامه بدید!"
+Example: "علی، 5 روز مداومت در چالش پلانک عالیه! ادامه بده!"
 Tip:`,
 });
 

@@ -11,10 +11,12 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
-import { Dumbbell, Target, Heart, Utensils, User, Cake } from 'lucide-react';
+import { Dumbbell, Target, Heart, Utensils, User, Cake, Loader2 } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { useData } from '@/hooks/use-data';
+import { recommendCalorieGoal } from '@/ai/flows/recommend-calorie-goal';
+import { useToast } from '@/hooks/use-toast';
 
 type FormValues = {
   name: string;
@@ -47,8 +49,10 @@ const goalOptions = [
 
 export default function OnboardingPage() {
   const [currentStep, setCurrentStep] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
   const { user, updateUser, completeOnboarding } = useData();
+  const { toast } = useToast();
 
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<FormValues>({
     defaultValues: {
@@ -65,19 +69,38 @@ export default function OnboardingPage() {
     }
   });
 
-  const onSubmit: SubmitHandler<FormValues> = (data) => {
-    const bmi = data.weight / ((data.height / 100) ** 2);
-    let bmr;
-    if (data.gender === 'male') {
-      bmr = 66 + (13.7 * data.weight) + (5 * data.height) - (6.8 * data.age);
-    } else {
-      bmr = 655 + (9.6 * data.weight) + (1.8 * data.height) - (4.7 * data.age);
-    }
+  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+    setIsSubmitting(true);
+    try {
+        const bmi = data.weight / ((data.height / 100) ** 2);
+        let bmr;
+        if (data.gender === 'male') {
+        bmr = 66 + (13.7 * data.weight) + (5 * data.height) - (6.8 * data.age);
+        } else {
+        bmr = 655 + (9.6 * data.weight) + (1.8 * data.height) - (4.7 * data.age);
+        }
 
-    updateUser({ ...data, bmi, bmr });
-    completeOnboarding();
-    
-    router.push('/');
+        const { goal: calorieGoal } = await recommendCalorieGoal({
+            bmi,
+            bmr,
+            goals: data.goals,
+            activityLevel: 'moderate', // Assuming moderate for now, can be a question later
+        });
+
+        updateUser({ ...data, bmi, bmr, calorieGoal });
+        completeOnboarding();
+        
+        router.push('/');
+    } catch (error) {
+        console.error("Onboarding submission failed:", error);
+        toast({
+            title: "خطا در ثبت‌نام",
+            description: "مشکلی در ذخیره اطلاعات پیش آمد. لطفا دوباره تلاش کنید.",
+            variant: "destructive"
+        });
+    } finally {
+        setIsSubmitting(false);
+    }
   };
   
   const handleNext = () => {
@@ -239,7 +262,16 @@ export default function OnboardingPage() {
                  </div>
             )}
              {currentStep === 5 && (
-                <p className='text-muted-foreground'>شما همیشه می‌توانید این موارد را در تنظیمات تغییر دهید.</p>
+                <div className="text-center space-y-4">
+                    {isSubmitting ? (
+                        <>
+                            <Loader2 className="h-12 w-12 text-primary mx-auto animate-spin" />
+                            <p className='text-muted-foreground'>در حال شخصی‌سازی برنامه شما...</p>
+                        </>
+                    ) : (
+                         <p className='text-muted-foreground'>شما همیشه می‌توانید این موارد را در تنظیمات تغییر دهید.</p>
+                    )}
+                </div>
             )}
           </CardContent>
         </Card>
@@ -249,11 +281,12 @@ export default function OnboardingPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <Button onClick={handleBack} variant="outline" disabled={currentStep === 0}>
+          <Button onClick={handleBack} variant="outline" disabled={currentStep === 0 || isSubmitting}>
             قبلی
           </Button>
-          <Button onClick={handleNext} className="w-full glassmorphic">
-            {currentStep === steps.length - 1 ? 'اتمام' : 'بعدی'}
+          <Button onClick={handleNext} className="w-full glassmorphic" disabled={isSubmitting}>
+            {isSubmitting ? <Loader2 className="ml-2 h-4 w-4 animate-spin"/> : null}
+            {currentStep === steps.length - 1 ? (isSubmitting ? 'در حال آماده‌سازی...' : 'اتمام') : 'بعدی'}
           </Button>
         </div>
       </div>

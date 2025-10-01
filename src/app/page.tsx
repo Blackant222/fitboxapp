@@ -23,7 +23,9 @@ import { motion } from 'framer-motion';
 import { Progress } from '@/components/ui/progress';
 import { useRouter } from 'next/navigation';
 import { useData } from '@/hooks/use-data';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { generateMotivationalTip } from '@/ai/flows/generate-motivational-tip';
+import { Spinner } from '@/components/Spinner';
 
 const bentoVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -55,21 +57,92 @@ const cardVariants = {
 
 export default function DashboardPage() {
   const router = useRouter();
-  const { user, challenges } = useData();
+  const { user, challenges, meals, fastingState, fastingStartTime, workouts } = useData();
+  const [fastingTimer, setFastingTimer] = useState('۰۰:۰۰:۰۰');
+  const [motivationalTip, setMotivationalTip] = useState('');
 
   useEffect(() => {
     if (typeof window !== 'undefined' && !user.onboarded) {
       router.replace('/onboarding');
     }
   }, [user, router]);
+
+  // Fasting timer effect
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (fastingState === "fasting" && fastingStartTime) {
+      const FAST_DURATION = 16 * 60 * 60 * 1000; // Assuming 16-hour fast
+      const updateTimer = () => {
+        const endTime = fastingStartTime + FAST_DURATION;
+        const remainingTime = Math.max(0, endTime - Date.now());
+        const hours = Math.floor(remainingTime / 3600000).toString().padStart(2, '0');
+        const minutes = Math.floor((remainingTime % 3600000) / 60000).toString().padStart(2, '0');
+        const seconds = Math.floor((remainingTime % 60000) / 1000).toString().padStart(2, '0');
+        setFastingTimer(`${hours}:${minutes}:${seconds}`);
+      };
+      updateTimer();
+      timer = setInterval(updateTimer, 1000);
+    } else {
+      setFastingTimer('۰۰:۰۰:۰۰');
+    }
+    return () => clearInterval(timer);
+  }, [fastingState, fastingStartTime]);
+
+  // AI Motivational Tip effect
+  useEffect(() => {
+    const fetchTip = async () => {
+        if (!user.onboarded) return;
+        const activeChallenge = challenges.find(c => c.progress < c.totalDays);
+        try {
+            const { tip } = await generateMotivationalTip({
+                name: user.name,
+                goals: user.goals,
+                fitnessLevel: user.fitnessLevel,
+                progress: {
+                    challenges: activeChallenge ? { name: activeChallenge.name, progress: activeChallenge.progress, totalDays: activeChallenge.totalDays } : undefined,
+                    workouts: { count: workouts.length }
+                }
+            });
+            setMotivationalTip(tip);
+        } catch (error) {
+            console.error("Failed to generate motivational tip:", error);
+            setMotivationalTip("هر روز یک قدم به سوی هدف نزدیک‌تر شو!");
+        }
+    };
+    fetchTip();
+  }, [user, challenges, workouts]);
   
   // A simple way to get the active challenge, assuming the first one is active.
   const activeChallenge = challenges.find(c => c.progress < c.totalDays);
   const activeChallengeProgress = activeChallenge ? (activeChallenge.progress / activeChallenge.totalDays) * 100 : 0;
   
+  // Calculate consumed calories for today
+  const consumedCalories = meals
+    .filter(meal => new Date(meal.date).toDateString() === new Date().toDateString())
+    .reduce((total, meal) => total + meal.calories, 0);
+
+  // Calculate total workout volume for today
+  const todayWorkoutVolume = workouts
+    .filter(w => new Date(w.date).toDateString() === new Date().toDateString())
+    .reduce((total, w) => {
+        // Simple parsing of "sets x reps, weight kg"
+        const parts = w.details.split(',');
+        const weightPart = parts.find(p => p.includes('kg'));
+        if (weightPart) {
+            const weight = parseFloat(weightPart.replace('kg', '').trim());
+            const setsReps = parts[0].split('x');
+            const sets = parseInt(setsReps[0].trim());
+            const reps = parseInt(setsReps[1].trim());
+            return total + (sets * reps * weight);
+        }
+        return total;
+    }, 0);
+
+  const latestWorkout = workouts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
+  
   if (!user.onboarded) {
     // Render a loading state or nothing while redirecting
-    return null;
+    return <div className='flex justify-center items-center h-screen'><Spinner className='w-12 h-12 text-primary' /></div>;
   }
 
   return (
@@ -88,7 +161,7 @@ export default function DashboardPage() {
       {/* Health Summary Bento Grid */}
       <div className="grid grid-cols-2 gap-4">
         {/* Calorie Summary */}
-        <Link href="/calorie-tracker">
+        <Link href="/calorie-tracker/history">
             <motion.div custom={0} initial="hidden" animate="visible" variants={bentoVariants}  whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}>
                 <Card className="glassmorphic h-full">
                     <CardHeader className="p-4">
@@ -98,7 +171,7 @@ export default function DashboardPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                         <p className="text-2xl font-bold text-accent">1200<span className="text-sm text-muted-foreground">/2000</span></p>
+                         <p className="text-2xl font-bold text-accent">{consumedCalories}<span className="text-sm text-muted-foreground">/{user.calorieGoal || 2000}</span></p>
                          <p className="text-xs text-muted-foreground">kcal</p>
                     </CardContent>
                 </Card>
@@ -115,8 +188,8 @@ export default function DashboardPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                        <p className="text-xl font-bold text-secondary animate-pulse">۲:۰۰:۰۰</p>
-                        <p className="text-xs text-muted-foreground">باقی‌مانده</p>
+                        <p className={`text-xl font-bold text-secondary ${fastingState === 'fasting' && 'animate-pulse'}`}>{fastingTimer}</p>
+                        <p className="text-xs text-muted-foreground">{fastingState === 'fasting' ? 'باقی‌مانده' : 'غیرفعال'}</p>
                     </CardContent>
                 </Card>
             </motion.div>
@@ -132,7 +205,7 @@ export default function DashboardPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                        <p className="text-2xl font-bold text-primary">2400<span className="text-sm text-muted-foreground">kg</span></p>
+                        <p className="text-2xl font-bold text-primary">{todayWorkoutVolume}<span className="text-sm text-muted-foreground">kg</span></p>
                         <p className="text-xs text-muted-foreground">حجم امروز</p>
                     </CardContent>
                 </Card>
@@ -149,7 +222,7 @@ export default function DashboardPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                         <p className="text-2xl font-bold text-accent/80">{activeChallenge?.progress || 0}<span className="text-sm text-muted-foreground">/{activeChallenge?.totalDays || 30}</span></p>
+                         <p className="text-2xl font-bold text-accent/80">{activeChallenge?.progress || 0}<span className="text-sm text-muted-foreground">/{activeChallenge?.totalDays || '۰'}</span></p>
                          <p className="text-xs text-muted-foreground">روز</p>
                     </CardContent>
                 </Card>
@@ -178,19 +251,16 @@ export default function DashboardPage() {
           </motion.div>
         )}
 
-        <motion.div custom={1} initial="hidden" animate="visible" variants={cardVariants}>
-            <Card className="glassmorphic">
-                 <CardContent className="p-4 flex items-center justify-between">
-                    <div>
-                        <p className="font-semibold text-foreground/80">وضعیت روزه‌داری</p>
-                        <p className="text-sm text-muted-foreground">ناشتا: ۲ ساعت باقی‌مانده</p>
-                    </div>
-                    <Button size="sm" asChild className="glassmorphic">
-                        <Link href="/fasting">جزئیات</Link>
-                    </Button>
+        {motivationalTip ? (
+          <motion.div custom={1} initial="hidden" animate="visible" variants={cardVariants}>
+            <Card className="bg-primary/10 border-primary/20 glassmorphic">
+                <CardContent className="p-4 flex items-center gap-3">
+                    <Flame className="h-8 w-8 text-accent" />
+                    <p className="text-primary font-semibold">{motivationalTip}</p>
                 </CardContent>
             </Card>
-        </motion.div>
+          </motion.div>
+        ) : null}
         
         <motion.div custom={2} initial="hidden" animate="visible" variants={cardVariants}>
              <Card className="glassmorphic">
@@ -206,22 +276,24 @@ export default function DashboardPage() {
             </Card>
         </motion.div>
 
-        <motion.div custom={3} initial="hidden" animate="visible" variants={cardVariants}>
-            <Card className="glassmorphic">
-                 <CardContent className="p-4 flex items-center justify-between">
-                    <div>
-                        <p className="font-semibold text-foreground/80">آخرین تمرین: پرس سینه</p>
-                        <p className="text-sm text-muted-foreground">۱۴۰۳/۰۴/۲۲ - ۳ ست ۱۰ تکرار</p>
-                    </div>
-                    <Button size="sm" asChild className="glassmorphic">
-                        <Link href="/workouts/1">مشاهده</Link>
-                    </Button>
-                </CardContent>
-            </Card>
-        </motion.div>
+        {latestWorkout && (
+            <motion.div custom={3} initial="hidden" animate="visible" variants={cardVariants}>
+                <Card className="glassmorphic">
+                    <CardContent className="p-4 flex items-center justify-between">
+                        <div>
+                            <p className="font-semibold text-foreground/80">آخرین تمرین: {latestWorkout.name}</p>
+                            <p className="text-sm text-muted-foreground">{new Date(latestWorkout.date).toLocaleDateString('fa-IR')} - {latestWorkout.details}</p>
+                        </div>
+                        <Button size="sm" asChild className="glassmorphic">
+                            <Link href={`/workouts/${latestWorkout.id}`}>مشاهده</Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+            </motion.div>
+        )}
       </div>
 
-      {/* Quick Access Grid */}
+       {/* Quick Access Grid */}
        <div className="grid grid-cols-2 gap-4">
             <motion.div custom={0} initial="hidden" animate="visible" variants={bentoVariants}>
                 <Button asChild className="w-full h-24 flex-col gap-2 glassmorphic">
