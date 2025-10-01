@@ -1,3 +1,4 @@
+
 "use client";
 
 import { createContext, useContext, useState, useEffect, ReactNode, Dispatch, SetStateAction } from 'react';
@@ -112,10 +113,10 @@ interface DataContextType extends AppData {
 const defaultInitialState: AppData = {
   user: {
     name: '',
-    age: 18,
+    age: 0,
     gender: 'male',
-    weight: 70,
-    height: 170,
+    weight: 0,
+    height: 0,
     fitnessLevel: 'beginner',
     goals: [],
     diet: 'omnivore',
@@ -281,3 +282,5 @@ export const useData = (): DataContextType => {
   }
   return context;
 };
+
+    

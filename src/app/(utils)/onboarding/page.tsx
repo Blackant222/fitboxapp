@@ -1,3 +1,4 @@
+
 // src/app/(utils)/onboarding/page.tsx
 'use client';
 
@@ -293,3 +294,5 @@ export default function OnboardingPage() {
     </div>
   );
 }
+
+    

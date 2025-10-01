@@ -1,3 +1,4 @@
+
 // src/app/page.tsx
 'use client';
 
@@ -17,7 +18,6 @@ import {
   Flame,
   Activity,
   Zap,
-  Home as HomeIcon,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Progress } from '@/components/ui/progress';
@@ -91,7 +91,7 @@ export default function DashboardPage() {
   // AI Motivational Tip effect
   useEffect(() => {
     const fetchTip = async () => {
-        if (!user.onboarded) return;
+        if (!user.onboarded || !user.name) return;
         const activeChallenge = challenges.find(c => c.progress < c.totalDays);
         try {
             const { tip } = await generateMotivationalTip({
@@ -171,7 +171,7 @@ export default function DashboardPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                         <p className="text-2xl font-bold text-accent">{consumedCalories}<span className="text-sm text-muted-foreground">/{user.calorieGoal || 2000}</span></p>
+                         <p className="text-2xl font-bold text-accent">{consumedCalories}<span className="text-sm text-muted-foreground">/{user.calorieGoal || 0}</span></p>
                          <p className="text-xs text-muted-foreground">kcal</p>
                     </CardContent>
                 </Card>
@@ -222,7 +222,7 @@ export default function DashboardPage() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                         <p className="text-2xl font-bold text-accent/80">{activeChallenge?.progress || 0}<span className="text-sm text-muted-foreground">/{activeChallenge?.totalDays || '۰'}</span></p>
+                         <p className="text-2xl font-bold text-accent/80">{activeChallenge?.progress || 0}<span className="text-sm text-muted-foreground">/{activeChallenge?.totalDays || 0}</span></p>
                          <p className="text-xs text-muted-foreground">روز</p>
                     </CardContent>
                 </Card>
@@ -331,3 +331,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
