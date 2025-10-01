@@ -49,17 +49,19 @@ function CodeBlock({ code }: { code: string }) {
 }
 
 export default function DesignSystemPage() {
-  if (process.env.NODE_ENV !== 'development') {
-    notFound();
-  }
+    // In a real app, this might be process.env.NODE_ENV !== 'development'
+    // For this environment, we will allow it.
+//   if (process.env.NODE_ENV !== 'development') {
+//     notFound();
+//   }
 
   const colors = [
-    { name: 'Primary', hex: '#A099FF', class: 'bg-primary' },
-    { name: 'Accent', hex: '#7BADD6', class: 'bg-accent' },
-    { name: 'Background', hex: '#F0F0F5', class: 'bg-background border' },
-    { name: 'Foreground', hex: '#374151', class: 'bg-foreground' },
-    { name: 'Card', hex: '#FFFFFF', class: 'bg-card border' },
-    { name: 'Destructive', hex: '#EF4444', class: 'bg-destructive' },
+    { name: 'Primary', class: 'bg-primary', description: 'Used for logos and key highlights.' },
+    { name: 'Accent', class: 'bg-accent', description: 'Used for CTAs, links, and active states.' },
+    { name: 'Background', class: 'bg-background border', description: 'Main app background.' },
+    { name: 'Foreground', class: 'bg-foreground', description: 'Default text color.' },
+    { name: 'Card', class: 'bg-card border', description: 'Background for card components.' },
+    { name: 'Destructive', class: 'bg-destructive', description: 'For delete or error actions.' },
   ];
 
   return (
@@ -80,7 +82,7 @@ export default function DesignSystemPage() {
               <div key={color.name}>
                 <div className={`h-16 w-full rounded-lg ${color.class}`}></div>
                 <p className="mt-2 text-sm font-medium">{color.name}</p>
-                <p className="text-xs text-muted-foreground font-mono">{color.hex}</p>
+                <p className="text-xs text-muted-foreground">{color.description}</p>
               </div>
             ))}
           </div>
@@ -194,19 +196,19 @@ export default function DesignSystemPage() {
                     <div className='space-y-4'>
                         <div className="flex gap-4 items-center">
                             <Button className="bg-accent text-accent-foreground">دکمه اصلی</Button>
-                            <p className='text-xs font-mono'>variant=&quot;default&quot; (accent color)</p>
+                            <p className='text-xs font-mono'>variant="default" (accent color)</p>
                         </div>
                          <div className="flex gap-4 items-center">
                             <Button variant="secondary">دکمه ثانویه</Button>
-                             <p className='text-xs font-mono'>variant=&quot;secondary&quot;</p>
+                             <p className='text-xs font-mono'>variant="secondary"</p>
                         </div>
                          <div className="flex gap-4 items-center">
                             <Button variant="destructive">دکمه خطر</Button>
-                            <p className='text-xs font-mono'>variant=&quot;destructive&quot;</p>
+                            <p className='text-xs font-mono'>variant="destructive"</p>
                         </div>
                          <div className="flex gap-4 items-center">
                             <Button variant="ghost">دکمه Ghost</Button>
-                            <p className='text-xs font-mono'>variant=&quot;ghost&quot;</p>
+                            <p className='text-xs font-mono'>variant="ghost"</p>
                         </div>
                     </div>
                      <CodeBlock code={`<Button className="bg-accent text-accent-foreground">Click Me</Button>
@@ -354,3 +356,5 @@ export default function DesignSystemPage() {
     </div>
   );
 }
+
+    
