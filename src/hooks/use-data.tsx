@@ -131,16 +131,11 @@ const defaultInitialState: AppData = {
   mealPlans: [
     { id: 'default-plan', name: 'برنامه غذایی من', recipeIds: [] }
   ],
-  challenges: [
-     { id: 'plank', name: 'چالش پلانک ۳۰ روزه', description: 'قدرت هسته بدن خود را تقویت کنید', difficulty: 'medium', progress: 5, totalDays: 30, dailyTask: 'پلانک ۶۰ ثانیه' },
-  ],
+  challenges: [],
   fastingState: 'idle',
   fastingStartTime: null,
   fastingLogs: [],
-  workouts: [
-      { id: '1', name: "پرس سینه", date: "2024-07-12T10:00:00.000Z", details: "3x10, 80kg", image: "https://picsum.photos/seed/benchpress/100/100" },
-      { id: '2', name: "اسکوات", date: "2024-07-10T10:00:00.000Z", details: "4x8, 100kg", image: "https://picsum.photos/seed/squat/100/100" },
-  ],
+  workouts: [],
   teams: [
     { 
         id: 'friends-workout', 
@@ -179,6 +174,14 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
             ...defaultInitialState,
             ...parsedData,
             user: { ...defaultInitialState.user, ...parsedData.user },
+            // Make sure arrays are not undefined
+            challenges: parsedData.challenges || [],
+            meals: parsedData.meals || [],
+            workouts: parsedData.workouts || [],
+            fastingLogs: parsedData.fastingLogs || [],
+            recipes: parsedData.recipes || [],
+            mealPlans: parsedData.mealPlans || defaultInitialState.mealPlans,
+            teams: parsedData.teams || defaultInitialState.teams,
         };
         setData(mergedData);
       }
