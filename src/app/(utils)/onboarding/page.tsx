@@ -11,13 +11,21 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
-import { Dumbbell, Target, Heart, Utensils, User } from 'lucide-react';
+import { Dumbbell, Target, Heart, Utensils, User, Cake } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
 
 type FormValues = {
+  name: string;
+  age: number;
+  gender: 'male' | 'female';
   weight: number;
   height: number;
   fitnessLevel: 'beginner' | 'intermediate' | 'advanced';
   goals: string[];
+  diet: 'omnivore' | 'vegetarian' | 'vegan' | 'keto';
+  fasting: boolean;
+  notifications: 'push' | 'email' | 'none';
 };
 
 const steps = [
@@ -25,7 +33,8 @@ const steps = [
   { id: 'personal-info', title: 'اطلاعات شخصی', icon: User },
   { id: 'fitness-level', title: 'سطح آمادگی جسمانی', icon: Heart },
   { id: 'goals', title: 'اهداف شما', icon: Target },
-  { id: 'ready', title: 'آماده برای شروع', icon: Utensils },
+  { id: 'preferences', title: 'ترجیحات شما', icon: Utensils },
+  { id: 'ready', title: 'آماده برای شروع', icon: Cake },
 ];
 
 const goalOptions = [
@@ -40,7 +49,8 @@ export default function OnboardingPage() {
   const router = useRouter();
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<FormValues>({
     defaultValues: {
-        goals: []
+        goals: [],
+        fasting: false,
     }
   });
 
@@ -48,7 +58,19 @@ export default function OnboardingPage() {
     // In a real app, save data to user profile
     console.log(data);
     const bmi = data.weight / ((data.height / 100) ** 2);
+    // BMR calculation (Harris-Benedict formula)
+    let bmr;
+    if (data.gender === 'male') {
+      bmr = 66 + (13.7 * data.weight) + (5 * data.height) - (6.8 * data.age);
+    } else {
+      bmr = 655 + (9.6 * data.weight) + (1.8 * data.height) - (4.7 * data.age);
+    }
     console.log('Calculated BMI:', bmi.toFixed(2));
+    console.log('Calculated BMR:', bmr.toFixed(2));
+    
+    // Here you would call an AI function like OnboardingAnalyzer
+    // e.g., await onboardUser({ ...data, bmi, bmr });
+
     router.push('/');
   };
   
@@ -82,7 +104,8 @@ export default function OnboardingPage() {
                 {currentStep === 1 && "برای محاسبه BMI و ارائه پیشنهادهای بهتر."}
                 {currentStep === 2 && "صادقانه انتخاب کنید."}
                 {currentStep === 3 && "می‌توانید چند مورد را انتخاب کنید."}
-                {currentStep === 4 && "بیایید سفر شما را آغاز کنیم."}
+                {currentStep === 4 && "این به ما کمک می‌کند تا برنامه شما را بهتر شخصی‌سازی کنیم."}
+                {currentStep === 5 && "بیایید سفر شما را آغاز کنیم."}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -92,14 +115,40 @@ export default function OnboardingPage() {
             {currentStep === 1 && (
               <div className="space-y-4 text-right">
                 <div>
-                  <Label htmlFor="weight">وزن (کیلوگرم)</Label>
-                  <Input id="weight" type="number" {...register('weight', { required: true, min: 30, max: 300 })} className="shadow-soft-inset text-center" />
-                   {errors.weight && <p className="text-destructive text-xs mt-1">لطفا وزن معتبر وارد کنید.</p>}
+                  <Label htmlFor="name">نام</Label>
+                  <Input id="name" {...register('name', { required: true })} className="shadow-soft-inset" />
+                  {errors.name && <p className="text-destructive text-xs mt-1">لطفا نام خود را وارد کنید.</p>}
                 </div>
-                <div>
-                  <Label htmlFor="height">قد (سانتی‌متر)</Label>
-                  <Input id="height" type="number" {...register('height', { required: true, min: 100, max: 250 })} className="shadow-soft-inset text-center" />
-                   {errors.height && <p className="text-destructive text-xs mt-1">لطفا قد معتبر وارد کنید.</p>}
+                 <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="age">سن</Label>
+                    <Input id="age" type="number" {...register('age', { required: true, min: 18, max: 100 })} className="shadow-soft-inset text-center" />
+                    {errors.age && <p className="text-destructive text-xs mt-1">سن معتبر</p>}
+                  </div>
+                  <div>
+                    <Label htmlFor="gender">جنسیت</Label>
+                     <Select onValueChange={(val) => setValue('gender', val as any)}>
+                      <SelectTrigger className="shadow-soft-inset">
+                        <SelectValue placeholder="انتخاب کنید" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="male">مرد</SelectItem>
+                        <SelectItem value="female">زن</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                 </div>
+                <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <Label htmlFor="weight">وزن (کیلوگرم)</Label>
+                        <Input id="weight" type="number" {...register('weight', { required: true, min: 30, max: 300 })} className="shadow-soft-inset text-center" />
+                        {errors.weight && <p className="text-destructive text-xs mt-1">وزن معتبر</p>}
+                    </div>
+                    <div>
+                        <Label htmlFor="height">قد (سانتی‌متر)</Label>
+                        <Input id="height" type="number" {...register('height', { required: true, min: 100, max: 250 })} className="shadow-soft-inset text-center" />
+                        {errors.height && <p className="text-destructive text-xs mt-1">قد معتبر</p>}
+                    </div>
                 </div>
               </div>
             )}
@@ -140,6 +189,41 @@ export default function OnboardingPage() {
                 </div>
             )}
             {currentStep === 4 && (
+                 <div className="space-y-6 text-right">
+                    <div>
+                        <Label htmlFor="diet">ترجیحات غذایی</Label>
+                         <Select onValueChange={(val) => setValue('diet', val as any)}>
+                          <SelectTrigger className="shadow-soft-inset">
+                            <SelectValue placeholder="انتخاب کنید" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="omnivore">همه‌چیزخوار</SelectItem>
+                            <SelectItem value="vegetarian">گیاه‌خوار</SelectItem>
+                            <SelectItem value="vegan">وگان</SelectItem>
+                            <SelectItem value="keto">کتوژنیک</SelectItem>
+                          </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg border p-4 shadow-soft">
+                        <Label htmlFor="fasting-interest">علاقه به روزه‌داری متناوب</Label>
+                        <Switch id="fasting-interest" onCheckedChange={(checked) => setValue('fasting', checked)} />
+                    </div>
+                     <div>
+                        <Label htmlFor="notifications">ترجیح نوتیفیکیشن</Label>
+                         <Select onValueChange={(val) => setValue('notifications', val as any)}>
+                          <SelectTrigger className="shadow-soft-inset">
+                            <SelectValue placeholder="انتخاب کنید" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="push">پوش نوتیفیکیشن</SelectItem>
+                            <SelectItem value="email">ایمیل</SelectItem>
+                             <SelectItem value="none">هیچکدام</SelectItem>
+                          </SelectContent>
+                        </Select>
+                    </div>
+                 </div>
+            )}
+             {currentStep === 5 && (
                 <p className='text-muted-foreground'>شما همیشه می‌توانید این موارد را در تنظیمات تغییر دهید.</p>
             )}
           </CardContent>
