@@ -14,7 +14,6 @@ import {
   ScanLine,
   Utensils,
   Users,
-  ChevronLeft,
   Flame,
   Activity,
   Zap,
@@ -53,20 +52,29 @@ const cardVariants = {
 export default function DashboardPage() {
   return (
     <div className="space-y-6">
+        <motion.div custom={0} initial="hidden" animate="visible" variants={cardVariants}>
+             <Card className="glassmorphic">
+                <CardContent className="p-4">
+                    <h2 className="text-2xl font-bold text-foreground/80">علی، خوش آمدید!</h2>
+                    <p className="text-sm text-muted-foreground">امروز برای رسیدن به اهدافت آماده‌ای؟</p>
+                </CardContent>
+            </Card>
+        </motion.div>
+
       {/* Health Summary Bento Grid */}
       <div className="grid grid-cols-2 gap-4">
         {/* Calorie Summary */}
         <Link href="/calorie-tracker">
-            <motion.div custom={0} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Card className="glassmorphic h-full hover:bg-glass/80 transition-colors duration-300">
+            <motion.div custom={0} initial="hidden" animate="visible" variants={bentoVariants}  whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}>
+                <Card className="glassmorphic h-full">
                     <CardHeader className="p-4">
                         <CardTitle className="text-sm font-semibold text-foreground/80 flex items-center gap-2">
-                            <Flame className="w-4 h-4 text-accent-400" />
+                            <Flame className="w-4 h-4 text-accent" />
                             خلاصه کالری
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                         <p className="text-2xl font-bold text-accent-400">1200<span className="text-sm text-muted-foreground">/2000</span></p>
+                         <p className="text-2xl font-bold text-accent">1200<span className="text-sm text-muted-foreground">/2000</span></p>
                          <p className="text-xs text-muted-foreground">kcal</p>
                     </CardContent>
                 </Card>
@@ -74,16 +82,16 @@ export default function DashboardPage() {
         </Link>
         {/* Fasting Status */}
         <Link href="/fasting">
-             <motion.div custom={1} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Card className="glassmorphic h-full hover:bg-glass/80 transition-colors duration-300">
+             <motion.div custom={1} initial="hidden" animate="visible" variants={bentoVariants}  whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}>
+                <Card className="glassmorphic h-full">
                     <CardHeader className="p-4">
                         <CardTitle className="text-sm font-semibold text-foreground/80 flex items-center gap-2">
-                             <Zap className="w-4 h-4 text-secondary-400" />
+                             <Zap className="w-4 h-4 text-secondary" />
                             وضعیت روزه‌داری
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                        <p className="text-xl font-bold text-secondary-400 animate-pulse">۲:۰۰:۰۰</p>
+                        <p className="text-xl font-bold text-secondary animate-pulse">۲:۰۰:۰۰</p>
                         <p className="text-xs text-muted-foreground">باقی‌مانده</p>
                     </CardContent>
                 </Card>
@@ -91,16 +99,16 @@ export default function DashboardPage() {
         </Link>
         {/* Workout Summary */}
         <Link href="/workouts">
-            <motion.div custom={2} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Card className="glassmorphic h-full hover:bg-glass/80 transition-colors duration-300">
+            <motion.div custom={2} initial="hidden" animate="visible" variants={bentoVariants} whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}>
+                <Card className="glassmorphic h-full">
                     <CardHeader className="p-4">
                         <CardTitle className="text-sm font-semibold text-foreground/80 flex items-center gap-2">
-                           <Dumbbell className="w-4 h-4 text-primary-400" />
+                           <Dumbbell className="w-4 h-4 text-primary" />
                            خلاصه تمرین
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                        <p className="text-2xl font-bold text-primary-400">2400<span className="text-sm text-muted-foreground">kg</span></p>
+                        <p className="text-2xl font-bold text-primary">2400<span className="text-sm text-muted-foreground">kg</span></p>
                         <p className="text-xs text-muted-foreground">حجم امروز</p>
                     </CardContent>
                 </Card>
@@ -108,16 +116,16 @@ export default function DashboardPage() {
         </Link>
         {/* Challenge Progress */}
         <Link href="/challenges">
-            <motion.div custom={3} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Card className="glassmorphic h-full hover:bg-glass/80 transition-colors duration-300">
+            <motion.div custom={3} initial="hidden" animate="visible" variants={bentoVariants} whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}>
+                <Card className="glassmorphic h-full">
                     <CardHeader className="p-4">
                         <CardTitle className="text-sm font-semibold text-foreground/80 flex items-center gap-2">
-                            <Activity className="w-4 h-4 text-accent-300" />
+                            <Activity className="w-4 h-4 text-accent/80" />
                             پیشرفت چالش
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-4 pt-0">
-                         <p className="text-2xl font-bold text-accent-300">۵<span className="text-sm text-muted-foreground">/۳۰</span></p>
+                         <p className="text-2xl font-bold text-accent/80">۵<span className="text-sm text-muted-foreground">/۳۰</span></p>
                          <p className="text-xs text-muted-foreground">روز</p>
                     </CardContent>
                 </Card>
@@ -134,7 +142,7 @@ export default function DashboardPage() {
                 <p className="font-semibold text-foreground/80">چالش پلانک</p>
                 <p className="text-sm text-muted-foreground">روز ۵ از ۳۰</p>
               </div>
-              <Button size="sm" variant="secondary" asChild>
+              <Button size="sm" asChild className="glassmorphic">
                 <Link href="/challenges/plank">مشاهده</Link>
               </Button>
             </CardContent>
@@ -151,7 +159,7 @@ export default function DashboardPage() {
                         <p className="font-semibold text-foreground/80">وضعیت روزه‌داری</p>
                         <p className="text-sm text-muted-foreground">ناشتا: ۲ ساعت باقی‌مانده</p>
                     </div>
-                    <Button size="sm" variant="secondary" asChild>
+                    <Button size="sm" asChild className="glassmorphic">
                         <Link href="/fasting">جزئیات</Link>
                     </Button>
                 </CardContent>
@@ -165,7 +173,7 @@ export default function DashboardPage() {
                         <p className="font-semibold text-foreground/80">یادآوری دارو و مکمل</p>
                         <p className="text-sm text-muted-foreground">مدیریت در اپلیکیشن سینا</p>
                     </div>
-                     <Button size="sm" variant="secondary" asChild>
+                     <Button size="sm" asChild className="glassmorphic">
                         <a href="sina://app">باز کردن</a>
                     </Button>
                 </CardContent>
@@ -179,7 +187,7 @@ export default function DashboardPage() {
                         <p className="font-semibold text-foreground/80">آخرین تمرین: پرس سینه</p>
                         <p className="text-sm text-muted-foreground">۱۴۰۳/۰۴/۲۲ - ۳ ست ۱۰ تکرار</p>
                     </div>
-                    <Button size="sm" variant="secondary" asChild>
+                    <Button size="sm" asChild className="glassmorphic">
                         <Link href="/workouts/1">مشاهده</Link>
                     </Button>
                 </CardContent>
@@ -190,7 +198,7 @@ export default function DashboardPage() {
       {/* Quick Access Carousel */}
         <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
             <motion.div custom={0} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Button asChild variant="secondary" className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2">
+                <Button asChild className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2 glassmorphic">
                     <Link href="/workouts/new">
                         <Dumbbell className='h-6 w-6'/>
                         <span className="text-xs">ثبت تمرین</span>
@@ -198,7 +206,7 @@ export default function DashboardPage() {
                 </Button>
             </motion.div>
              <motion.div custom={1} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Button asChild variant="secondary" className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2">
+                <Button asChild className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2 glassmorphic">
                     <Link href="/scanner/new">
                         <ScanLine className='h-6 w-6'/>
                         <span className="text-xs">اسکن محصول</span>
@@ -206,7 +214,7 @@ export default function DashboardPage() {
                 </Button>
             </motion.div>
              <motion.div custom={2} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Button asChild variant="secondary" className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2">
+                <Button asChild className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2 glassmorphic">
                     <Link href="/calorie-tracker/add">
                         <Utensils className='h-6 w-6'/>
                         <span className="text-xs">اضافه کردن غذا</span>
@@ -214,7 +222,7 @@ export default function DashboardPage() {
                 </Button>
             </motion.div>
              <motion.div custom={3} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Button asChild variant="secondary" className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2">
+                <Button asChild className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2 glassmorphic">
                     <Link href="/teams">
                         <Users className='h-6 w-6'/>
                         <span className="text-xs">گروه‌ها</span>
@@ -224,3 +232,4 @@ export default function DashboardPage() {
         </div>
     </div>
   );
+}
