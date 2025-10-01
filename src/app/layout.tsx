@@ -5,6 +5,7 @@ import {Toaster} from '@/components/ui/toaster';
 import {ThemeProvider} from '@/components/theme-provider';
 import {SiteHeader} from '@/components/site-header';
 import {BottomNav} from '@/components/bottom-nav';
+import {DataProvider} from '@/hooks/use-data';
 
 export const metadata: Metadata = {
   title: 'فیت‌باکس | FitBox',
@@ -39,16 +40,18 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="relative flex min-h-screen flex-col">
-            <div className="max-w-md mx-auto flex flex-col min-h-screen w-full">
-              <SiteHeader />
-              <main className="flex-1 overflow-y-auto pb-20 pt-16 px-4">
-                {children}
-              </main>
-              <BottomNav />
+          <DataProvider>
+            <div className="relative flex min-h-screen flex-col">
+              <div className="max-w-md mx-auto flex flex-col min-h-screen w-full">
+                <SiteHeader />
+                <main className="flex-1 overflow-y-auto pb-20 pt-16 px-4">
+                  {children}
+                </main>
+                <BottomNav />
+              </div>
             </div>
-          </div>
-          <Toaster />
+            <Toaster />
+          </DataProvider>
         </ThemeProvider>
       </body>
     </html>

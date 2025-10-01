@@ -1,7 +1,7 @@
 // src/app/(utils)/onboarding/page.tsx
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -14,6 +14,7 @@ import { Progress } from '@/components/ui/progress';
 import { Dumbbell, Target, Heart, Utensils, User, Cake } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
+import { useData } from '@/hooks/use-data';
 
 type FormValues = {
   name: string;
@@ -47,30 +48,35 @@ const goalOptions = [
 export default function OnboardingPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const router = useRouter();
+  const { user, updateUser, completeOnboarding } = useData();
+
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<FormValues>({
     defaultValues: {
-        goals: [],
-        fasting: false,
+        name: user?.name || '',
+        age: user?.age || 18,
+        gender: user?.gender || 'male',
+        weight: user?.weight || 70,
+        height: user?.height || 170,
+        fitnessLevel: user?.fitnessLevel || 'beginner',
+        goals: user?.goals || [],
+        diet: user?.diet || 'omnivore',
+        fasting: user?.fasting || false,
+        notifications: user?.notifications || 'push',
     }
   });
 
   const onSubmit: SubmitHandler<FormValues> = (data) => {
-    // In a real app, save data to user profile
-    console.log(data);
     const bmi = data.weight / ((data.height / 100) ** 2);
-    // BMR calculation (Harris-Benedict formula)
     let bmr;
     if (data.gender === 'male') {
       bmr = 66 + (13.7 * data.weight) + (5 * data.height) - (6.8 * data.age);
     } else {
       bmr = 655 + (9.6 * data.weight) + (1.8 * data.height) - (4.7 * data.age);
     }
-    console.log('Calculated BMI:', bmi.toFixed(2));
-    console.log('Calculated BMR:', bmr.toFixed(2));
-    
-    // Here you would call an AI function like OnboardingAnalyzer
-    // e.g., await onboardUser({ ...data, bmi, bmr });
 
+    updateUser({ ...data, bmi, bmr });
+    completeOnboarding();
+    
     router.push('/');
   };
   
@@ -88,6 +94,14 @@ export default function OnboardingPage() {
     }
   };
 
+  useEffect(() => {
+    // If user is already onboarded, redirect to home
+    if (user.onboarded) {
+      router.replace('/');
+    }
+  }, [user, router]);
+
+
   const progress = ((currentStep + 1) / steps.length) * 100;
   const step = steps[currentStep];
   const Icon = step.icon;
@@ -95,7 +109,7 @@ export default function OnboardingPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
       <div className="w-full max-w-md space-y-6">
-        <Card className="text-center p-8 bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="text-center p-8 glassmorphic">
           <CardHeader>
             <Icon className="h-20 w-20 text-primary mx-auto mb-4" strokeWidth={1.5} />
             <CardTitle className="text-2xl font-bold">{step.title}</CardTitle>
@@ -127,7 +141,7 @@ export default function OnboardingPage() {
                   </div>
                   <div>
                     <Label htmlFor="gender">جنسیت</Label>
-                     <Select onValueChange={(val) => setValue('gender', val as any)}>
+                     <Select onValueChange={(val) => setValue('gender', val as any)} defaultValue={watch('gender')}>
                       <SelectTrigger className="bg-background/20">
                         <SelectValue placeholder="انتخاب کنید" />
                       </SelectTrigger>
@@ -153,7 +167,7 @@ export default function OnboardingPage() {
               </div>
             )}
             {currentStep === 2 && (
-              <RadioGroup onValueChange={(val) => setValue('fitnessLevel', val as any)} className="space-y-2" dir='rtl'>
+              <RadioGroup onValueChange={(val) => setValue('fitnessLevel', val as any)} defaultValue={watch('fitnessLevel')} className="space-y-2" dir='rtl'>
                 <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
                     <RadioGroupItem value="beginner" id="beginner" />
                     <span>تازه‌کار: به تازگی شروع کرده‌ام</span>
@@ -174,6 +188,7 @@ export default function OnboardingPage() {
                         <div key={goal.id} className="flex items-center space-x-2 space-x-reverse p-3 rounded-lg bg-card/80 border border-border">
                              <Checkbox 
                                 id={goal.id}
+                                defaultChecked={watch('goals').includes(goal.id)}
                                 onCheckedChange={(checked) => {
                                     const currentGoals = watch('goals');
                                     if(checked) {
@@ -192,7 +207,7 @@ export default function OnboardingPage() {
                  <div className="space-y-6 text-right">
                     <div>
                         <Label htmlFor="diet">ترجیحات غذایی</Label>
-                         <Select onValueChange={(val) => setValue('diet', val as any)}>
+                         <Select onValueChange={(val) => setValue('diet', val as any)} defaultValue={watch('diet')}>
                           <SelectTrigger className="bg-background/20">
                             <SelectValue placeholder="انتخاب کنید" />
                           </SelectTrigger>
@@ -206,11 +221,11 @@ export default function OnboardingPage() {
                     </div>
                     <div className="flex items-center justify-between rounded-lg border p-4">
                         <Label htmlFor="fasting-interest">علاقه به روزه‌داری متناوب</Label>
-                        <Switch id="fasting-interest" onCheckedChange={(checked) => setValue('fasting', checked)} />
+                        <Switch id="fasting-interest" defaultChecked={watch('fasting')} onCheckedChange={(checked) => setValue('fasting', checked)} />
                     </div>
                      <div>
                         <Label htmlFor="notifications">ترجیح نوتیفیکیشن</Label>
-                         <Select onValueChange={(val) => setValue('notifications', val as any)}>
+                         <Select onValueChange={(val) => setValue('notifications', val as any)} defaultValue={watch('notifications')}>
                           <SelectTrigger className="bg-background/20">
                             <SelectValue placeholder="انتخاب کنید" />
                           </SelectTrigger>
@@ -237,7 +252,7 @@ export default function OnboardingPage() {
           <Button onClick={handleBack} variant="outline" disabled={currentStep === 0}>
             قبلی
           </Button>
-          <Button onClick={handleNext} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+          <Button onClick={handleNext} className="w-full glassmorphic">
             {currentStep === steps.length - 1 ? 'اتمام' : 'بعدی'}
           </Button>
         </div>
