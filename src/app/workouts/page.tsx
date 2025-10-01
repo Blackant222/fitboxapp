@@ -85,48 +85,48 @@ export default function StrengthTrainingPage() {
           تمرینات خود را ثبت کنید و پیشرفت خود را در طول زمان دنبال کنید.
         </p>
       </div>
-      <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-1">
-          <Card className="shadow-soft">
-            <CardHeader>
-              <CardTitle>ثبت تمرین جدید</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                  <FormField
-                    control={form.control}
-                    name="exercise"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>نام حرکت</FormLabel>
-                        <FormControl>
-                          <Input placeholder="مثلا: پرس سینه" {...field} className="shadow-soft-inset" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <div className="grid grid-cols-2 gap-4">
-                    <FormField control={form.control} name="sets" render={({ field }) => (<FormItem><FormLabel>ست</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name="reps" render={({ field }) => (<FormItem><FormLabel>تکرار</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                     <FormField control={form.control} name="weight" render={({ field }) => (<FormItem><FormLabel>وزن (kg)</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
-                     <FormField control={form.control} name="rest" render={({ field }) => (<FormItem><FormLabel>استراحت (sec)</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
-                  </div>
-                  <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">افزودن تمرین</Button>
-                </form>
-              </Form>
-            </CardContent>
-          </Card>
-        </div>
-        <div className="lg:col-span-2 space-y-8">
-          <Card className="shadow-soft">
-            <CardHeader>
-              <CardTitle>تاریخچه تمرینات</CardTitle>
-            </CardHeader>
-            <CardContent>
+
+      <div className="space-y-8">
+        <Card className="shadow-soft">
+          <CardHeader>
+            <CardTitle>ثبت تمرین جدید</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="exercise"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>نام حرکت</FormLabel>
+                      <FormControl>
+                        <Input placeholder="مثلا: پرس سینه" {...field} className="shadow-soft-inset" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField control={form.control} name="sets" render={({ field }) => (<FormItem><FormLabel>ست</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
+                  <FormField control={form.control} name="reps" render={({ field }) => (<FormItem><FormLabel>تکرار</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                    <FormField control={form.control} name="weight" render={({ field }) => (<FormItem><FormLabel>وزن (kg)</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="rest" render={({ field }) => (<FormItem><FormLabel>استراحت (sec)</FormLabel><FormControl><Input type="number" {...field} className="shadow-soft-inset" /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">افزودن تمرین</Button>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
+        
+        <Card className="shadow-soft">
+          <CardHeader>
+            <CardTitle>تاریخچه تمرینات</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -157,25 +157,26 @@ export default function StrengthTrainingPage() {
                   )}
                 </TableBody>
               </Table>
-            </CardContent>
-          </Card>
-          <Card className="shadow-soft">
-            <CardHeader>
-              <CardTitle>پیشرفت حجم کل</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ChartContainer config={chartConfig} className="h-[250px] w-full">
-                <BarChart accessibilityLayer data={mockProgress}>
-                  <CartesianGrid vertical={false} />
-                  <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} />
-                  <YAxis tickLine={false} axisLine={false} />
-                  <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-                  <Bar dataKey="volume" fill="var(--color-primary)" radius={8} />
-                </BarChart>
-              </ChartContainer>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-soft">
+          <CardHeader>
+            <CardTitle>پیشرفت حجم کل</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ChartContainer config={chartConfig} className="h-[250px] w-full">
+              <BarChart accessibilityLayer data={mockProgress}>
+                <CartesianGrid vertical={false} />
+                <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} />
+                <YAxis tickLine={false} axisLine={false} />
+                <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+                <Bar dataKey="volume" fill="var(--color-primary)" radius={8} />
+              </BarChart>
+            </ChartContainer>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
