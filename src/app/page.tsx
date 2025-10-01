@@ -53,7 +53,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
         <motion.div custom={0} initial="hidden" animate="visible" variants={cardVariants}>
-             <Card className="glassmorphic">
+             <Card className="glassmorphic text-center">
                 <CardContent className="p-4">
                     <h2 className="text-2xl font-bold text-foreground/80">علی، خوش آمدید!</h2>
                     <p className="text-sm text-muted-foreground">امروز برای رسیدن به اهدافت آماده‌ای؟</p>
@@ -196,7 +196,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Quick Access Carousel */}
-        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
+        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 no-scrollbar">
             <motion.div custom={0} initial="hidden" animate="visible" variants={bentoVariants}>
                 <Button asChild className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2 glassmorphic">
                     <Link href="/workouts/new">
