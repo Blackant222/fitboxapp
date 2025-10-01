@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -77,7 +78,7 @@ export default function LabelScannerPage() {
         </p>
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <CardTitle>اسکن برچسب</CardTitle>
             <CardDescription>یک عکس واضح از برچسب تغذیه‌ای محصول آپلود کنید.</CardDescription>
@@ -102,7 +103,7 @@ export default function LabelScannerPage() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button onClick={handleAnalysis} disabled={isLoading || !preview} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button onClick={handleAnalysis} disabled={isLoading || !preview} className="w-full glassmorphic">
               {isLoading ? (
                 <Loader2 className="ml-2 h-4 w-4 animate-spin" />
               ) : (
@@ -113,7 +114,7 @@ export default function LabelScannerPage() {
           </CardFooter>
         </Card>
         
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
             <CardHeader>
                 <CardTitle>نتیجه تحلیل</CardTitle>
                 <CardDescription>اینجا چیزی است که هوش مصنوعی روی برچسب پیدا کرد.</CardDescription>
@@ -135,7 +136,7 @@ export default function LabelScannerPage() {
                             <h3 className="font-semibold mb-1">اطلاعات تغذیه‌ای</h3>
                             <p className="text-sm whitespace-pre-wrap">{result.nutritionalInformation}</p>
                         </div>
-                         <Alert variant="destructive">
+                         <Alert variant="destructive" className="glassmorphic">
                             <AlertCircle className="h-4 w-4" />
                             <AlertTitle>هشدارهای سلامتی</AlertTitle>
                             <AlertDescription>

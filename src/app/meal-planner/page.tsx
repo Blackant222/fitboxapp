@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -60,7 +61,7 @@ export default function MealPlannerPage() {
         </p>
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <CardTitle>آشپزخانه شما</CardTitle>
             <CardDescription>به ما بگویید در یخچال و کابینت چه دارید.</CardDescription>
@@ -89,7 +90,7 @@ export default function MealPlannerPage() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button onClick={handleGeneration} disabled={isLoading} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button onClick={handleGeneration} disabled={isLoading} className="w-full glassmorphic">
               {isLoading ? (
                 <Loader2 className="ml-2 h-4 w-4 animate-spin" />
               ) : (
@@ -99,7 +100,7 @@ export default function MealPlannerPage() {
             </Button>
           </CardFooter>
         </Card>
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <CardTitle>پیشنهادهای دستور پخت</CardTitle>
             <CardDescription>این‌ها غذاهایی هستند که می‌توانید درست کنید:</CardDescription>
@@ -113,7 +114,7 @@ export default function MealPlannerPage() {
             {result && result.recipes.length > 0 && (
               <ul className="space-y-2">
                 {result.recipes.map((recipe, index) => (
-                  <li key={index} className="flex items-center gap-2 p-3 rounded-lg bg-secondary/30">
+                  <li key={index} className="flex items-center gap-2 p-3 rounded-lg bg-secondary/30 glassmorphic">
                     <Utensils className="h-5 w-5 text-primary" />
                     <span>{recipe}</span>
                   </li>

@@ -29,21 +29,21 @@ const teamData = {
 export default function TeamDetailPage({ params }: { params: { id: string } }) {
   return (
     <div className="space-y-6">
-        <Card className="bg-card/60 backdrop-blur-sm">
+        <Card className="glassmorphic">
             <CardHeader>
                 <div className="flex justify-between items-center">
                     <div>
                         <CardTitle>{teamData.name}</CardTitle>
                         <CardDescription>{teamData.description}</CardDescription>
                     </div>
-                    <Button variant="ghost" size="icon">
+                    <Button variant="ghost" size="icon" className="glassmorphic">
                         <UserPlus className="h-5 w-5 text-accent"/>
                     </Button>
                 </div>
             </CardHeader>
         </Card>
 
-        <Card className="bg-card/60 backdrop-blur-sm">
+        <Card className="glassmorphic">
             <CardHeader>
                 <CardTitle className='text-lg'>پیشرفت گروه در چالش</CardTitle>
                 <CardDescription>{teamData.challenge.name}</CardDescription>
@@ -54,7 +54,7 @@ export default function TeamDetailPage({ params }: { params: { id: string } }) {
             </CardContent>
         </Card>
 
-         <Card className="bg-card/60 backdrop-blur-sm">
+         <Card className="glassmorphic">
             <CardHeader>
                 <CardTitle className='text-lg'>اعضای گروه</CardTitle>
             </CardHeader>
@@ -72,7 +72,7 @@ export default function TeamDetailPage({ params }: { params: { id: string } }) {
             </CardContent>
         </Card>
 
-        <Card className="bg-card/60 backdrop-blur-sm">
+        <Card className="glassmorphic">
             <CardHeader>
                 <CardTitle className='text-lg'>گفتگوی گروهی</CardTitle>
             </CardHeader>
@@ -89,7 +89,7 @@ export default function TeamDetailPage({ params }: { params: { id: string } }) {
                 </div>
                 <div className="flex gap-2">
                     <Input placeholder="پیام خود را بنویسید..." className="flex-1 bg-background/20"/>
-                    <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Button className="glassmorphic">
                         <Send className="h-4 w-4"/>
                     </Button>
                 </div>

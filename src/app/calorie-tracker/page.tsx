@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -77,7 +78,7 @@ export default function CalorieTrackerPage() {
         </p>
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <CardTitle>تخمین از روی عکس</CardTitle>
             <CardDescription>برای تخمین با هوش مصنوعی، یک عکس از وعده غذایی خود آپلود کنید.</CardDescription>
@@ -101,7 +102,7 @@ export default function CalorieTrackerPage() {
               />
             </div>
             {result && (
-              <Card className="bg-secondary/30">
+              <Card className="bg-secondary/30 glassmorphic">
                 <CardHeader>
                   <CardTitle className="text-xl">نتیجه تخمین</CardTitle>
                 </CardHeader>
@@ -113,7 +114,7 @@ export default function CalorieTrackerPage() {
             )}
           </CardContent>
           <CardFooter>
-            <Button onClick={handleEstimation} disabled={isLoading || !preview} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button onClick={handleEstimation} disabled={isLoading || !preview} className="w-full glassmorphic">
               {isLoading ? (
                 <Loader2 className="ml-2 h-4 w-4 animate-spin" />
               ) : (
@@ -124,7 +125,7 @@ export default function CalorieTrackerPage() {
           </CardFooter>
         </Card>
 
-        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+        <Card className="glassmorphic">
           <CardHeader>
             <CardTitle>ورود دستی</CardTitle>
              <CardDescription>یک وعده یا میان‌وعده را به صورت دستی ثبت کنید.</CardDescription>
@@ -134,7 +135,7 @@ export default function CalorieTrackerPage() {
              <Input type="number" placeholder="کالری (مثلا ۹۵)" className="bg-background/20"/>
           </CardContent>
           <CardFooter>
-            <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button className="w-full glassmorphic">
               <PlusCircle className="ml-2 h-4 w-4" />
               افزودن به گزارش
             </Button>

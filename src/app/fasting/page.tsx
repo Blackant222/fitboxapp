@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -71,7 +72,7 @@ export default function FastingTrackerPage() {
           پنجره‌های خوردن و روزه‌داری خود را با یک تایمر ساده نظارت کنید.
         </p>
       </div>
-      <Card className="max-w-2xl mx-auto bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+      <Card className="max-w-2xl mx-auto glassmorphic">
         <CardHeader className="text-center">
             <CardTitle className="text-2xl">{statusInfo.title}</CardTitle>
             <p className="text-muted-foreground">{statusInfo.description}</p>
@@ -85,16 +86,16 @@ export default function FastingTrackerPage() {
             </div>
             <div className="flex gap-4">
                 {fastingState !== 'fasting' && (
-                    <Button size="lg" onClick={startFast} className="bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Button size="lg" onClick={startFast} className="glassmorphic">
                         <Play className="ml-2 h-5 w-5" /> شروع روزه
                     </Button>
                 )}
                  {fastingState === 'fasting' && (
-                    <Button size="lg" variant="destructive" onClick={endFast}>
+                    <Button size="lg" variant="destructive" onClick={endFast} className="glassmorphic">
                         <StopCircle className="ml-2 h-5 w-5" /> پایان روزه
                     </Button>
                 )}
-                <Button size="lg" variant="outline" onClick={resetTracker} disabled={fastingState === 'idle'}>
+                <Button size="lg" variant="outline" onClick={resetTracker} disabled={fastingState === 'idle'} className="glassmorphic">
                     <RefreshCw className="ml-2 h-5 w-5" /> بازنشانی
                 </Button>
             </div>
