@@ -33,7 +33,7 @@ export default function SettingsPage() {
             <CardHeader>
                 <CardTitle className="text-lg">نوتیفیکیشن‌ها</CardTitle>
                 <CardDescription>ترجیح فعلی: {user.notifications}</CardDescription>
-            </Header>
+            </CardHeader>
             <CardContent>
                  <Button asChild variant="link" className="p-0 text-secondary">
                     <Link href="/fasting/setup">مدیریت نوتیفیکیشن‌ها</Link>
