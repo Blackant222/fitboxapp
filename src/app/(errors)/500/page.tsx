@@ -6,7 +6,7 @@ import { ServerCrash } from 'lucide-react';
 export default function ServerErrorPage() {
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-theme(space.16)-theme(space.20))]">
-      <Card className="w-full max-w-sm text-center p-8 shadow-soft">
+      <Card className="w-full max-w-sm text-center p-8 bg-card/60 backdrop-blur-sm">
         <CardContent className="space-y-6">
           <ServerCrash className="mx-auto h-20 w-20 text-destructive" />
           <div className="space-y-2">

@@ -47,7 +47,7 @@ export default function AddIngredientsPage() {
 
   return (
     <div className="space-y-8">
-      <Card className="shadow-soft">
+      <Card className="bg-card/60 backdrop-blur-sm">
         <CardHeader>
           <CardTitle>ایجاد دستور پخت</CardTitle>
           <CardDescription>مواد اولیه و ترجیحات خود را وارد کنید تا هوش مصنوعی برایتان دستور پخت پیشنهاد دهد.</CardDescription>
@@ -61,7 +61,7 @@ export default function AddIngredientsPage() {
               value={ingredients}
               onChange={(e) => setIngredients(e.target.value)}
               rows={4}
-              className="shadow-soft-inset"
+              className="bg-background/20"
             />
           </div>
           <div>
@@ -71,7 +71,7 @@ export default function AddIngredientsPage() {
               placeholder="مثلا: گیاهی، بدون گلوتن"
               value={preferences}
               onChange={(e) => setPreferences(e.target.value)}
-              className="shadow-soft-inset"
+              className="bg-background/20"
             />
           </div>
           <Button onClick={handleGeneration} disabled={isLoading} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
@@ -86,7 +86,7 @@ export default function AddIngredientsPage() {
       </Card>
       
       {(isLoading || result) && (
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle>دستور پخت‌های پیشنهادی</CardTitle>
             </CardHeader>
@@ -99,7 +99,7 @@ export default function AddIngredientsPage() {
                 {result && result.recipes.length > 0 && (
                 <ul className="space-y-2">
                     {result.recipes.map((recipe, index) => (
-                    <li key={index} className="flex items-center justify-between gap-2 p-3 rounded-lg bg-secondary shadow-soft">
+                    <li key={index} className="flex items-center justify-between gap-2 p-3 rounded-lg bg-secondary/30">
                         <div className="flex items-center gap-2">
                             <Utensils className="h-5 w-5 text-primary" />
                             <Link href={`/meal-planner/recipe-${index}`} className="hover:underline">

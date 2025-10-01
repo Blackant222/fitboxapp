@@ -29,7 +29,7 @@ const teamData = {
 export default function TeamDetailPage({ params }: { params: { id: string } }) {
   return (
     <div className="space-y-6">
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <div className="flex justify-between items-center">
                     <div>
@@ -43,7 +43,7 @@ export default function TeamDetailPage({ params }: { params: { id: string } }) {
             </CardHeader>
         </Card>
 
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle className='text-lg'>پیشرفت گروه در چالش</CardTitle>
                 <CardDescription>{teamData.challenge.name}</CardDescription>
@@ -54,14 +54,14 @@ export default function TeamDetailPage({ params }: { params: { id: string } }) {
             </CardContent>
         </Card>
 
-         <Card className="shadow-soft">
+         <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle className='text-lg'>اعضای گروه</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
                 {teamData.members.map(member => (
                     <div key={member.id} className="flex items-center gap-3">
-                        <Image src={member.avatar} alt={member.name} width={40} height={40} className="rounded-full shadow-soft" />
+                        <Image src={member.avatar} alt={member.name} width={40} height={40} className="rounded-full" />
                         <div className="flex-1">
                             <p className="font-semibold">{member.name}</p>
                             <Progress value={member.progress} />
@@ -72,15 +72,15 @@ export default function TeamDetailPage({ params }: { params: { id: string } }) {
             </CardContent>
         </Card>
 
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle className='text-lg'>گفتگوی گروهی</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-                <div className="h-48 overflow-y-auto space-y-3 rounded-lg bg-secondary shadow-soft-inset p-3">
+                <div className="h-48 overflow-y-auto space-y-3 rounded-lg bg-background/20 p-3">
                     {teamData.messages.map((msg, index) => (
                         <div key={index} className={`flex ${msg.userId === 'ali' ? 'justify-end' : 'justify-start'}`}>
-                            <div className={`p-2 rounded-lg max-w-[80%] ${msg.userId === 'ali' ? 'bg-accent text-accent-foreground' : 'bg-background'}`}>
+                            <div className={`p-2 rounded-lg max-w-[80%] ${msg.userId === 'ali' ? 'bg-accent text-accent-foreground' : 'bg-secondary/30'}`}>
                                 <p className="text-sm">{msg.text}</p>
                                 <p className="text-xs opacity-70 text-right mt-1">{msg.timestamp}</p>
                             </div>
@@ -88,7 +88,7 @@ export default function TeamDetailPage({ params }: { params: { id: string } }) {
                     ))}
                 </div>
                 <div className="flex gap-2">
-                    <Input placeholder="پیام خود را بنویسید..." className="flex-1 shadow-soft-inset"/>
+                    <Input placeholder="پیام خود را بنویسید..." className="flex-1 bg-background/20"/>
                     <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
                         <Send className="h-4 w-4"/>
                     </Button>

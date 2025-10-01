@@ -15,7 +15,7 @@ const mockRoutines = [
 export default function OfficeWorkoutPage() {
   return (
     <div className="space-y-8">
-      <Card className="shadow-soft">
+      <Card className="bg-card/60 backdrop-blur-sm">
         <CardHeader className="flex-row items-center justify-between">
             <div>
                 <CardTitle>تمرینات پشت میز</CardTitle>
@@ -28,7 +28,7 @@ export default function OfficeWorkoutPage() {
         <CardContent className="space-y-4">
             {mockRoutines.map(routine => (
                  <Link href={`/office-workout/${routine.id}`} key={routine.id} className="block">
-                    <Card className="shadow-soft hover:bg-secondary/50 transition-colors">
+                    <Card className="bg-card/80 border border-border/50 hover:bg-secondary/30 transition-colors">
                         <CardContent className="p-4 flex justify-between items-center">
                             <div>
                                 <p className="font-semibold">{routine.name}</p>

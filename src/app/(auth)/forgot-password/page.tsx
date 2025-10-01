@@ -15,7 +15,7 @@ export default function ForgotPasswordPage() {
              <h1 className="text-3xl font-bold text-primary">فیت‌باکس</h1>
            </Link>
         </div>
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>فراموشی رمز عبور</CardTitle>
             <CardDescription>ایمیل یا شماره تلفن خود را برای دریافت کد بازنشانی وارد کنید.</CardDescription>
@@ -24,7 +24,7 @@ export default function ForgotPasswordPage() {
             <Input
               type="email"
               placeholder="ایمیل یا شماره تلفن"
-              className="shadow-soft-inset text-center"
+              className="bg-background/20 text-center"
               dir="ltr"
             />
             <Button className="w-full">ارسال کد</Button>

@@ -77,13 +77,13 @@ export default function LabelScannerPage() {
         </p>
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>اسکن برچسب</CardTitle>
             <CardDescription>یک عکس واضح از برچسب تغذیه‌ای محصول آپلود کنید.</CardDescription>
           </CardHeader>
           <CardContent>
-             <div className="relative flex justify-center items-center h-64 border-2 border-dashed rounded-lg shadow-soft-inset">
+             <div className="relative flex justify-center items-center h-64 border-2 border-dashed rounded-lg bg-background/20">
               {preview ? (
                 <Image src={preview} alt="پیش‌نمایش برچسب" fill className="object-contain rounded-lg" />
               ) : (
@@ -113,7 +113,7 @@ export default function LabelScannerPage() {
           </CardFooter>
         </Card>
         
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle>نتیجه تحلیل</CardTitle>
                 <CardDescription>اینجا چیزی است که هوش مصنوعی روی برچسب پیدا کرد.</CardDescription>

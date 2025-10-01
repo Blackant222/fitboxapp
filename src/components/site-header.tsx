@@ -15,7 +15,7 @@ export function SiteHeader() {
       <div className="flex items-center gap-2">
         <ThemeToggle />
         <Link href="/settings">
-          <Avatar className="w-8 h-8 shadow-soft hover:ring-2 hover:ring-primary/20 transition duration-200">
+          <Avatar className="w-8 h-8 hover:ring-2 hover:ring-primary/20 transition duration-200">
             <AvatarImage src="https://picsum.photos/seed/user/100/100" />
             <AvatarFallback>ش</AvatarFallback>
           </Avatar>

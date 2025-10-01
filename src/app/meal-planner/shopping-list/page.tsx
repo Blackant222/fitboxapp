@@ -27,7 +27,7 @@ export default function ShoppingListPage() {
 
   return (
     <div className="space-y-8">
-      <Card className="shadow-soft">
+      <Card className="bg-card/60 backdrop-blur-sm">
         <CardHeader>
           <CardTitle>لیست خرید</CardTitle>
         </CardHeader>
@@ -35,7 +35,7 @@ export default function ShoppingListPage() {
           {items.map(item => (
             <div
               key={item.id}
-              className="flex items-center gap-4 rounded-lg p-3 bg-secondary shadow-soft transition-colors"
+              className="flex items-center gap-4 rounded-lg p-3 bg-secondary/30 transition-colors"
             >
               <Checkbox
                 id={item.id}

@@ -27,7 +27,7 @@ export default function NewTeamPage() {
 
   return (
     <div className="space-y-8">
-      <Card className="shadow-soft">
+      <Card className="bg-card/60 backdrop-blur-sm">
         <CardHeader>
           <CardTitle>ایجاد گروه جدید</CardTitle>
           <CardDescription>یک گروه خصوصی برای به اشتراک گذاشتن پیشرفت با دوستان ایجاد کنید.</CardDescription>
@@ -35,17 +35,17 @@ export default function NewTeamPage() {
         <CardContent className="space-y-6">
             <div>
                 <Label htmlFor="group-name">نام گروه</Label>
-                <Input id="group-name" placeholder="مثلا: گروه دوستان" className="shadow-soft-inset"/>
+                <Input id="group-name" placeholder="مثلا: گروه دوستان" className="bg-background/20"/>
             </div>
              <div>
                 <Label htmlFor="group-desc">توضیحات (اختیاری)</Label>
-                <Textarea id="group-desc" placeholder="مثلا: چالش‌های تناسب اندام با دوستان" className="shadow-soft-inset"/>
+                <Textarea id="group-desc" placeholder="مثلا: چالش‌های تناسب اندام با دوستان" className="bg-background/20"/>
             </div>
              <div>
                 <Label htmlFor="group-invites">دعوت با شماره تلفن</Label>
-                <Textarea id="group-invites" placeholder="شماره‌ها را با کاما جدا کنید... \n+989123456789, +98912..." className="shadow-soft-inset text-left" dir="ltr"/>
+                <Textarea id="group-invites" placeholder="شماره‌ها را با کاما جدا کنید... \n+989123456789, +98912..." className="bg-background/20 text-left" dir="ltr"/>
             </div>
-            <div className="flex items-center justify-between rounded-lg border p-4 shadow-soft">
+            <div className="flex items-center justify-between rounded-lg border p-4">
                 <Label htmlFor="is-private">گروه خصوصی</Label>
                 <Switch id="is-private" defaultChecked={true} />
             </div>

@@ -14,7 +14,7 @@ export default function LoginPage() {
              <h1 className="text-3xl font-bold text-primary">فیت‌باکس</h1>
            </Link>
          </div>
-         <Card className="shadow-soft">
+         <Card className="bg-card/60 backdrop-blur-sm">
            <CardHeader>
              <CardTitle>ورود به حساب کاربری</CardTitle>
              <CardDescription>برای دسترسی به برنامه خود وارد شوید.</CardDescription>
@@ -23,13 +23,13 @@ export default function LoginPage() {
              <Input
                 type="email"
                 placeholder="ایمیل یا شماره تلفن"
-                className="shadow-soft-inset text-center"
+                className="bg-background/20 text-center"
                 dir="ltr"
               />
              <Input
                 type="password"
                 placeholder="رمز عبور"
-                className="shadow-soft-inset text-center"
+                className="bg-background/20 text-center"
                 dir="ltr"
               />
              <Button className="w-full">ورود</Button>

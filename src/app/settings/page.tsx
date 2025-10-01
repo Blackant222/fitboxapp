@@ -15,14 +15,14 @@ export default function SettingsPage() {
 
     return (
     <div className="space-y-6">
-       <Card className="shadow-soft">
+       <Card className="bg-card/60 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-primary">تنظیمات</CardTitle>
         </CardHeader>
       </Card>
 
       <div className="space-y-6">
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle className="text-lg">پروفایل</CardTitle>
                 <CardDescription>علی حسینی - ali@example.com</CardDescription>
@@ -33,7 +33,7 @@ export default function SettingsPage() {
                 </Button>
             </CardContent>
         </Card>
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle className="text-lg">نوتیفیکیشن‌ها</CardTitle>
                 <CardDescription>نوتیفیکیشن‌های روزه: روشن</CardDescription>
@@ -44,7 +44,7 @@ export default function SettingsPage() {
                 </Button>
             </CardContent>
         </Card>
-         <Card className="shadow-soft">
+         <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle className="text-lg">زبان</CardTitle>
             </CardHeader>
@@ -60,7 +60,7 @@ export default function SettingsPage() {
                 </Select>
             </CardContent>
         </Card>
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle className="text-lg">حالت نمایش</CardTitle>
             </CardHeader>

@@ -95,7 +95,7 @@ export default function OnboardingPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
       <div className="w-full max-w-md space-y-6">
-        <Card className="shadow-soft text-center p-8">
+        <Card className="text-center p-8 bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <Icon className="h-20 w-20 text-primary mx-auto mb-4" strokeWidth={1.5} />
             <CardTitle className="text-2xl font-bold">{step.title}</CardTitle>
@@ -116,19 +116,19 @@ export default function OnboardingPage() {
               <div className="space-y-4 text-right">
                 <div>
                   <Label htmlFor="name">نام</Label>
-                  <Input id="name" {...register('name', { required: true })} className="shadow-soft-inset" />
+                  <Input id="name" {...register('name', { required: true })} className="bg-background/20" />
                   {errors.name && <p className="text-destructive text-xs mt-1">لطفا نام خود را وارد کنید.</p>}
                 </div>
                  <div className="grid grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="age">سن</Label>
-                    <Input id="age" type="number" {...register('age', { required: true, min: 18, max: 100 })} className="shadow-soft-inset text-center" />
+                    <Input id="age" type="number" {...register('age', { required: true, min: 18, max: 100 })} className="bg-background/20 text-center" />
                     {errors.age && <p className="text-destructive text-xs mt-1">سن معتبر</p>}
                   </div>
                   <div>
                     <Label htmlFor="gender">جنسیت</Label>
                      <Select onValueChange={(val) => setValue('gender', val as any)}>
-                      <SelectTrigger className="shadow-soft-inset">
+                      <SelectTrigger className="bg-background/20">
                         <SelectValue placeholder="انتخاب کنید" />
                       </SelectTrigger>
                       <SelectContent>
@@ -141,12 +141,12 @@ export default function OnboardingPage() {
                 <div className="grid grid-cols-2 gap-4">
                     <div>
                         <Label htmlFor="weight">وزن (کیلوگرم)</Label>
-                        <Input id="weight" type="number" {...register('weight', { required: true, min: 30, max: 300 })} className="shadow-soft-inset text-center" />
+                        <Input id="weight" type="number" {...register('weight', { required: true, min: 30, max: 300 })} className="bg-background/20 text-center" />
                         {errors.weight && <p className="text-destructive text-xs mt-1">وزن معتبر</p>}
                     </div>
                     <div>
                         <Label htmlFor="height">قد (سانتی‌متر)</Label>
-                        <Input id="height" type="number" {...register('height', { required: true, min: 100, max: 250 })} className="shadow-soft-inset text-center" />
+                        <Input id="height" type="number" {...register('height', { required: true, min: 100, max: 250 })} className="bg-background/20 text-center" />
                         {errors.height && <p className="text-destructive text-xs mt-1">قد معتبر</p>}
                     </div>
                 </div>
@@ -154,15 +154,15 @@ export default function OnboardingPage() {
             )}
             {currentStep === 2 && (
               <RadioGroup onValueChange={(val) => setValue('fitnessLevel', val as any)} className="space-y-2" dir='rtl'>
-                <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-secondary shadow-soft cursor-pointer">
+                <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
                     <RadioGroupItem value="beginner" id="beginner" />
                     <span>تازه‌کار: به تازگی شروع کرده‌ام</span>
                 </Label>
-                <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-secondary shadow-soft cursor-pointer">
+                <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
                     <RadioGroupItem value="intermediate" id="intermediate" />
                     <span>متوسط: گاهی ورزش می‌کنم</span>
                 </Label>
-                <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-secondary shadow-soft cursor-pointer">
+                <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
                     <RadioGroupItem value="advanced" id="advanced" />
                     <span>پیشرفته: به طور منظم ورزش می‌کنم</span>
                 </Label>
@@ -171,7 +171,7 @@ export default function OnboardingPage() {
             {currentStep === 3 && (
                 <div className="space-y-2 text-right">
                     {goalOptions.map(goal => (
-                        <div key={goal.id} className="flex items-center space-x-2 space-x-reverse p-3 rounded-lg bg-secondary shadow-soft">
+                        <div key={goal.id} className="flex items-center space-x-2 space-x-reverse p-3 rounded-lg bg-card/80 border border-border">
                              <Checkbox 
                                 id={goal.id}
                                 onCheckedChange={(checked) => {
@@ -193,7 +193,7 @@ export default function OnboardingPage() {
                     <div>
                         <Label htmlFor="diet">ترجیحات غذایی</Label>
                          <Select onValueChange={(val) => setValue('diet', val as any)}>
-                          <SelectTrigger className="shadow-soft-inset">
+                          <SelectTrigger className="bg-background/20">
                             <SelectValue placeholder="انتخاب کنید" />
                           </SelectTrigger>
                           <SelectContent>
@@ -204,14 +204,14 @@ export default function OnboardingPage() {
                           </SelectContent>
                         </Select>
                     </div>
-                    <div className="flex items-center justify-between rounded-lg border p-4 shadow-soft">
+                    <div className="flex items-center justify-between rounded-lg border p-4">
                         <Label htmlFor="fasting-interest">علاقه به روزه‌داری متناوب</Label>
                         <Switch id="fasting-interest" onCheckedChange={(checked) => setValue('fasting', checked)} />
                     </div>
                      <div>
                         <Label htmlFor="notifications">ترجیح نوتیفیکیشن</Label>
                          <Select onValueChange={(val) => setValue('notifications', val as any)}>
-                          <SelectTrigger className="shadow-soft-inset">
+                          <SelectTrigger className="bg-background/20">
                             <SelectValue placeholder="انتخاب کنید" />
                           </SelectTrigger>
                           <SelectContent>

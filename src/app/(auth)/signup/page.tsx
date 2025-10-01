@@ -16,16 +16,16 @@ export default function SignupPage() {
              <h1 className="text-3xl font-bold text-primary">فیت‌باکس</h1>
            </Link>
         </div>
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>ایجاد حساب کاربری</CardTitle>
             <CardDescription>برای شروع ماجراجویی фитнес خود ثبت‌نام کنید.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <Input placeholder="نام و نام خانوادگی" className="shadow-soft-inset" />
-            <Input type="email" placeholder="ایمیل یا شماره تلفن" className="shadow-soft-inset text-center" dir="ltr"/>
-            <Input type="password" placeholder="رمز عبور" className="shadow-soft-inset text-center" dir="ltr"/>
-            <Input type="password" placeholder="تکرار رمز عبور" className="shadow-soft-inset text-center" dir="ltr"/>
+            <Input placeholder="نام و نام خانوادگی" className="bg-background/20" />
+            <Input type="email" placeholder="ایمیل یا شماره تلفن" className="bg-background/20 text-center" dir="ltr"/>
+            <Input type="password" placeholder="رمز عبور" className="bg-background/20 text-center" dir="ltr"/>
+            <Input type="password" placeholder="تکرار رمز عبور" className="bg-background/20 text-center" dir="ltr"/>
             <div className="flex items-center space-x-2 space-x-reverse">
                 <Checkbox id="terms" />
                 <Label htmlFor="terms" className="text-xs">

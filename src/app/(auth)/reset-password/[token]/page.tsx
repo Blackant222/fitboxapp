@@ -25,7 +25,7 @@ export default function ResetPasswordPage({ params }: { params: { token: string 
              <h1 className="text-3xl font-bold text-primary">فیت‌باکس</h1>
            </Link>
          </div>
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>بازنشانی رمز عبور</CardTitle>
             <CardDescription>رمز عبور جدید خود را وارد کنید.</CardDescription>
@@ -34,13 +34,13 @@ export default function ResetPasswordPage({ params }: { params: { token: string 
             <Input
               type="password"
               placeholder="رمز عبور جدید"
-              className="shadow-soft-inset text-center"
+              className="bg-background/20 text-center"
               dir="ltr"
             />
             <Input
               type="password"
               placeholder="تکرار رمز عبور جدید"
-              className="shadow-soft-inset text-center"
+              className="bg-background/20 text-center"
               dir="ltr"
             />
             <Button onClick={handleReset} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">بازنشانی</Button>

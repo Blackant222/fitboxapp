@@ -45,7 +45,7 @@ export default function FitnessChallengesPage() {
   return (
     <div className="space-y-6">
       {showConfetti && <Confetti recycle={false} onConfettiComplete={() => setShowConfetti(false)} />}
-      <Card className="shadow-soft">
+      <Card className="bg-card/60 backdrop-blur-sm">
         <CardHeader className="flex-row items-center justify-between">
           <div>
             <CardTitle className="text-2xl font-bold text-primary">چالش‌های شما</CardTitle>
@@ -69,7 +69,7 @@ export default function FitnessChallengesPage() {
           <h2 className="text-lg font-bold mb-2">چالش‌های فعال</h2>
           <div className="space-y-4">
             {activeChallenges.map((challenge) => (
-              <Card key={challenge.id} className="shadow-soft overflow-hidden">
+              <Card key={challenge.id} className="bg-card/60 backdrop-blur-sm overflow-hidden">
                 <CardHeader>
                   <div className="flex justify-between items-center">
                     <CardTitle className="text-base">{challenge.name}</CardTitle>
@@ -100,7 +100,7 @@ export default function FitnessChallengesPage() {
           <h2 className="text-lg font-bold mb-2">چالش‌های پیشنهادی برای شما</h2>
            <div className="space-y-4">
             {recommendedChallenges.map(challenge => (
-                <Card key={challenge.id} className="shadow-soft">
+                <Card key={challenge.id} className="bg-card/60 backdrop-blur-sm">
                     <div className="relative h-32 w-full">
                         <Image src={challenge.image} alt={challenge.name} fill className="object-cover rounded-t-lg"/>
                         <Badge className={`absolute top-2 left-2 text-white ${getDifficultyClass(challenge.difficulty)}`}>
@@ -123,7 +123,7 @@ export default function FitnessChallengesPage() {
         
          <div>
           <h2 className="text-lg font-bold mb-2">پیشرفت گروه</h2>
-            <Card className="shadow-soft">
+            <Card className="bg-card/60 backdrop-blur-sm">
                 <CardContent className="p-4 space-y-3">
                     {groupProgress.map((group) => (
                         <div key={group.id} className="flex items-center gap-3">
@@ -143,7 +143,7 @@ export default function FitnessChallengesPage() {
 
         <div>
             <h2 className="text-lg font-bold mb-2">نکته انگیزشی</h2>
-            <Card className="shadow-soft bg-primary/10 border-primary/20">
+            <Card className="bg-primary/10 border-primary/20">
                 <CardContent className="p-4 flex items-center gap-3">
                     <Flame className="h-8 w-8 text-accent" />
                     <p className="text-primary font-semibold">۵ روز مداومت عالیه! ادامه بدید تا به هدف برسید!</p>

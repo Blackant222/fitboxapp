@@ -77,13 +77,13 @@ export default function CalorieTrackerPage() {
         </p>
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>تخمین از روی عکس</CardTitle>
             <CardDescription>برای تخمین با هوش مصنوعی، یک عکس از وعده غذایی خود آپلود کنید.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="relative flex justify-center items-center h-64 border-2 border-dashed rounded-lg shadow-soft-inset">
+            <div className="relative flex justify-center items-center h-64 border-2 border-dashed rounded-lg bg-background/20">
               {preview ? (
                 <Image src={preview} alt="پیش‌نمایش غذا" fill className="object-contain rounded-lg" />
               ) : (
@@ -101,7 +101,7 @@ export default function CalorieTrackerPage() {
               />
             </div>
             {result && (
-              <Card className="bg-secondary shadow-soft">
+              <Card className="bg-secondary/30">
                 <CardHeader>
                   <CardTitle className="text-xl">نتیجه تخمین</CardTitle>
                 </CardHeader>
@@ -124,14 +124,14 @@ export default function CalorieTrackerPage() {
           </CardFooter>
         </Card>
 
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>ورود دستی</CardTitle>
              <CardDescription>یک وعده یا میان‌وعده را به صورت دستی ثبت کنید.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-             <Input placeholder="ماده غذایی (مثلا سیب)" className="shadow-soft-inset"/>
-             <Input type="number" placeholder="کالری (مثلا ۹۵)" className="shadow-soft-inset"/>
+             <Input placeholder="ماده غذایی (مثلا سیب)" className="bg-background/20"/>
+             <Input type="number" placeholder="کالری (مثلا ۹۵)" className="bg-background/20"/>
           </CardContent>
           <CardFooter>
             <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">

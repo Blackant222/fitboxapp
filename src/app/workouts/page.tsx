@@ -31,7 +31,7 @@ const chartConfig = {
 export default function StrengthTrainingPage() {
   return (
     <div className="space-y-6">
-      <Card className="shadow-soft">
+      <Card className="bg-card/60 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-primary">تمرینات قدرتی</CardTitle>
         </CardHeader>
@@ -43,14 +43,14 @@ export default function StrengthTrainingPage() {
       </Card>
 
       <div className="space-y-6">
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>تمرینات اخیر</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {mockRecentWorkouts.map(workout => (
               <Link href={`/workouts/${workout.id}`} key={workout.id}>
-                <Card className="shadow-soft hover:bg-secondary/50">
+                <Card className="bg-card/80 border border-border/50 hover:bg-secondary/30">
                   <CardContent className="p-4">
                     <p className="font-bold">{workout.name}</p>
                     <p className="text-sm text-muted-foreground">{workout.date} - {workout.details}</p>
@@ -61,7 +61,7 @@ export default function StrengthTrainingPage() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>پیشرفت حجم کل</CardTitle>
              <Button variant="link" asChild className="p-0 h-auto text-secondary text-sm">
@@ -81,7 +81,7 @@ export default function StrengthTrainingPage() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>تمرینات پشت میز</CardTitle>
             <CardDescription>تمرینات کوتاه ۱-۵ دقیقه‌ای برای رفع خستگی در محیط کار.</CardDescription>

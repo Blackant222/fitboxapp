@@ -15,9 +15,9 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <Card className="shadow-soft">
+      <Card className="bg-card/60 backdrop-blur-sm">
         <CardContent className="p-4 flex items-center gap-4">
-          <Avatar className="h-16 w-16 shadow-soft">
+          <Avatar className="h-16 w-16">
             <AvatarImage src="https://picsum.photos/seed/user/100/100" />
             <AvatarFallback>ش</AvatarFallback>
           </Avatar>
@@ -29,7 +29,7 @@ export default function DashboardPage() {
       </Card>
 
       <div className="space-y-6">
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>چالش فعال: چالش پلانک</CardTitle>
           </CardHeader>
@@ -42,7 +42,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>وضعیت روزه‌داری</CardTitle>
           </CardHeader>
@@ -54,7 +54,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
         
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>یادآوری دارو و مکمل</CardTitle>
           </CardHeader>
@@ -69,7 +69,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="shadow-soft">
+        <Card className="bg-card/60 backdrop-blur-sm">
           <CardHeader>
             <CardTitle>آخرین تمرین</CardTitle>
           </CardHeader>

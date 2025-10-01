@@ -38,7 +38,7 @@ export default function InvitePage({ params }: { params: { teamId: string } }) {
 
   return (
     <div className="flex items-center justify-center min-h-screen">
-        <Card className="shadow-soft text-center p-8">
+        <Card className="text-center p-8 bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <CardTitle>دعوت به گروه</CardTitle>
                 <CardDescription>

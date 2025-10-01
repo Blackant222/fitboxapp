@@ -83,13 +83,13 @@ export default function AddMealPage() {
           <TabsTrigger value="manual"><PenSquare className="ml-2 h-4 w-4"/>دستی</TabsTrigger>
         </TabsList>
         <TabsContent value="photo">
-            <Card className="shadow-soft">
+            <Card className="bg-card/60 backdrop-blur-sm">
                 <CardHeader>
                     <CardTitle>تخمین با هوش مصنوعی</CardTitle>
                     <CardDescription>یک عکس از غذای خود آپلود کنید.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                     <div className="relative flex justify-center items-center h-64 border-2 border-dashed rounded-lg shadow-soft-inset">
+                     <div className="relative flex justify-center items-center h-64 border-2 border-dashed rounded-lg bg-background/20">
                         {preview ? (
                             <Image src={preview} alt="پیش‌نمایش غذا" fill className="object-contain rounded-lg" />
                         ) : (
@@ -113,7 +113,7 @@ export default function AddMealPage() {
                         </div>
                     )}
                     {result && (
-                        <Card className="mt-4 bg-secondary shadow-soft">
+                        <Card className="mt-4 bg-secondary/30">
                             <CardHeader>
                             <CardTitle className="text-xl">نتیجه تخمین</CardTitle>
                             </CardHeader>
@@ -133,17 +133,17 @@ export default function AddMealPage() {
             </Card>
         </TabsContent>
         <TabsContent value="manual">
-             <Card className="shadow-soft">
+             <Card className="bg-card/60 backdrop-blur-sm">
                 <CardHeader>
                     <CardTitle>ورود دستی</CardTitle>
                     <CardDescription>اطلاعات وعده غذایی را به صورت دستی وارد کنید.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    <Input placeholder="نام غذا" className="shadow-soft-inset"/>
-                    <Input type="number" placeholder="کالری" className="shadow-soft-inset"/>
-                     <Input placeholder="پروتئین (گرم)" className="shadow-soft-inset"/>
-                     <Input placeholder="کربوهیدرات (گرم)" className="shadow-soft-inset"/>
-                     <Input placeholder="چربی (گرم)" className="shadow-soft-inset"/>
+                    <Input placeholder="نام غذا" className="bg-background/20"/>
+                    <Input type="number" placeholder="کالری" className="bg-background/20"/>
+                     <Input placeholder="پروتئین (گرم)" className="bg-background/20"/>
+                     <Input placeholder="کربوهیدرات (گرم)" className="bg-background/20"/>
+                     <Input placeholder="چربی (گرم)" className="bg-background/20"/>
                 </CardContent>
                 <CardFooter>
                     <Button onClick={handleSave} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">

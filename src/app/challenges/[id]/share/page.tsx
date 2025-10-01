@@ -25,14 +25,14 @@ export default function ShareChallengePage({ params }: { params: { id: string } 
 
   return (
     <div className="space-y-8">
-        <Card className="shadow-soft text-center p-8">
+        <Card className="text-center p-8 bg-card/60 backdrop-blur-sm">
             <CardHeader>
                 <Trophy className="mx-auto h-20 w-20 text-primary" strokeWidth={1.5}/>
                 <CardTitle>اشتراک‌گذاری پیشرفت</CardTitle>
                 <CardDescription>به دوستان خود در مورد دستاوردتان بگویید!</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                <div className="p-4 bg-secondary rounded-lg shadow-soft-inset">
+                <div className="p-4 bg-background/20 rounded-lg">
                     <p className="text-foreground">
                         من {shareData.progress} از {shareData.challengeName} را در فیت‌باکس کامل کرده‌ام! #فیت_باکس
                     </p>

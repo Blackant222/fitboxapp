@@ -16,7 +16,7 @@ const mockHistory = [
 export default function MealHistoryPage() {
   return (
     <div className="space-y-8">
-      <Card className="shadow-soft">
+      <Card className="bg-card/60 backdrop-blur-sm">
         <CardHeader className="flex-row items-center justify-between">
             <div>
                 <CardTitle>تاریخچه وعده‌ها</CardTitle>
@@ -29,7 +29,7 @@ export default function MealHistoryPage() {
         <CardContent className="space-y-4">
             {mockHistory.map(meal => (
                  <Link href={`/calorie-tracker/${meal.id}`} key={meal.id} className="block">
-                    <Card className="shadow-soft hover:bg-secondary/50 transition-colors">
+                    <Card className="bg-card/80 border border-border/50 hover:bg-secondary/30 transition-colors">
                         <CardContent className="p-4 flex justify-between items-center">
                             <div>
                                 <p className="font-semibold">{meal.name}</p>
