@@ -195,10 +195,10 @@ export default function DashboardPage() {
         </motion.div>
       </div>
 
-      {/* Quick Access Carousel */}
-        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 no-scrollbar">
+      {/* Quick Access Grid */}
+        <div className="grid grid-cols-2 gap-4">
             <motion.div custom={0} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Button asChild className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2 glassmorphic">
+                <Button asChild className="w-full h-24 flex-col gap-2 glassmorphic">
                     <Link href="/workouts/new">
                         <Dumbbell className='h-6 w-6'/>
                         <span className="text-xs">ثبت تمرین</span>
@@ -206,7 +206,7 @@ export default function DashboardPage() {
                 </Button>
             </motion.div>
              <motion.div custom={1} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Button asChild className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2 glassmorphic">
+                <Button asChild className="w-full h-24 flex-col gap-2 glassmorphic">
                     <Link href="/scanner/new">
                         <ScanLine className='h-6 w-6'/>
                         <span className="text-xs">اسکن محصول</span>
@@ -214,7 +214,7 @@ export default function DashboardPage() {
                 </Button>
             </motion.div>
              <motion.div custom={2} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Button asChild className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2 glassmorphic">
+                <Button asChild className="w-full h-24 flex-col gap-2 glassmorphic">
                     <Link href="/calorie-tracker/add">
                         <Utensils className='h-6 w-6'/>
                         <span className="text-xs">اضافه کردن غذا</span>
@@ -222,7 +222,7 @@ export default function DashboardPage() {
                 </Button>
             </motion.div>
              <motion.div custom={3} initial="hidden" animate="visible" variants={bentoVariants}>
-                <Button asChild className="snap-center flex-shrink-0 w-28 h-24 flex-col gap-2 glassmorphic">
+                <Button asChild className="w-full h-24 flex-col gap-2 glassmorphic">
                     <Link href="/teams">
                         <Users className='h-6 w-6'/>
                         <span className="text-xs">گروه‌ها</span>
