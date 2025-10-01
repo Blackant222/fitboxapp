@@ -22,7 +22,8 @@ type AnalyzeProductLabelOutput = {
 }
 
 const apiFetch = async (url: string, options: RequestInit = {}) => {
-    const res = await fetch(`/api${url}`, {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || '';
+    const res = await fetch(`${apiUrl}/api${url}`, {
         ...options,
         headers: {
             'Content-Type': 'application/json',

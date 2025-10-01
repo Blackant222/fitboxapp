@@ -35,8 +35,6 @@ interface DataContextType extends AppData {
   removeRecipe: (recipeId: string) => Promise<void>;
   addRecipeToPlan: (planId: string, recipeId: string) => Promise<void>;
   setFastingState: (state: "idle" | "fasting" | "eating") => Promise<void>;
-  setFastingStartTime: (time: number | null) => Promise<void>;
-  addFastingLog: (log: Omit<FastingLog, 'id' | 'date'>) => Promise<void>;
   getRecommendedChallenges: () => Promise<Challenge[]>;
   logout: () => void;
   fetchData: () => Promise<void>;
@@ -47,7 +45,8 @@ const DataContext = createContext<DataContextType | undefined>(undefined);
 
 // Helper for API calls
 const apiFetch = async (url: string, options: RequestInit = {}) => {
-    const res = await fetch(`/api${url}`, {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || '';
+    const res = await fetch(`${apiUrl}/api${url}`, {
         ...options,
         headers: {
             'Content-Type': 'application/json',
@@ -178,23 +177,15 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     setData(prev => ({...prev, fastingState, fastingStartTime}));
   }
 
-  const setFastingStartTime = async (time: number | null) => {
-    // This is now managed by the backend when state changes
-  }
-  
-  const addFastingLog = async (log: Omit<FastingLog, 'id' | 'date'>) => {
-    // This is now managed by the backend when fasting ends
-  }
-
   const logout = () => {
     // In a real app, this would also invalidate a session/token on the backend
+    // For this example, we just clear the local state
     setData({
-      user: {} as User,
+      user: { onboarded: false } as User,
       meals: [], recipes: [], mealPlans: [], challenges: [],
       fastingState: 'idle', fastingStartTime: null, fastingLogs: [],
       workouts: [], teams: [], motivationalTip: ''
     });
-    // This simple example doesn't use tokens, so we just reset state
   }
 
 
@@ -211,8 +202,6 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     removeRecipe,
     addRecipeToPlan,
     setFastingState,
-    setFastingStartTime,
-    addFastingLog,
     getRecommendedChallenges,
     logout,
     fetchData,

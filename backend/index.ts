@@ -15,7 +15,19 @@ config();
 const app = express();
 const port = process.env.PORT || 4000;
 
-app.use(cors());
+// Configure CORS for production
+const allowedOrigins = [process.env.FRONTEND_URL || 'http://localhost:9002'];
+const corsOptions = {
+  origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+};
+
+app.use(cors(corsOptions));
 app.use(express.json({ limit: '10mb' })); // Allow larger payloads for images
 
 app.get('/api', (req, res) => {
