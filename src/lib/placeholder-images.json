@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "dashboardStrength",
+      "description": "Person lifting weights in a gym",
+      "imageUrl": "https://images.unsplash.com/photo-1554284126-aa88f22d8b74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdHJlbmd0aCUyMHRyYWluaW5nfGVufDB8fHx8MTc1OTI0NzMwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "strength training"
+    },
+    {
+      "id": "dashboardOffice",
+      "description": "Person stretching at an office desk",
+      "imageUrl": "https://images.unsplash.com/photo-1550160770-dfb97dd7cb68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxvZmZpY2UlMjB3ZWxsbmVzc3xlbnwwfHx8fDE3NTkzMDIwMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office wellness"
+    },
+    {
+      "id": "dashboardChallenge",
+      "description": "Person doing a plank on a yoga mat",
+      "imageUrl": "https://images.unsplash.com/photo-1758684050596-15a238d24202?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmaXRuZXNzJTIwY2hhbGxlbmdlfGVufDB8fHx8MTc1OTMwMjAxMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fitness challenge"
+    },
+    {
+      "id": "dashboardCalories",
+      "description": "A colorful bowl of salad",
+      "imageUrl": "https://images.unsplash.com/photo-1547592180-85f173990554?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NTkyNjM2NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy food"
+    },
+    {
+      "id": "dashboardChef",
+      "description": "Hands chopping vegetables on a cutting board",
+      "imageUrl": "https://images.unsplash.com/photo-1751151497813-1280d81b5312?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb29raW5nJTIwaGVhbHRoeXxlbnwwfHx8fDE3NTkzMDIwMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cooking healthy"
+    },
+    {
+      "id": "dashboardFasting",
+      "description": "A clock with a fork and knife as hands",
+      "imageUrl": "https://images.unsplash.com/photo-1477506350614-fcdc29a3b157?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpbnRlcm1pdHRlbnQlMjBmYXN0aW5nfGVufDB8fHx8MTc1OTMwMjAwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "intermittent fasting"
+    },
+    {
+      "id": "dashboardScanner",
+      "description": "A smartphone scanning a product barcode in a supermarket",
+      "imageUrl": "https://images.unsplash.com/photo-1601600576337-c1d8a0d1373c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z3JvY2VyeSUyMHNob3BwaW5nfGVufDB8fHx8MTc1OTI3NTc2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grocery shopping"
+    },
+    {
+      "id": "fastingClock",
+      "description": "A modern clock face",
+      "imageUrl": "https://images.unsplash.com/photo-1712604035381-2bca6b17cff9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjbG9jayUyMHRpbWV8ZW58MHx8fHwxNzU5MjI4MDMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "clock time"
+    }
+  ]
 }
