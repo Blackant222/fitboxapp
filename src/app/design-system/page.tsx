@@ -42,7 +42,7 @@ import { Spinner } from '@/components/Spinner';
 
 function CodeBlock({ code }: { code: string }) {
   return (
-    <pre className="mt-4 p-4 bg-muted rounded-lg shadow-soft-inset text-xs overflow-x-auto">
+    <pre className="mt-4 p-4 bg-muted rounded-lg shadow-inner text-xs overflow-x-auto">
       <code>{code}</code>
     </pre>
   );
@@ -73,7 +73,7 @@ export default function DesignSystemPage() {
       </div>
 
       {/* Colors Section */}
-      <Card className="shadow-soft">
+      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>رنگ‌ها</CardTitle>
         </CardHeader>
@@ -91,7 +91,7 @@ export default function DesignSystemPage() {
       </Card>
       
       {/* Typography Section */}
-      <Card className="shadow-soft">
+      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>تایپوگرافی (فونت وزیر)</CardTitle>
         </CardHeader>
@@ -116,7 +116,7 @@ export default function DesignSystemPage() {
       </Card>
 
        {/* Icons Section */}
-      <Card className="shadow-soft">
+      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>آیکن‌ها</CardTitle>
         </CardHeader>
@@ -175,12 +175,12 @@ export default function DesignSystemPage() {
             <AccordionItem value="card">
                 <AccordionTrigger>Card</AccordionTrigger>
                 <AccordionContent>
-                     <p className='text-sm text-muted-foreground mb-4'>کارت با استایل Neumorphic</p>
-                    <Card className="shadow-soft">
+                     <p className='text-sm text-muted-foreground mb-4'>کارت با استایل Glassmorphic</p>
+                    <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
                         <CardHeader><CardTitle>عنوان کارت</CardTitle></CardHeader>
                         <CardContent><p>این محتوای داخل کارت است.</p></CardContent>
                     </Card>
-                     <CodeBlock code={`<Card className="shadow-soft">
+                     <CodeBlock code={`<Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
   <CardHeader><CardTitle>عنوان</CardTitle></CardHeader>
   <CardContent><p>محتوا</p></CardContent>
 </Card>`} />
@@ -193,7 +193,7 @@ export default function DesignSystemPage() {
             <AccordionItem value="buttons">
                 <AccordionTrigger>Buttons</AccordionTrigger>
                 <AccordionContent>
-                     <p className='text-sm text-muted-foreground mb-4'>دکمه‌ها با استایل Neumorphic</p>
+                     <p className='text-sm text-muted-foreground mb-4'>دکمه‌ها با استایل مدرن</p>
                     <div className='space-y-4'>
                         <div className="flex gap-4 items-center">
                             <Button>دکمه اصلی</Button>
@@ -226,7 +226,7 @@ export default function DesignSystemPage() {
                     <div className="space-y-6">
                         <div>
                              <Label htmlFor="text-input">ورودی متن</Label>
-                             <Input id="text-input" placeholder="مثال..." className="shadow-soft-inset"/>
+                             <Input id="text-input" placeholder="مثال..." className="bg-glass"/>
                         </div>
                          <div>
                              <Label>گروه رادیویی</Label>
@@ -248,7 +248,7 @@ export default function DesignSystemPage() {
                             </div>
                         </div>
                     </div>
-                     <CodeBlock code={`<Input placeholder="Text" className="shadow-soft-inset"/>
+                     <CodeBlock code={`<Input placeholder="Text" className="bg-glass"/>
 <RadioGroup>...</RadioGroup>
 <Checkbox />`} />
                 </AccordionContent>
@@ -261,7 +261,7 @@ export default function DesignSystemPage() {
                 <AccordionTrigger>Toggles & Modals</AccordionTrigger>
                 <AccordionContent>
                     <div className='space-y-6'>
-                        <div className="flex items-center justify-between rounded-lg border p-4 shadow-soft">
+                        <div className="flex items-center justify-between rounded-lg border p-4 shadow-glass bg-glass">
                             <Label htmlFor="airplane-mode">حالت هواپیما</Label>
                             <Switch id="airplane-mode" />
                         </div>
@@ -271,7 +271,7 @@ export default function DesignSystemPage() {
                                 <DialogTrigger asChild>
                                     <Button variant="outline">باز کردن دیالوگ</Button>
                                 </DialogTrigger>
-                                <DialogContent>
+                                <DialogContent className="bg-glass">
                                     <DialogHeader>
                                     <DialogTitle>آیا مطمئن هستید؟</DialogTitle>
                                     <DialogDescription>
@@ -284,7 +284,7 @@ export default function DesignSystemPage() {
                                 <AlertDialogTrigger asChild>
                                     <Button variant="destructive">نمایش آلرت</Button>
                                 </AlertDialogTrigger>
-                                <AlertDialogContent>
+                                <AlertDialogContent className="bg-glass">
                                     <AlertDialogHeader>
                                     <AlertDialogTitle>هشدار</AlertDialogTitle>
                                     <AlertDialogDescription>
@@ -339,7 +339,7 @@ export default function DesignSystemPage() {
       </div>
 
        {/* Modes Section */}
-      <Card className="shadow-soft">
+      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader>
           <CardTitle>حالت‌ها (Light/Dark)</CardTitle>
         </CardHeader>

@@ -17,7 +17,7 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 w-full max-w-md mx-auto h-20 bg-card/80 backdrop-blur-sm rounded-t-2xl flex justify-around items-center px-4 z-50 left-1/2 -translate-x-1/2 border-t">
+    <nav className="fixed bottom-0 w-full max-w-md mx-auto h-20 bg-glass backdrop-blur-lg rounded-t-2xl flex justify-around items-center px-4 z-50 left-1/2 -translate-x-1/2 border-t border-white/10">
       {navItems.map((item) => {
         const isActive = pathname === item.href;
         return (

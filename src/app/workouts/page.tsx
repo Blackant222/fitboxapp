@@ -14,6 +14,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import Image from "next/image";
+import { motion } from 'framer-motion';
 
 const mockRecentWorkouts = [
   { id: '1', name: "پرس سینه", date: "۱۴۰۳/۰۴/۲۲", details: "3x10, 80kg", image: "https://picsum.photos/seed/benchpress/100/100" },
@@ -36,102 +37,126 @@ const chartConfig = {
   },
 };
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 20, scale: 0.95 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 120,
+      damping: 20,
+      delay: i * 0.1,
+    },
+  }),
+};
+
+
 export default function StrengthTrainingPage() {
   return (
     <div className="space-y-6">
-      <Card className="bg-card/60 backdrop-blur-sm shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-primary">تمرینات شما</CardTitle>
-          <CardDescription>علی، آماده یه تمرین قدرتی جدید هستی؟</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button asChild className="w-full">
-            <Link href="/workouts/new">ثبت تمرین جدید</Link>
-          </Button>
-        </CardContent>
-      </Card>
-
-      <div className="space-y-4">
-        <Card className="bg-card/60 backdrop-blur-sm shadow-lg border-l-4 border-primary">
+      <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={0}>
+        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
           <CardHeader>
-            <CardTitle>تمرینات اخیر</CardTitle>
-          </CardHeader>
-          <CardContent>
-             <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="recent-workouts">
-                    <AccordionTrigger>نمایش تمرینات</AccordionTrigger>
-                    <AccordionContent>
-                        {mockRecentWorkouts.map(workout => (
-                        <Link href={`/workouts/${workout.id}`} key={workout.id} className="block my-2">
-                            <Card className="bg-card/80 border border-border/50 hover:bg-secondary/30 transition-colors">
-                            <CardContent className="p-4 flex items-center gap-4">
-                                <Image src={workout.image} alt={workout.name} width={50} height={50} className="rounded-lg"/>
-                                <div>
-                                    <p className="font-bold">{workout.name}</p>
-                                    <p className="text-sm text-muted-foreground">{workout.date} - {workout.details}</p>
-                                </div>
-                            </CardContent>
-                            </Card>
-                        </Link>
-                        ))}
-                    </AccordionContent>
-                </AccordionItem>
-            </Accordion>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-card/60 backdrop-blur-sm shadow-lg border-l-4 border-accent">
-          <CardHeader>
-            <CardTitle>پیشرفت حجم کل</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ChartContainer config={chartConfig} className="h-[200px] w-full">
-              <BarChart accessibilityLayer data={mockProgress}>
-                <CartesianGrid vertical={false} />
-                <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} />
-                <YAxis tickLine={false} axisLine={false} />
-                <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-                <Bar dataKey="volume" fill="var(--color-volume)" radius={8} />
-              </BarChart>
-            </ChartContainer>
-            <Button variant="link" asChild className="p-0 h-auto text-secondary text-sm mt-2">
-                <Link href="/workouts/history">مشاهده تاریخچه کامل</Link>
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-card/60 backdrop-blur-sm shadow-lg border-l-4 border-secondary">
-          <CardHeader>
-            <CardTitle>تمرینات پشت میز</CardTitle>
-            <CardDescription>تمرینات کوتاه ۱-۵ دقیقه‌ای برای رفع خستگی.</CardDescription>
+            <CardTitle className="text-primary text-opacity-90">تمرینات شما</CardTitle>
+            <CardDescription>علی، آماده یه تمرین قدرتی جدید هستی؟</CardDescription>
           </CardHeader>
           <CardContent>
             <Button asChild className="w-full">
-                <Link href="/office-workout">شروع تمرین</Link>
+              <Link href="/workouts/new">ثبت تمرین جدید</Link>
             </Button>
           </CardContent>
         </Card>
+      </motion.div>
+
+      <div className="space-y-4">
+        <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={1}>
+            <Card className="bg-glass backdrop-blur-lg border-l-4 border-primary rounded-xl shadow-glass">
+              <CardHeader>
+                <CardTitle>تمرینات اخیر</CardTitle>
+              </CardHeader>
+              <CardContent>
+                 <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="recent-workouts">
+                        <AccordionTrigger>نمایش تمرینات</AccordionTrigger>
+                        <AccordionContent>
+                            {mockRecentWorkouts.map(workout => (
+                            <Link href={`/workouts/${workout.id}`} key={workout.id} className="block my-2">
+                                <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass hover:bg-white/10 transition-colors duration-300">
+                                <CardContent className="p-4 flex items-center gap-4">
+                                    <Image src={workout.image} alt={workout.name} width={50} height={50} className="rounded-lg"/>
+                                    <div>
+                                        <p className="font-bold">{workout.name}</p>
+                                        <p className="text-sm text-muted-foreground">{workout.date} - {workout.details}</p>
+                                    </div>
+                                </CardContent>
+                                </Card>
+                            </Link>
+                            ))}
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+              </CardContent>
+            </Card>
+        </motion.div>
+
+        <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={2}>
+            <Card className="bg-glass backdrop-blur-lg border-l-4 border-accent rounded-xl shadow-glass">
+              <CardHeader>
+                <CardTitle>پیشرفت حجم کل</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ChartContainer config={chartConfig} className="h-[200px] w-full">
+                  <BarChart accessibilityLayer data={mockProgress}>
+                    <CartesianGrid vertical={false} />
+                    <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} />
+                    <YAxis tickLine={false} axisLine={false} />
+                    <ChartTooltip cursor={false} content={<ChartTooltipContent className="bg-glass backdrop-blur-lg" />} />
+                    <Bar dataKey="volume" fill="var(--color-volume)" radius={8} />
+                  </BarChart>
+                </ChartContainer>
+                <Button variant="link" asChild className="p-0 h-auto text-secondary text-sm mt-2">
+                    <Link href="/workouts/history">مشاهده تاریخچه کامل</Link>
+                </Button>
+              </CardContent>
+            </Card>
+        </motion.div>
+
+        <motion.div initial="hidden" animate="visible" variants={cardVariants} custom={3}>
+            <Card className="bg-glass backdrop-blur-lg border-l-4 border-secondary rounded-xl shadow-glass">
+              <CardHeader>
+                <CardTitle>تمرینات پشت میز</CardTitle>
+                <CardDescription>تمرینات کوتاه ۱-۵ دقیقه‌ای برای رفع خستگی.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button asChild className="w-full">
+                    <Link href="/office-workout">شروع تمرین</Link>
+                </Button>
+              </CardContent>
+            </Card>
+        </motion.div>
       </div>
       
        <div className="space-y-4 pt-4">
             <h3 className="text-lg font-bold text-center">دسترسی سریع</h3>
-            <div className="flex gap-4 overflow-x-auto snap-x-mandatory pb-4">
-                <Button asChild variant="outline" className="snap-center flex-shrink-0">
-                     <Link href="/workouts/new" className='flex flex-col h-20 w-20'>
+            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
+                <Button asChild variant="secondary" className="snap-center flex-shrink-0">
+                     <Link href="/workouts/new" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <Dumbbell className='h-6 w-6'/>
-                        <span>تمرین جدید</span>
+                        <span className="text-xs mt-1">تمرین جدید</span>
                     </Link>
                 </Button>
-                <Button asChild variant="outline" className="snap-center flex-shrink-0">
-                     <Link href="/workouts/history" className='flex flex-col h-20 w-20'>
+                <Button asChild variant="secondary" className="snap-center flex-shrink-0">
+                     <Link href="/workouts/history" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <History className='h-6 w-6'/>
-                        <span>تاریخچه</span>
+                        <span className="text-xs mt-1">تاریخچه</span>
                     </Link>
                 </Button>
-                 <Button asChild variant="outline" className="snap-center flex-shrink-0">
-                     <Link href="/office-workout" className='flex flex-col h-20 w-20'>
+                 <Button asChild variant="secondary" className="snap-center flex-shrink-0">
+                     <Link href="/office-workout" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <Briefcase className='h-6 w-6'/>
-                        <span>پشت میز</span>
+                        <span className="text-xs mt-1">پشت میز</span>
                     </Link>
                 </Button>
             </div>

@@ -3,11 +3,10 @@
 
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Camera, ChefHat, Timer, ScanLine, Utensils, Calendar, Cookie } from 'lucide-react';
+import { Camera, ChefHat, Timer, ScanLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { motion } from 'framer-motion';
 
 const nutritionFeatures = [
   {
@@ -36,103 +35,134 @@ const nutritionFeatures = [
   },
 ];
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 20, scale: 0.95 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 120,
+      damping: 20,
+      delay: i * 0.1,
+    },
+  }),
+};
+
 export default function NutritionPage() {
-    const calorieImage = PlaceHolderImages.find(img => img.id === 'dashboardCalories');
 
   return (
     <div className="space-y-6">
-       <Card className="bg-card/60 backdrop-blur-sm shadow-lg border-primary/20">
-        <CardHeader>
-          <div className='flex justify-between items-center'>
-            <div>
-                <CardTitle className="text-primary">تغذیه شما</CardTitle>
-                <CardDescription>علی، امروز چطور به هدفت نزدیک می‌شی؟</CardDescription>
+       <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={cardVariants}
+        custom={0}
+       >
+        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
+          <CardHeader>
+            <div className='flex justify-between items-center'>
+              <div>
+                  <CardTitle className="text-primary text-opacity-90">تغذیه شما</CardTitle>
+                  <CardDescription>علی، امروز چطور به هدفت نزدیک می‌شی؟</CardDescription>
+              </div>
+              <Avatar className="h-12 w-12 border-2 border-primary/50">
+                <AvatarImage src="https://picsum.photos/seed/user/100/100" />
+                <AvatarFallback>ش</AvatarFallback>
+              </Avatar>
             </div>
-            <Avatar className="h-12 w-12 border-2 border-primary/50">
-              <AvatarImage src="https://picsum.photos/seed/user/100/100" />
-              <AvatarFallback>ش</AvatarFallback>
-            </Avatar>
-          </div>
-        </CardHeader>
-      </Card>
+          </CardHeader>
+        </Card>
+      </motion.div>
       
       <div className="space-y-4">
-        <Card className="bg-card/60 backdrop-blur-sm shadow-lg border-l-4 border-primary">
-            <CardContent className="p-4 flex items-center justify-between">
-                <div className='space-y-2'>
-                    <CardTitle className='text-lg'>شمارنده کالری</CardTitle>
-                    <p className='text-2xl font-bold text-accent'>۱۲۰۰<span className='text-sm text-muted-foreground'>/۲۰۰۰ kcal</span></p>
-                </div>
-                 <div className="relative h-20 w-20">
-                    <svg className="h-full w-full" viewBox="0 0 36 36">
-                        <path
-                        d="M18 2.0845
-                            a 15.9155 15.9155 0 0 1 0 31.831
-                            a 15.9155 15.9155 0 0 1 0 -31.831"
-                        fill="none"
-                        className="stroke-current text-muted"
-                        strokeWidth="2"
-                        />
-                        <path
-                        className="stroke-current text-accent"
-                        strokeWidth="2"
-                        strokeDasharray="60, 100"
-                        strokeLinecap="round"
-                        d="M18 2.0845
-                            a 15.9155 15.9155 0 0 1 0 31.831
-                            a 15.9155 15.9155 0 0 1 0 -31.831"
-                        fill="none"
-                        />
-                    </svg>
-                 </div>
-            </CardContent>
-        </Card>
+        <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={cardVariants}
+            custom={1}
+            className="bg-glass backdrop-blur-lg border-l-4 border-primary rounded-xl shadow-glass p-4 flex items-center justify-between"
+        >
+            <div className='space-y-2'>
+                <CardTitle className='text-lg'>شمارنده کالری</CardTitle>
+                <p className='text-2xl font-bold text-accent'>۱۲۰۰<span className='text-sm text-muted-foreground'>/۲۰۰۰ kcal</span></p>
+            </div>
+             <div className="relative h-20 w-20">
+                <svg className="h-full w-full" viewBox="0 0 36 36">
+                    <path
+                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                    fill="none"
+                    className="stroke-current text-muted/30"
+                    strokeWidth="3"
+                    />
+                    <motion.path
+                    className="stroke-current text-accent"
+                    strokeWidth="3"
+                    strokeDasharray="60, 100"
+                    strokeLinecap="round"
+                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                    fill="none"
+                    initial={{ strokeDasharray: "0, 100" }}
+                    animate={{ strokeDasharray: "60, 100" }}
+                    transition={{ duration: 1, ease: "easeInOut" }}
+                    />
+                </svg>
+             </div>
+        </motion.div>
 
-        {nutritionFeatures.slice(1).map(feature => (
+        {nutritionFeatures.slice(1).map((feature, i) => (
           <Link href={feature.href} key={feature.href} className="block">
-            <Card className="bg-card/60 backdrop-blur-sm shadow-lg hover:bg-card/80 transition-colors">
-              <CardContent className="p-4 flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <feature.icon className="h-8 w-8 text-primary" />
-                  <div>
-                    <CardTitle className="text-lg">{feature.title}</CardTitle>
-                    <CardDescription>{feature.description}</CardDescription>
+            <motion.div 
+                initial="hidden"
+                animate="visible"
+                variants={cardVariants}
+                custom={i + 2}
+            >
+              <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass hover:bg-white/10 transition-colors duration-300">
+                <CardContent className="p-4 flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <feature.icon className="h-8 w-8 text-primary text-opacity-90" />
+                    <div>
+                      <CardTitle className="text-lg text-foreground/80">{feature.title}</CardTitle>
+                      <CardDescription>{feature.description}</CardDescription>
+                    </div>
                   </div>
-                </div>
-                <Button variant="ghost" size="icon" className='text-secondary'>
-                    <ChevronLeft className="h-6 w-6"/>
-                </Button>
-              </CardContent>
-            </Card>
+                  <Button variant="ghost" size="icon" className='text-secondary'>
+                      <ChevronLeft className="h-6 w-6"/>
+                  </Button>
+                </CardContent>
+              </Card>
+            </motion.div>
           </Link>
         ))}
       </div>
 
        <div className="space-y-4 pt-4">
             <h3 className="text-lg font-bold text-center">دسترسی سریع</h3>
-            <div className="flex gap-4 overflow-x-auto snap-x-mandatory pb-4">
-                <Button asChild variant="outline" className='snap-center flex-shrink-0'>
-                    <Link href="/calorie-tracker/add" className='flex flex-col h-20 w-20'>
+            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
+                <Button asChild variant="secondary" className='snap-center flex-shrink-0'>
+                    <Link href="/calorie-tracker/add" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <Camera className='h-6 w-6'/>
-                        <span>اضافه کردن غذا</span>
+                        <span className='text-xs mt-1'>اضافه کردن غذا</span>
                     </Link>
                 </Button>
-                <Button asChild variant="outline" className='snap-center flex-shrink-0'>
-                    <Link href="/meal-planner/add" className='flex flex-col h-20 w-20'>
+                <Button asChild variant="secondary" className='snap-center flex-shrink-0'>
+                    <Link href="/meal-planner/add" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <ChefHat className='h-6 w-6'/>
-                        <span>برنامه غذایی</span>
+                        <span className='text-xs mt-1'>برنامه غذایی</span>
                     </Link>
                 </Button>
-                <Button asChild variant="outline" className='snap-center flex-shrink-0'>
-                    <Link href="/scanner/new" className='flex flex-col h-20 w-20'>
+                <Button asChild variant="secondary" className='snap-center flex-shrink-0'>
+                    <Link href="/scanner/new" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <ScanLine className='h-6 w-6'/>
-                        <span>اسکن محصول</span>
+                        <span className='text-xs mt-1'>اسکن محصول</span>
                     </Link>
                 </Button>
-                 <Button asChild variant="outline" className='snap-center flex-shrink-0'>
-                    <Link href="/fasting/setup" className='flex flex-col h-20 w-20'>
+                 <Button asChild variant="secondary" className='snap-center flex-shrink-0'>
+                    <Link href="/fasting/setup" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
                         <Timer className='h-6 w-6'/>
-                        <span>تنظیم روزه</span>
+                        <span className='text-xs mt-1'>تنظیم روزه</span>
                     </Link>
                 </Button>
             </div>

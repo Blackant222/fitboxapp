@@ -1,24 +1,31 @@
 
 "use client";
 
+import { useState, useEffect } from 'react';
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export default function SettingsPage() {
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
 
     return (
     <div className="space-y-6">
-       <Card className="bg-card/60 backdrop-blur-sm">
+       <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader>
-          <CardTitle className="text-primary">تنظیمات</CardTitle>
+          <CardTitle className="text-primary text-opacity-90">تنظیمات</CardTitle>
         </CardHeader>
       </Card>
 
       <div className="space-y-6">
-        <Card className="bg-card/60 backdrop-blur-sm">
+        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
             <CardHeader>
-                <CardTitle className="text-lg">پروفایل</CardTitle>
+                <CardTitle className="text-lg text-foreground/80">پروفایل</CardTitle>
                 <CardDescription>علی حسینی - ali@example.com</CardDescription>
             </CardHeader>
             <CardContent>
@@ -27,9 +34,9 @@ export default function SettingsPage() {
                 </Button>
             </CardContent>
         </Card>
-        <Card className="bg-card/60 backdrop-blur-sm">
+        <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
             <CardHeader>
-                <CardTitle className="text-lg">نوتیفیکیشن‌ها</CardTitle>
+                <CardTitle className="text-lg text-foreground/80">نوتیفیکیشن‌ها</CardTitle>
                 <CardDescription>نوتیفیکیشن‌های روزه: روشن</CardDescription>
             </CardHeader>
             <CardContent>

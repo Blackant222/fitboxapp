@@ -35,17 +35,17 @@ export default function FitnessChallengesPage() {
 
   const getDifficultyClass = (difficulty: string) => {
     switch (difficulty) {
-        case 'آسان': return 'bg-green-500';
-        case 'متوسط': return 'bg-orange-500';
-        case 'سخت': return 'bg-red-500';
-        default: return 'bg-secondary';
+        case 'آسان': return 'bg-green-500/80';
+        case 'متوسط': return 'bg-orange-500/80';
+        case 'سخت': return 'bg-red-500/80';
+        default: return 'bg-secondary/80';
     }
   }
 
   return (
     <div className="space-y-6">
       {showConfetti && <Confetti recycle={false} onConfettiComplete={() => setShowConfetti(false)} />}
-      <Card className="bg-card/60 backdrop-blur-sm">
+      <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
         <CardHeader className="flex-row items-center justify-between">
           <div>
             <CardTitle className="text-2xl font-bold text-primary">چالش‌های شما</CardTitle>
@@ -69,10 +69,10 @@ export default function FitnessChallengesPage() {
           <h2 className="text-lg font-bold mb-2">چالش‌های فعال</h2>
           <div className="space-y-4">
             {activeChallenges.map((challenge) => (
-              <Card key={challenge.id} className="bg-card/60 backdrop-blur-sm overflow-hidden">
+              <Card key={challenge.id} className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass overflow-hidden">
                 <CardHeader>
                   <div className="flex justify-between items-center">
-                    <CardTitle className="text-base">{challenge.name}</CardTitle>
+                    <CardTitle className="text-base text-foreground/80">{challenge.name}</CardTitle>
                     <Badge variant="outline" className="border-primary text-primary">
                         <Star className="ml-1 h-3 w-3" />
                         روز ۵
@@ -100,7 +100,7 @@ export default function FitnessChallengesPage() {
           <h2 className="text-lg font-bold mb-2">چالش‌های پیشنهادی برای شما</h2>
            <div className="space-y-4">
             {recommendedChallenges.map(challenge => (
-                <Card key={challenge.id} className="bg-card/60 backdrop-blur-sm">
+                <Card key={challenge.id} className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
                     <div className="relative h-32 w-full">
                         <Image src={challenge.image} alt={challenge.name} fill className="object-cover rounded-t-lg"/>
                         <Badge className={`absolute top-2 left-2 text-white ${getDifficultyClass(challenge.difficulty)}`}>
@@ -108,7 +108,7 @@ export default function FitnessChallengesPage() {
                         </Badge>
                     </div>
                      <CardHeader>
-                        <CardTitle className="text-base">{challenge.name}</CardTitle>
+                        <CardTitle className="text-base text-foreground/80">{challenge.name}</CardTitle>
                         <CardDescription>{challenge.description}</CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -123,13 +123,13 @@ export default function FitnessChallengesPage() {
         
          <div>
           <h2 className="text-lg font-bold mb-2">پیشرفت گروه</h2>
-            <Card className="bg-card/60 backdrop-blur-sm">
+            <Card className="bg-glass backdrop-blur-lg border border-white/10 shadow-glass">
                 <CardContent className="p-4 space-y-3">
                     {groupProgress.map((group) => (
                         <div key={group.id} className="flex items-center gap-3">
                            <Users className="h-8 w-8 text-primary"/>
                             <div className="flex-1">
-                                <p className="font-semibold">{group.name}</p>
+                                <p className="font-semibold text-foreground/80">{group.name}</p>
                                 <Progress value={group.progress} className="[&>div]:bg-accent"/>
                             </div>
                             <Button asChild variant="link" className="p-0 text-secondary">
