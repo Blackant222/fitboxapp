@@ -9,7 +9,7 @@ const navItems = [
   { href: "/", label: "خانه", icon: Home },
   { href: "/workouts", label: "تمرینات", icon: Dumbbell },
   { href: "/challenges", label: "چالش‌ها", icon: Trophy },
-  { href: "/meal-planner", label: "تغذیه", icon: Apple },
+  { href: "/nutrition", label: "تغذیه", icon: Apple },
   { href: "/settings", label: "تنظیمات", icon: Settings },
 ];
 
@@ -17,15 +17,15 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <div className="fixed bottom-4 w-full max-w-md mx-auto h-20 bg-background/80 backdrop-blur-sm rounded-2xl flex justify-around items-center px-4 dir-rtl shadow-soft z-50 left-1/2 -translate-x-1/2">
+    <nav className="fixed bottom-0 w-full max-w-md mx-auto h-20 bg-background/80 backdrop-blur-sm rounded-t-2xl flex justify-around items-center px-4 z-50 left-1/2 -translate-x-1/2 border-t">
       {navItems.map((item) => {
         const isActive = pathname === item.href;
         return (
-          <Link href={item.href} key={item.href}>
+          <Link href={item.href} key={item.href} className="flex-1">
             <div
               className={cn(
-                "flex flex-col items-center gap-1 text-xs transition duration-200",
-                isActive ? "text-accent" : "text-gray-500 dark:text-gray-400"
+                "flex flex-col items-center gap-1 text-xs transition-colors duration-200",
+                isActive ? "text-accent" : "text-muted-foreground hover:text-foreground"
               )}
             >
               <item.icon className="w-6 h-6" />
@@ -34,6 +34,6 @@ export function BottomNav() {
           </Link>
         );
       })}
-    </div>
+    </nav>
   );
 }
