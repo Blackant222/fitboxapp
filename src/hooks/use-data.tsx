@@ -107,6 +107,7 @@ interface DataContextType extends AppData {
   setFastingState: Dispatch<SetStateAction<"idle" | "fasting" | "eating">>;
   setFastingStartTime: Dispatch<SetStateAction<number | null>>;
   addFastingLog: (log: FastingLog) => void;
+  logout: () => void;
 }
 
 // Default initial state
@@ -137,7 +138,7 @@ const defaultInitialState: AppData = {
   fastingStartTime: null,
   fastingLogs: [],
   workouts: [],
-  teams: []
+  teams: [],
 };
 
 // Create the context
@@ -251,6 +252,12 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     setData(prev => ({...prev, fastingLogs: [...prev.fastingLogs, log]}));
   }
 
+  const logout = () => {
+    localStorage.removeItem('fitbox-data');
+    setData(defaultInitialState);
+    // The redirect will happen in the component that calls this
+  }
+
   const value = {
     ...data,
     updateUser,
@@ -265,6 +272,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     setFastingState: (value: SetStateAction<"idle" | "fasting" | "eating">) => setData(prev => ({...prev, fastingState: typeof value === 'function' ? value(prev.fastingState) : value})),
     setFastingStartTime: (value: SetStateAction<number|null>) => setData(prev => ({...prev, fastingStartTime: typeof value === 'function' ? value(prev.fastingStartTime) : value})),
     addFastingLog,
+    logout,
   };
   
   if (!isLoaded) {
@@ -282,5 +290,3 @@ export const useData = (): DataContextType => {
   }
   return context;
 };
-
-    
