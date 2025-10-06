@@ -9,8 +9,6 @@ import {SiteHeader} from '@/components/site-header';
 import {BottomNav} from '@/components/bottom-nav';
 import {DataProvider} from '@/hooks/use-data';
 import {usePathname} from 'next/navigation';
-import {AuthHeader} from '@/components/auth-header';
-
 
 export default function RootLayout({
   children,
@@ -18,14 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  const authRoutes = [
-    '/login',
-    '/signup',
-    '/forgot-password',
-    '/onboarding',
-  ];
-  const isAuthRoute =
-    authRoutes.includes(pathname) || pathname.startsWith('/reset-password') || pathname.startsWith('/invite');
+  const noNavRoutes = ['/onboarding'];
+  const isNoNavRoute = noNavRoutes.includes(pathname);
 
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
@@ -55,16 +47,16 @@ export default function RootLayout({
           <DataProvider>
             <div className="relative flex min-h-screen flex-col">
               <div className="max-w-md mx-auto flex flex-col min-h-screen w-full">
-                {isAuthRoute ? <AuthHeader /> : <SiteHeader />}
+                {!isNoNavRoute && <SiteHeader />}
                 <main
                   className={cn(
                     'flex-1 overflow-y-auto w-full px-4',
-                    isAuthRoute ? 'pt-20' : 'pb-20 pt-20'
+                    isNoNavRoute ? 'pt-8' : 'pb-20 pt-20'
                   )}
                 >
                   {children}
                 </main>
-                {!isAuthRoute && <BottomNav />}
+                {!isNoNavRoute && <BottomNav />}
               </div>
             </div>
             <Toaster />

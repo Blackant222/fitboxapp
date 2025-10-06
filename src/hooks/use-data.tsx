@@ -19,7 +19,6 @@ interface DataContextType extends AppData {
   removeRecipe: (recipeId: string) => Promise<void>;
   addRecipeToPlan: (planId: string, recipeId: string) => Promise<void>;
   setFastingState: (state: "idle" | "fasting" | "eating") => Promise<void>;
-  logout: () => void;
   fetchData: () => Promise<void>;
 }
 
@@ -181,14 +180,6 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
       setData(newData);
   }
 
-  const logout = () => {
-    // For this example, we just reset the state to initial
-    const initialData = getInitialData();
-    initialData.user = { onboarded: false } as User;
-    updateDb(initialData);
-    setData(initialData);
-  }
-
   const value: DataContextType = {
     ...data,
     loading,
@@ -202,7 +193,6 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     removeRecipe,
     addRecipeToPlan,
     setFastingState,
-    logout,
     fetchData,
   };
   
