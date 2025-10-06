@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -88,11 +89,7 @@ export default function FitnessChallengesPage() {
             <CardTitle className="text-2xl font-bold text-primary">چالش‌های شما</CardTitle>
             <CardDescription>{user.name}، آماده‌اید برای یک چالش جدید؟</CardDescription>
           </div>
-          <Link href="/teams">
-            <Button variant="ghost" size="icon" className="glassmorphic">
-                <Award className="h-6 w-6 text-secondary" />
-            </Button>
-          </Link>
+          <Award className="h-6 w-6 text-secondary" />
         </CardHeader>
       </Card>
 
@@ -165,28 +162,6 @@ export default function FitnessChallengesPage() {
             </div>
         </div>
         
-         <div>
-          <h2 className="text-lg font-bold mb-2">پیشرفت گروه</h2>
-            <Card className="glassmorphic">
-                <CardContent className="p-4 space-y-3">
-                    {user.teams && user.teams.length > 0 ? user.teams.map((group) => (
-                        <div key={group.id} className="flex items-center gap-3">
-                           <Users className="h-8 w-8 text-primary"/>
-                            <div className="flex-1">
-                                <p className="font-semibold text-foreground/80">{group.name}</p>
-                                <Progress value={group.progress} />
-                            </div>
-                            <Button asChild variant="link" className="p-0 text-secondary">
-                                <Link href="/teams">مشاهده گروه‌ها</Link>
-                            </Button>
-                        </div>
-                    )) : (
-                        <p className="text-center text-muted-foreground py-4">در گروهی عضو نیستید.</p>
-                    )}
-                </CardContent>
-            </Card>
-        </div>
-
         <div>
             <h2 className="text-lg font-bold mb-2">نکته انگیزشی</h2>
             <Card className="bg-primary/10 border-primary/20 glassmorphic">
@@ -204,9 +179,6 @@ export default function FitnessChallengesPage() {
         <div className="grid grid-cols-2 gap-4">
           <Button asChild variant="outline" className="glassmorphic">
             <Link href="/challenges/new">چالش جدید</Link>
-          </Button>
-          <Button asChild variant="outline" className="glassmorphic">
-            <Link href="/teams">گروه‌ها</Link>
           </Button>
            <Button asChild variant="outline" className="glassmorphic">
             <Link href="/challenges/history">تاریخچه چالش‌ها</Link>

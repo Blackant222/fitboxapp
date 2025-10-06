@@ -6,12 +6,10 @@ import { createContext, useContext, useState, useEffect, useCallback } from 'rea
 import type { AppData } from '@/lib/data';
 import { getInitialData, updateDb, resetDb } from '@/lib/data';
 import type { User, Challenge, Meal, Recipe, MealPlan, Workout } from '@/lib/types';
-import { generateMotivationalTip } from '@/app/api/generate-motivational-tip/route';
-import { recommendCalorieGoal } from '@/app/api/recommend-calorie-goal/route';
 
 interface DataContextType extends AppData {
   loading: boolean;
-  completeOnboarding: (userData: Omit<User, 'id' | 'onboarded' | 'teams'>) => Promise<void>;
+  completeOnboarding: (userData: Omit<User, 'id' | 'onboarded' | 'bmi' | 'bmr' | 'calorieGoal'>) => Promise<void>;
   addChallenge: (challenge: Omit<Challenge, 'id' | 'progress'>) => Promise<void>;
   updateChallenge: (id: string, updates: Partial<Challenge>) => Promise<void>;
   addMeal: (meal: Omit<Meal, 'id' | 'date'>) => Promise<void>;
@@ -100,7 +98,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const completeOnboarding = async (userData: Omit<User, 'id' | 'onboarded' | 'teams'>) => {
+  const completeOnboarding = async (userData: Omit<User, 'id' | 'onboarded' | 'bmi' | 'bmr' | 'calorieGoal'>) => {
     
      const bmi = userData.weight / ((userData.height / 100) ** 2);
      let bmr;
@@ -131,11 +129,6 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
             bmr,
             calorieGoal,
             onboarded: true,
-            // Mock team data
-            teams: [
-                { id: 'friends-workout', name: 'گروه دوستان', progress: 75 },
-                { id: 'family-steps', name: 'چالش قدم خانوادگی', progress: 50 },
-            ]
         }
     }));
   };

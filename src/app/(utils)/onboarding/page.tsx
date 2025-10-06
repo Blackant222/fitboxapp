@@ -1,3 +1,4 @@
+
 // src/app/(utils)/onboarding/page.tsx
 'use client';
 
@@ -19,7 +20,7 @@ import { useToast } from '@/hooks/use-toast';
 import type { User as UserType } from '@/lib/types';
 
 
-type FormValues = Omit<UserType, 'id' | 'onboarded' | 'teams' | 'bmi' | 'bmr' | 'calorieGoal'>;
+type FormValues = Omit<UserType, 'id' | 'onboarded' | 'bmi' | 'bmr' | 'calorieGoal'>;
 
 const steps = [
   { id: 'welcome', title: 'به فیت‌باکس خوش آمدید!', icon: Dumbbell },
@@ -178,7 +179,7 @@ export default function OnboardingPage() {
                 <RadioGroup onValueChange={(val) => setValue('fitnessLevel', val as any)} defaultValue={watch('fitnessLevel')} className="space-y-2" dir='rtl'>
                   <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
                       <RadioGroupItem value="beginner" id="beginner" />
-                      <span>تازه‌کار: به تازگی شروع کرده‌ام</span>
+                      <span>تازه‌کار: به تازگی شروع کرده‌am</span>
                   </Label>
                   <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
                       <RadioGroupItem value="intermediate" id="intermediate" />

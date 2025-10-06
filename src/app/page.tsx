@@ -14,7 +14,6 @@ import {
   Dumbbell,
   ScanLine,
   Utensils,
-  Users,
   Flame,
   Activity,
   Zap,
@@ -290,9 +289,9 @@ export default function DashboardPage() {
             </motion.div>
              <motion.div custom={3} initial="hidden" animate="visible" variants={bentoVariants}>
                 <Button asChild className="w-full h-24 flex-col gap-2 glassmorphic">
-                    <Link href="/teams">
-                        <Users className='h-6 w-6'/>
-                        <span className="text-xs">گروه‌ها</span>
+                    <Link href="/challenges">
+                        <Activity className='h-6 w-6'/>
+                        <span className="text-xs">چالش ها</span>
                     </Link>
                 </Button>
             </motion.div>

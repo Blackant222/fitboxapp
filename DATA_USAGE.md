@@ -4,7 +4,7 @@ This document outlines the user data required for the application's core busines
 
 ## User Profile Data
 
-The following user attributes are used for personalization and calculations:
+The following user attributes are used for personalization and calculations during a single-user session:
 
 - **`name`**: Used in personalized greetings and motivational messages.
 - **`age`**, **`gender`**, **`weight`**, **`height`**: Critical inputs for calculating Basal Metabolic Rate (BMR) and Body Mass Index (BMI).
@@ -23,26 +23,26 @@ The following user attributes are used for personalization and calculations:
 
 The AI features rely on specific pieces of data to function:
 
-1.  **Calorie Estimation (`estimateCaloriesFromPhoto`)**:
+1.  **Calorie Estimation (`/api/calorie-estimation-from-photo`)**:
     -   **Input**: A photo of a meal (`photoDataUri`).
     -   **Usage**: The image is sent to the AI to visually estimate calorie count and nutrient content.
 
-2.  **Recipe Generation (`generateRecipesFromIngredients`)**:
+2.  **Recipe Generation (`/api/generate-recipes-from-ingredients`)**:
     -   **Input**: A string of `ingredients` and `dietaryPreferences`.
     -   **Usage**: The AI uses this list to suggest recipes the user can make.
 
-3.  **Challenge Recommendations (`recommendChallenges`)**:
+3.  **Challenge Recommendations (`/api/recommend-challenges`)**:
     -   **Input**: User's `bmi`, `fitnessLevel`, and `goals`.
     -   **Usage**: The AI tailors fitness challenge recommendations based on the user's current fitness profile and objectives.
 
-4.  **Shopping List Generation (`generateShoppingList`)**:
+4.  **Shopping List Generation (`/api/generate-shopping-list`)**:
     -   **Input**: A list of `recipes` (including their ingredients) and the user's `dietaryPreferences`.
     -   **Usage**: The AI consolidates ingredients from multiple recipes into a single, organized shopping list.
 
-5.  **Product Label Analysis (`analyzeProductLabel`)**:
+5.  **Product Label Analysis (`/api/analyze-product-label`)**:
     -   **Input**: A photo of a product's nutrition label (`photoDataUri`).
     -   **Usage**: The image is sent to the AI for OCR and analysis to extract nutritional information and identify potential health warnings.
 
-6.  **Motivational Tip Generation (`generateMotivationalTip`)**:
-    -   **Input**: User's `name`, `goals`, `fitnessLevel`, and recent `progress` (challenge progress, workout counts).
+6.  **Motivational Tip Generation (`/api/generate-motivational-tip`)**:
+    -   **Input**: User's `name`, `goals`, and `fitnessLevel`.
     -   **Usage**: The AI generates a personalized and timely motivational message to encourage the user.

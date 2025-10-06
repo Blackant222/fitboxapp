@@ -1,5 +1,5 @@
 
-import type { User, Meal, Recipe, MealPlan, Challenge, FastingLog, Workout, Team } from './types';
+import type { User, Meal, Recipe, MealPlan, Challenge, FastingLog, Workout } from './types';
 
 // This is a mock in-memory database. In a real app, this would be a real database.
 // We use a function to get the initial state to avoid module-level state that
@@ -21,7 +21,6 @@ const getInitialDbState = () => ({
     bmr: 0,
     calorieGoal: 0,
     onboarded: false,
-    teams: [],
   } as User,
   meals: [] as Meal[],
   recipes: [] as Recipe[],
@@ -33,7 +32,6 @@ const getInitialDbState = () => ({
   fastingStartTime: null as number | null,
   fastingLogs: [] as FastingLog[],
   workouts: [] as Workout[],
-  teams: [] as Team[],
   motivationalTip: '',
 });
 

@@ -19,12 +19,8 @@ export default function RootLayout({
   const pathname = usePathname();
   const noNavRoutes = [
     '/onboarding',
-    '/invite/[teamId]'
   ];
   const isNoNavRoute = noNavRoutes.some(path => {
-    if (path.includes('[teamId]')) {
-      return new RegExp(`^${path.replace('[teamId]', '[^/]+')}$`).test(pathname);
-    }
     return pathname === path;
   });
 

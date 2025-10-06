@@ -15,7 +15,6 @@ export interface User {
   bmr: number;
   calorieGoal: number;
   onboarded: boolean;
-  teams: { id: string; name: string; progress: number }[];
 }
 
 export interface Meal {
