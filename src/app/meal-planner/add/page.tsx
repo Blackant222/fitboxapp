@@ -10,7 +10,7 @@ import { suggestRecipes, RecipeSuggestionOutput } from "@/ai/flows/recipe-sugges
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import { useData } from "@/hooks/use-data";
-import type { Recipe } from "@/hooks/use-data";
+import type { Recipe } from "@/lib/types";
 
 export default function AddIngredientsPage() {
   const [ingredients, setIngredients] = useState("");
@@ -50,8 +50,7 @@ export default function AddIngredientsPage() {
 
   const handleSaveRecipe = (recipeName: string) => {
     // In a real app, you'd probably fetch full recipe details here
-    const newRecipe: Recipe = {
-        id: `recipe-${crypto.randomUUID()}`,
+    const newRecipe: Omit<Recipe, 'id'> = {
         name: recipeName,
         ingredients: ingredients.split(','),
         instructions: "دستور پخت توسط هوش مصنوعی ایجاد شده است.",

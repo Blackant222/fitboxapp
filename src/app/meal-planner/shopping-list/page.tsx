@@ -11,7 +11,7 @@ import { generateShoppingList, GenerateShoppingListInput } from '@/ai/flows/gene
 import { Loader2, Sparkles } from 'lucide-react';
 
 export default function ShoppingListPage() {
-  const { recipes, mealPlans } = useData();
+  const { recipes, user } = useData();
   const [items, setItems] = useState<{ id: string; name: string; checked: boolean }[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -26,7 +26,10 @@ export default function ShoppingListPage() {
     }
 
     const recipeInputs = recipes.map(r => ({ name: r.name, ingredients: r.ingredients }));
-    const input: GenerateShoppingListInput = { recipes: recipeInputs };
+    const input: GenerateShoppingListInput = { 
+      recipes: recipeInputs,
+      dietaryPreferences: [user.diet]
+    };
 
     try {
       const result = await generateShoppingList(input);
@@ -44,7 +47,7 @@ export default function ShoppingListPage() {
 
   useEffect(() => {
     generateList();
-  }, [recipes]);
+  }, [recipes, user]);
 
 
   const handleToggle = (id: string) => {

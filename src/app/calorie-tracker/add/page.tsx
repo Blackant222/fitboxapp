@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Camera, Loader2, Save, PenSquare } from 'lucide-react';
 import {
@@ -14,11 +14,11 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { estimateCaloriesFromPhoto, CalorieEstimationFromPhotoOutput } from '@/ai/flows/calorie-estimation-from-photo';
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useData } from '@/hooks/use-data';
 import { useForm, SubmitHandler } from 'react-hook-form';
+import { estimateCaloriesFromPhoto, type CalorieEstimationFromPhotoOutput } from '@/ai/flows/calorie-estimation-from-photo';
 
 type ManualMealForm = {
   name: string;
@@ -27,7 +27,6 @@ type ManualMealForm = {
 }
 
 export default function AddMealPage() {
-  const [photo, setPhoto] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [result, setResult] = useState<CalorieEstimationFromPhotoOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -37,14 +36,14 @@ export default function AddMealPage() {
 
   const { register, handleSubmit, reset } = useForm<ManualMealForm>();
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setPhoto(file);
       const reader = new FileReader();
       reader.onloadend = () => {
-        setPreview(reader.result as string);
-        handleEstimation(reader.result as string);
+        const dataUri = reader.result as string;
+        setPreview(dataUri);
+        handleEstimation(dataUri);
       };
       reader.readAsDataURL(file);
       setResult(null);
@@ -70,15 +69,13 @@ export default function AddMealPage() {
     }
   };
 
-  const handleSaveFromPhoto = () => {
+  const handleSaveFromPhoto = async () => {
     if(!result || !preview) return;
     
-    addMeal({
-      id: crypto.randomUUID(),
+    await addMeal({
       name: `وعده تخمینی`,
       calories: result.estimatedCalories,
       nutrients: result.estimatedNutrients,
-      date: new Date().toISOString(),
       photoUrl: preview
     });
     
@@ -89,13 +86,11 @@ export default function AddMealPage() {
     router.push('/calorie-tracker/history');
   }
 
-  const onManualSubmit: SubmitHandler<ManualMealForm> = (data) => {
-    addMeal({
-      id: crypto.randomUUID(),
+  const onManualSubmit: SubmitHandler<ManualMealForm> = async (data) => {
+    await addMeal({
       name: data.name,
       calories: Number(data.calories),
       nutrients: data.nutrients,
-      date: new Date().toISOString(),
       photoUrl: `https://picsum.photos/seed/${data.name}/600/400`, // Placeholder image
     });
 

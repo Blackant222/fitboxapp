@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -11,60 +10,69 @@ import { Award, Flame, Users, Star, Loader2, Sparkles } from 'lucide-react';
 import Confetti from 'react-confetti';
 import Image from 'next/image';
 import { useData } from '@/hooks/use-data';
-import { recommendChallenges, RecommendChallengesOutput } from '@/ai/flows/recommend-challenges';
 import { useToast } from '@/hooks/use-toast';
+import type { Challenge } from '@/lib/types';
+import { recommendChallenges } from '@/ai/flows/recommend-challenges';
 
 export default function FitnessChallengesPage() {
   const [showConfetti, setShowConfetti] = useState(false);
-  const { user, challenges, updateChallenge, addChallenge } = useData();
-  const [recommended, setRecommended] = useState<RecommendChallengesOutput['challenges']>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const { user, challenges, updateChallenge, addChallenge, motivationalTip, loading } = useData();
+  const [recommended, setRecommended] = useState<Challenge[]>([]);
+  const [isLoadingRecs, setIsLoadingRecs] = useState(false);
   const { toast } = useToast();
 
   const fetchRecommendations = async () => {
-    if (!user.onboarded || recommended.length > 0) return;
-    setIsLoading(true);
+    if (!user.onboarded) return;
+    setIsLoadingRecs(true);
     try {
-        const result = await recommendChallenges({
+        const { challenges: recs } = await recommendChallenges({
             bmi: user.bmi,
             fitnessLevel: user.fitnessLevel,
             goals: user.goals,
         });
-        setRecommended(result.challenges);
+
+        // The AI might return more data than we need for the entity, so we map it.
+        const formattedRecs = recs.map(c => ({
+            id: `rec-${crypto.randomUUID()}`, // temp id
+            name: c.name,
+            description: c.description,
+            difficulty: c.difficulty,
+            totalDays: c.totalDays,
+            dailyTask: c.dailyTask, // Assuming the prompt provides the first task
+            progress: 0,
+        }));
+        setRecommended(formattedRecs);
     } catch (error) {
         console.error("Failed to fetch recommended challenges:", error);
         toast({ title: "خطا", description: "امکان دریافت چالش‌های پیشنهادی وجود ندارد.", variant: "destructive" });
     } finally {
-        setIsLoading(false);
+        setIsLoadingRecs(false);
     }
   };
 
   useEffect(() => {
-    fetchRecommendations();
-  }, [user]);
+    // Fetch on initial load if no recommendations are present
+    if (user.onboarded && recommended.length === 0) {
+      fetchRecommendations();
+    }
+  }, [user.onboarded]);
 
-  const handleTaskComplete = (challengeId: string) => {
+  const handleTaskComplete = async (challengeId: string) => {
     const challenge = challenges.find(c => c.id === challengeId);
     if(challenge && challenge.progress < challenge.totalDays) {
-      updateChallenge(challengeId, { progress: challenge.progress + 1 });
+      await updateChallenge(challengeId, { progress: challenge.progress + 1 });
       setShowConfetti(true);
       setTimeout(() => setShowConfetti(false), 5000);
       toast({ title: "عالی بود!", description: `یک روز دیگر از چالش ${challenge.name} را با موفقیت به پایان رساندید.` });
     }
   };
 
-  const handleStartChallenge = (rec: RecommendChallengesOutput['challenges'][0]) => {
-     const newChallenge = {
-        id: `challenge-${crypto.randomUUID()}`,
-        name: rec.name,
-        description: `چالش ${rec.difficulty} برای ${rec.tasks.length} روز.`,
-        difficulty: rec.difficulty,
-        progress: 0,
-        totalDays: rec.tasks.length,
-        dailyTask: rec.tasks[0]?.task || "شروع کنید!",
-     };
-     addChallenge(newChallenge);
+  const handleStartChallenge = async (rec: Challenge) => {
+     // The recommendation already has the shape of a Challenge entity
+     await addChallenge({ ...rec, progress: 0 });
      toast({ title: "چالش جدید شروع شد!", description: `چالش ${rec.name} به لیست شما اضافه شد.` });
+     // Remove it from recommended list
+     setRecommended(prev => prev.filter(r => r.id !== rec.id));
   }
 
   const getDifficultyClass = (difficulty: string) => {
@@ -97,7 +105,7 @@ export default function FitnessChallengesPage() {
         <div>
           <h2 className="text-lg font-bold mb-2">چالش‌های فعال</h2>
           <div className="space-y-4">
-            {challenges.length > 0 ? challenges.map((challenge) => (
+            {loading ? <div className='flex justify-center'><Loader2 className='animate-spin'/></div> : challenges.length > 0 ? challenges.map((challenge) => (
               <Card key={challenge.id} className="glassmorphic overflow-hidden">
                 <CardHeader>
                   <div className="flex justify-between items-center">
@@ -121,27 +129,27 @@ export default function FitnessChallengesPage() {
                   </div>
                 </CardContent>
               </Card>
-            )) : <p className="text-center text-muted-foreground py-4">چالشی فعال نیست.</p>}
+            )) : <p className="text-center text-muted-foreground py-4">چالشی فعال نیست. یک چالش جدید از پیشنهادات زیر شروع کنید.</p>}
           </div>
         </div>
 
         <div>
           <h2 className="text-lg font-bold mb-2">چالش‌های پیشنهادی برای شما</h2>
            <div className="space-y-4">
-            {isLoading && (
+            {isLoadingRecs && (
               <div className="flex justify-center items-center py-8">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 <p className='mr-2'>در حال یافتن چالش مناسب...</p>
               </div>
             )}
-            {!isLoading && recommended.length === 0 && (
+            {!isLoadingRecs && recommended.length === 0 && (
                 <Button onClick={fetchRecommendations} className='w-full glassmorphic'>
                     <Sparkles className="ml-2 h-4 w-4"/>
                     دریافت پیشنهاد چالش با هوش مصنوعی
                 </Button>
             )}
             {recommended.map(challenge => (
-                <Card key={challenge.name} className="glassmorphic">
+                <Card key={challenge.id} className="glassmorphic">
                     <div className="relative h-32 w-full">
                         <Image src={`https://picsum.photos/seed/${challenge.name.replace(/\s/g, '-')}/400/200`} alt={challenge.name} fill className="object-cover rounded-t-lg"/>
                         <Badge className={`absolute top-2 left-2 text-white ${getDifficultyClass(challenge.difficulty)}`}>
@@ -150,7 +158,7 @@ export default function FitnessChallengesPage() {
                     </div>
                      <CardHeader>
                         <CardTitle className="text-base text-foreground/80">{challenge.name}</CardTitle>
-                        <CardDescription>چالش {challenge.tasks.length} روزه با وظایف روزانه.</CardDescription>
+                        <CardDescription>{challenge.description}</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Button onClick={() => handleStartChallenge(challenge)} className="w-full glassmorphic">
@@ -166,7 +174,7 @@ export default function FitnessChallengesPage() {
           <h2 className="text-lg font-bold mb-2">پیشرفت گروه</h2>
             <Card className="glassmorphic">
                 <CardContent className="p-4 space-y-3">
-                    {user.teams.length > 0 ? user.teams.map((group) => (
+                    {user.teams && user.teams.length > 0 ? user.teams.map((group) => (
                         <div key={group.id} className="flex items-center gap-3">
                            <Users className="h-8 w-8 text-primary"/>
                             <div className="flex-1">
@@ -189,7 +197,7 @@ export default function FitnessChallengesPage() {
             <Card className="bg-primary/10 border-primary/20 glassmorphic">
                 <CardContent className="p-4 flex items-center gap-3">
                     <Flame className="h-8 w-8 text-accent" />
-                    <p className="text-primary font-semibold">۵ روز مداومت عالیه! ادامه بدید تا به هدف برسید!</p>
+                    <p className="text-primary font-semibold">{motivationalTip}</p>
                 </CardContent>
             </Card>
         </div>

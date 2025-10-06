@@ -1,14 +1,14 @@
-
 'use client';
 
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Camera, ChefHat, Timer, ScanLine, ChevronLeft } from 'lucide-react';
+import { ChefHat, Timer, ScanLine, ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { motion } from 'framer-motion';
 import { useData } from '@/hooks/use-data';
 import { useEffect, useState } from 'react';
+import { Spinner } from '@/components/Spinner';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20, scale: 0.95 },
@@ -24,7 +24,7 @@ const cardVariants = {
 };
 
 export default function NutritionPage() {
-  const { user, meals, fastingState, fastingStartTime, recipes } = useData();
+  const { user, meals, fastingState, fastingStartTime, recipes, loading } = useData();
   const [fastingTimeLeft, setFastingTimeLeft] = useState('۰۰:۰۰:۰۰');
 
   const consumedCalories = meals
@@ -48,7 +48,7 @@ export default function NutritionPage() {
           setFastingTimeLeft(`${hours}:${minutes}:${seconds}`);
         } else {
           setFastingTimeLeft('۰۰:۰۰:۰۰');
-          setFastingState('eating');
+          // In a real app, you might want to trigger a state change via API here
         }
       };
       updateTimer();
@@ -82,6 +82,10 @@ export default function NutritionPage() {
       icon: ScanLine
     },
   ];
+
+  if (loading) {
+    return <div className="flex justify-center items-center h-full"><Spinner className="w-12 h-12 text-primary" /></div>
+  }
 
   return (
     <div className="space-y-6">
@@ -169,36 +173,6 @@ export default function NutritionPage() {
           </Link>
         ))}
       </div>
-
-       <div className="space-y-4 pt-4">
-            <h3 className="text-lg font-bold text-center">دسترسی سریع</h3>
-            <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 no-scrollbar">
-                <Button asChild variant="secondary" className='snap-center flex-shrink-0 glassmorphic'>
-                    <Link href="/calorie-tracker/add" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
-                        <Camera className='h-6 w-6'/>
-                        <span className='text-xs mt-1'>اضافه کردن غذا</span>
-                    </Link>
-                </Button>
-                <Button asChild variant="secondary" className='snap-center flex-shrink-0 glassmorphic'>
-                    <Link href="/meal-planner/add" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
-                        <ChefHat className='h-6 w-6'/>
-                        <span className='text-xs mt-1'>برنامه غذایی</span>
-                    </Link>
-                </Button>
-                <Button asChild variant="secondary" className='snap-center flex-shrink-0 glassmorphic'>
-                    <Link href="/scanner/new" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
-                        <ScanLine className='h-6 w-6'/>
-                        <span className='text-xs mt-1'>اسکن محصول</span>
-                    </Link>
-                </Button>
-                 <Button asChild variant="secondary" className='snap-center flex-shrink-0 glassmorphic'>
-                    <Link href="/fasting/setup" className='flex flex-col h-20 w-20 items-center justify-center text-center'>
-                        <Timer className='h-6 w-6'/>
-                        <span className='text-xs mt-1'>تنظیم روزه</span>
-                    </Link>
-                </Button>
-            </div>
-       </div>
     </div>
   );
 }

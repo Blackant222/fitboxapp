@@ -9,17 +9,14 @@ import Image from "next/image";
 import { useData } from "@/hooks/use-data";
 import { useToast } from "@/hooks/use-toast";
 
-type FastingState = "idle" | "fasting" | "eating";
-
 export default function FastingTrackerPage() {
-  const { user, fastingState, setFastingState, fastingStartTime, setFastingStartTime, addFastingLog } = useData();
+  const { fastingState, setFastingState, fastingStartTime } = useData();
   const [elapsedTime, setElapsedTime] = useState(0);
   const { toast } = useToast();
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
     if (fastingState === "fasting" && fastingStartTime) {
-      // Recalculate elapsed time on load
       setElapsedTime(Date.now() - fastingStartTime);
       timer = setInterval(() => {
         setElapsedTime(Date.now() - fastingStartTime);
@@ -39,30 +36,18 @@ export default function FastingTrackerPage() {
     return `${hours}:${minutes}:${seconds}`;
   };
 
-  const startFast = () => {
-    const now = Date.now();
-    setFastingStartTime(now);
-    setFastingState("fasting");
+  const startFast = async () => {
+    await setFastingState("fasting");
     toast({ title: 'روزه شروع شد!', description: 'پنجره روزه‌داری شما آغاز شد.' });
   };
 
-  const endFast = () => {
-    setFastingState("eating");
-    if(fastingStartTime) {
-        addFastingLog({
-            id: crypto.randomUUID(),
-            date: new Date().toISOString(),
-            duration: formatTime(elapsedTime),
-            schedule: '16:8' // This should be dynamic based on user settings
-        });
-    }
+  const endFast = async () => {
+    await setFastingState("eating");
     toast({ title: 'روزه تمام شد!', description: 'نوش جان! پنجره خوردن شما شروع شد.' });
   };
   
-  const resetTracker = () => {
-    setFastingState("idle");
-    setFastingStartTime(null);
-    setElapsedTime(0);
+  const resetTracker = async () => {
+    await setFastingState("idle");
   };
 
   const clockImage = PlaceHolderImages.find(img => img.id === "fastingClock")!;

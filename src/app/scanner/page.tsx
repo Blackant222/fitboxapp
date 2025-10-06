@@ -1,8 +1,7 @@
-
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { Camera, Loader2, Send } from "lucide-react";
+import { useState } from "react";
+import { Camera, Loader2, Send, AlertCircle } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -14,24 +13,20 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { analyzeProductLabel, AnalyzeProductLabelOutput } from "@/ai/flows/analyze-product-label";
 import Image from "next/image";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { AlertCircle } from "lucide-react";
+import { analyzeProductLabel, type AnalyzeProductLabelOutput } from "@/ai/flows/analyze-product-label";
+
 
 export default function LabelScannerPage() {
-  const [photo, setPhoto] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [result, setResult] = useState<AnalyzeProductLabelOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
-  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setPhoto(file);
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreview(reader.result as string);

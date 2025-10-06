@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -14,8 +13,9 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { generateRecipesFromIngredients, GenerateRecipesOutput } from "@/ai/flows/generate-recipes-from-ingredients";
 import { Input } from "@/components/ui/input";
+import { generateRecipesFromIngredients, type GenerateRecipesOutput } from "@/ai/flows/generate-recipes-from-ingredients";
+
 
 export default function MealPlannerPage() {
   const [ingredients, setIngredients] = useState("");

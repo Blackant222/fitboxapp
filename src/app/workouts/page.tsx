@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from "recharts";
@@ -21,7 +20,7 @@ import { useMemo } from "react";
 const chartConfig = {
   volume: {
     label: "حجم تمرین (kg)",
-    color: "hsl(var(--secondary))",
+    color: "hsl(var(--primary))",
   },
 };
 

@@ -1,4 +1,3 @@
-
 // src/app/(utils)/onboarding/page.tsx
 'use client';
 
@@ -16,21 +15,12 @@ import { Dumbbell, Target, Heart, Utensils, User, Cake, Loader2 } from 'lucide-r
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { useData } from '@/hooks/use-data';
-import { recommendCalorieGoal } from '@/ai/flows/recommend-calorie-goal';
 import { useToast } from '@/hooks/use-toast';
+import type { User as UserType } from '@/lib/types';
+import { recommendCalorieGoal } from '@/ai/flows/recommend-calorie-goal';
 
-type FormValues = {
-  name: string;
-  age: number;
-  gender: 'male' | 'female';
-  weight: number;
-  height: number;
-  fitnessLevel: 'beginner' | 'intermediate' | 'advanced';
-  goals: string[];
-  diet: 'omnivore' | 'vegetarian' | 'vegan' | 'keto';
-  fasting: boolean;
-  notifications: 'push' | 'email' | 'none';
-};
+
+type FormValues = Omit<UserType, 'id' | 'onboarded' | 'teams' | 'bmi' | 'bmr' | 'calorieGoal'>;
 
 const steps = [
   { id: 'welcome', title: 'به فیت‌باکس خوش آمدید!', icon: Dumbbell },
@@ -52,7 +42,7 @@ export default function OnboardingPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
-  const { user, updateUser, completeOnboarding } = useData();
+  const { user, completeOnboarding, loading } = useData();
   const { toast } = useToast();
 
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<FormValues>({
@@ -73,25 +63,28 @@ export default function OnboardingPage() {
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
     setIsSubmitting(true);
     try {
-        const bmi = data.weight / ((data.height / 100) ** 2);
-        let bmr;
-        if (data.gender === 'male') {
+      const bmi = data.weight / ((data.height / 100) ** 2);
+      let bmr;
+      if (data.gender === 'male') {
         bmr = 66 + (13.7 * data.weight) + (5 * data.height) - (6.8 * data.age);
-        } else {
+      } else {
         bmr = 655 + (9.6 * data.weight) + (1.8 * data.height) - (4.7 * data.age);
-        }
+      }
 
-        const { goal: calorieGoal } = await recommendCalorieGoal({
+      const { goal: calorieGoal } = await recommendCalorieGoal({
             bmi,
             bmr,
             goals: data.goals,
-            activityLevel: 'moderate', // Assuming moderate for now, can be a question later
-        });
+            activityLevel: 'moderate', // Assuming moderate for now
+      });
+      
+      await completeOnboarding({ ...data, bmi, bmr, calorieGoal });
 
-        updateUser({ ...data, bmi, bmr, calorieGoal });
-        completeOnboarding();
-        
-        router.push('/');
+      toast({
+        title: "خوش آمدید!",
+        description: "پروفایل شما با موفقیت ساخته شد."
+      });
+      router.push('/');
     } catch (error) {
         console.error("Onboarding submission failed:", error);
         toast({
@@ -105,6 +98,9 @@ export default function OnboardingPage() {
   };
   
   const handleNext = () => {
+     // Trigger validation before proceeding
+     // This part is a bit tricky with react-hook-form and multi-step forms
+     // A more robust solution might involve libraries like `zod` for schema validation per step
      if (currentStep < steps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
@@ -120,15 +116,19 @@ export default function OnboardingPage() {
 
   useEffect(() => {
     // If user is already onboarded, redirect to home
-    if (user.onboarded) {
+    if (!loading && user?.onboarded) {
       router.replace('/');
     }
-  }, [user, router]);
+  }, [user, loading, router]);
 
 
   const progress = ((currentStep + 1) / steps.length) * 100;
   const step = steps[currentStep];
   const Icon = step.icon;
+  
+  if (loading) {
+    return <div className="flex justify-center items-center h-full"><Loader2 className="w-12 h-12 text-primary animate-spin" /></div>
+  }
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
@@ -294,5 +294,3 @@ export default function OnboardingPage() {
     </div>
   );
 }
-
-    
