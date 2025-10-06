@@ -179,7 +179,7 @@ export default function OnboardingPage() {
                 <RadioGroup onValueChange={(val) => setValue('fitnessLevel', val as any)} defaultValue={watch('fitnessLevel')} className="space-y-2" dir='rtl'>
                   <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
                       <RadioGroupItem value="beginner" id="beginner" />
-                      <span>تازه‌کار: به تازگی شروع کرده‌am</span>
+                      <span>تازه‌کار: به تازگی شروع کرده‌ام</span>
                   </Label>
                   <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
                       <RadioGroupItem value="intermediate" id="intermediate" />
@@ -272,7 +272,7 @@ export default function OnboardingPage() {
             قبلی
           </Button>
           <Button onClick={handleNext} className="w-full glassmorphic" disabled={isSubmitting}>
-            {isSubmitting ? <Loader2 className="ml-2 h-4 w-4 animate-spin"/> : null}
+            {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : null}
             {currentStep === steps.length - 1 ? (isSubmitting ? 'در حال آماده‌سازی...' : 'اتمام') : 'بعدی'}
           </Button>
         </div>
