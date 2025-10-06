@@ -271,7 +271,7 @@ export default function OnboardingPage() {
           <Button onClick={handleBack} variant="outline" disabled={currentStep === 0 || isSubmitting}>
             قبلی
           </Button>
-          <Button onClick={handleNext} className="w-full glassmorphic" disabled={isSubmitting}>
+          <Button onClick={handleNext} className="w-full" disabled={isSubmitting}>
             {isSubmitting ? <Loader2 className="ml-2 h-4 w-4 animate-spin"/> : null}
             {currentStep === steps.length - 1 ? (isSubmitting ? 'در حال آماده‌سازی...' : 'اتمام') : 'بعدی'}
           </Button>
@@ -280,3 +280,5 @@ export default function OnboardingPage() {
     </div>
   );
 }
+
+    
