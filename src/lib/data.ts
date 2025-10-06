@@ -1,3 +1,4 @@
+
 import type { User, Meal, Recipe, MealPlan, Challenge, FastingLog, Workout, Team } from './types';
 
 // This is a mock in-memory database. In a real app, this would be a real database.

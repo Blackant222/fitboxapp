@@ -1,3 +1,4 @@
+
 "use client"
 
 // Inspired by react-hot-toast library
@@ -203,6 +204,6 @@ interface ToastProps
   extends Omit<React.ComponentPropsWithoutRef<typeof ToastPrimitive.Root>, "open" | "onOpenChange"> {
   variant?: "default" | "destructive"
 }
-import type * as ToastPrimitive from "@radix-ui/react-toast"
+import type * as ToastPrimitive from "@/components/ui/toast"
 
 export { useToast, toast }

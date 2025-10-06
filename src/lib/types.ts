@@ -1,3 +1,4 @@
+
 export interface User {
   id: string; // Typically a UUID or database ID
   name: string;
