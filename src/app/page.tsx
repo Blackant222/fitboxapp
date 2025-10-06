@@ -34,7 +34,7 @@ const bentoVariants = {
       type: 'spring',
       stiffness: 120,
       damping: 20,
-      delay: i * 0.1,
+      delay: 0.2 + i * 0.1,
     },
   }),
 };
@@ -48,7 +48,7 @@ const cardVariants = {
       type: 'spring',
       stiffness: 120,
       damping: 20,
-      delay: 0.4 + i * 0.1,
+      delay: i * 0.1,
     },
   }),
 };
@@ -110,7 +110,7 @@ export default function DashboardPage() {
   const latestWorkout = workouts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
   
   if (loading || !user.onboarded) {
-    return <div className='flex justify-center items-center h-screen'><Spinner className='w-12 h-12 text-primary' /></div>;
+    return <div className='flex justify-center items-center h-full'><Spinner className='w-12 h-12 text-primary' /></div>;
   }
 
   return (
@@ -201,7 +201,7 @@ export default function DashboardPage() {
       {/* Main Cards */}
       <div className="space-y-4">
         {activeChallenge && (
-          <motion.div custom={0} initial="hidden" animate="visible" variants={cardVariants}>
+          <motion.div custom={1} initial="hidden" animate="visible" variants={cardVariants}>
             <Card className="glassmorphic">
               <CardContent className="p-4 flex items-center justify-between">
                 <div>
@@ -219,8 +219,8 @@ export default function DashboardPage() {
           </motion.div>
         )}
 
-        {motivationalTip ? (
-          <motion.div custom={1} initial="hidden" animate="visible" variants={cardVariants}>
+        {motivationalTip && (
+          <motion.div custom={2} initial="hidden" animate="visible" variants={cardVariants}>
             <Card className="bg-primary/10 border-primary/20 glassmorphic">
                 <CardContent className="p-4 flex items-center gap-3">
                     <Flame className="h-8 w-8 text-accent" />
@@ -228,9 +228,9 @@ export default function DashboardPage() {
                 </CardContent>
             </Card>
           </motion.div>
-        ) : null}
+        )}
         
-        <motion.div custom={2} initial="hidden" animate="visible" variants={cardVariants}>
+        <motion.div custom={3} initial="hidden" animate="visible" variants={cardVariants}>
              <Card className="glassmorphic">
                 <CardContent className="p-4 flex items-center justify-between">
                     <div>
@@ -245,7 +245,7 @@ export default function DashboardPage() {
         </motion.div>
 
         {latestWorkout && (
-            <motion.div custom={3} initial="hidden" animate="visible" variants={cardVariants}>
+            <motion.div custom={4} initial="hidden" animate="visible" variants={cardVariants}>
                 <Card className="glassmorphic">
                     <CardContent className="p-4 flex items-center justify-between">
                         <div>
@@ -263,7 +263,7 @@ export default function DashboardPage() {
 
        {/* Quick Access Grid */}
        <div className="grid grid-cols-2 gap-4">
-            <motion.div custom={0} initial="hidden" animate="visible" variants={bentoVariants}>
+            <motion.div custom={4} initial="hidden" animate="visible" variants={bentoVariants} whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}>
                 <Button asChild className="w-full h-24 flex-col gap-2 glassmorphic">
                     <Link href="/workouts/new">
                         <Dumbbell className='h-6 w-6'/>
@@ -271,7 +271,7 @@ export default function DashboardPage() {
                     </Link>
                 </Button>
             </motion.div>
-             <motion.div custom={1} initial="hidden" animate="visible" variants={bentoVariants}>
+             <motion.div custom={5} initial="hidden" animate="visible" variants={bentoVariants} whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}>
                 <Button asChild className="w-full h-24 flex-col gap-2 glassmorphic">
                     <Link href="/scanner">
                         <ScanLine className='h-6 w-6'/>
@@ -279,7 +279,7 @@ export default function DashboardPage() {
                     </Link>
                 </Button>
             </motion.div>
-             <motion.div custom={2} initial="hidden" animate="visible" variants={bentoVariants}>
+             <motion.div custom={6} initial="hidden" animate="visible" variants={bentoVariants} whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}>
                 <Button asChild className="w-full h-24 flex-col gap-2 glassmorphic">
                     <Link href="/calorie-tracker/add">
                         <Utensils className='h-6 w-6'/>
@@ -287,7 +287,7 @@ export default function DashboardPage() {
                     </Link>
                 </Button>
             </motion.div>
-             <motion.div custom={3} initial="hidden" animate="visible" variants={bentoVariants}>
+             <motion.div custom={7} initial="hidden" animate="visible" variants={bentoVariants} whileHover={{ scale: 1.03, transition: { duration: 0.2 } }}>
                 <Button asChild className="w-full h-24 flex-col gap-2 glassmorphic">
                     <Link href="/challenges">
                         <Activity className='h-6 w-6'/>

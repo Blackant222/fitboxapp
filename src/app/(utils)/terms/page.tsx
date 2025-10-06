@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -5,7 +6,7 @@ import Link from 'next/link';
 export default function TermsPage() {
   return (
     <div className="space-y-8">
-      <Card className="shadow-soft">
+      <Card className="glassmorphic">
         <CardHeader>
           <CardTitle>شرایط خدمات</CardTitle>
         </CardHeader>
@@ -25,7 +26,7 @@ export default function TermsPage() {
           <p>
             تخمین‌های ارائه شده توسط هوش مصنوعی (مانند کالری یا اطلاعات تغذیه‌ای) تقریبی هستند و نباید به عنوان داده‌های دقیق پزشکی تلقی شوند.
           </p>
-           <Button asChild className="w-full mt-4 bg-accent text-accent-foreground hover:bg-accent/90">
+           <Button asChild className="w-full mt-4 glassmorphic">
             <Link href="/settings">بازگشت به تنظیمات</Link>
           </Button>
         </CardContent>

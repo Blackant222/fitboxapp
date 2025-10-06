@@ -5,48 +5,54 @@
 
 @layer base {
   :root {
-    --background: 220 40% 98%;
-    --foreground: 220 20% 10%;
-    --card: 220 40% 98%;
-    --card-foreground: 220 20% 10%;
-    --popover: 220 40% 98%;
-    --popover-foreground: 220 20% 10%;
-    --primary: 262 84% 58%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 342 91% 65%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 262 84% 58%;
+    --background: 210 20% 98%;        /* Light gray background */
+    --foreground: 224 76% 12%;        /* Dark text */
+    --card: 210 20% 96%;
+    --card-foreground: 224 76% 12%;
+    --popover: 210 20% 96%;
+    --popover-foreground: 224 76% 12%;
+    --primary: 262 84% 59%;           /* Purple brand color */
+    --primary-foreground: 210 20% 98%; /* White text on primary */
+    --secondary: 217 91% 60%;         /* Blue secondary */
+    --secondary-foreground: 210 20% 98%; /* White text on secondary */
+    --accent: 0 92% 75%;              /* Orange accent */
+    --accent-foreground: 210 20% 98%; /* White text on accent */
+    --muted: 210 20% 94%;             /* Muted background */
+    --muted-foreground: 215 14% 45%;  /* Muted text */
+    --destructive: 0 84% 60%;         /* Red for errors */
+    --destructive-foreground: 210 20% 98%; /* White text on destructive */
+    --border: 210 20% 88%;            /* Border color */
+    --input: 210 20% 88%;             /* Input border */
+    --ring: 262 84% 59%;              /* Focus ring */
     --radius: 0.75rem;
+    --glass: 255 100% 100% / 0.6;     /* Glass effect background */
+    --glass-border: 255 100% 100% / 0.2; /* Glass effect border */
+    --shadow-glass: 0 8px 40px rgba(0, 0, 0, 0.15), 0 0 10px rgba(124, 58, 237, 0.1);
   }
 
   .dark {
-    --background: 220 20% 10%;
-    --foreground: 210 40% 98%;
-    --card: 220 20% 13%;
-    --card-foreground: 210 40% 98%;
-    --popover: 220 20% 10%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 262 84% 68%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 342 91% 75%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 262 84% 68%;
+    --background: 222 84% 5%;         /* Dark background */
+    --foreground: 210 20% 98%;        /* Light text */
+    --card: 222 84% 8%;
+    --card-foreground: 210 20% 98%;
+    --popover: 222 84% 5%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 259 92% 77%;           /* Light purple */
+    --primary-foreground: 224 76% 12%; /* Dark text on primary */
+    --secondary: 217 91% 70%;         /* Light blue */
+    --secondary-foreground: 210 20% 98%; /* White text on secondary */
+    --accent: 0 95% 84%;              /* Light orange */
+    --accent-foreground: 224 76% 12%; /* Dark text on accent */
+    --muted: 223 47% 19%;             /* Dark muted */
+    --muted-foreground: 215 14% 65%;  /* Light muted text */
+    --destructive: 0 72% 51%;         /* Dark red */
+    --destructive-foreground: 210 20% 98%; /* White text on destructive */
+    --border: 223 47% 19%;            /* Dark border */
+    --input: 223 47% 19%;             /* Dark input */
+    --ring: 259 92% 77%;              /* Light focus ring */
+    --glass: 30 5% 12% / 0.6;         /* Dark glass effect */
+    --glass-border: 255 100% 100% / 0.1; /* Dark glass border */
+    --shadow-glass: 0 8px 40px rgba(0, 0, 0, 0.25), 0 0 10px rgba(167, 139, 250, 0.1);
   }
 }
 
@@ -59,6 +65,12 @@
     color: hsl(var(--foreground));
     font-family: 'Vazirmatn', sans-serif;
   }
+  .light body {
+    background: linear-gradient(to bottom right, #f8fafc, #eff6ff, #f5f3ff);
+  }
+  .dark body {
+    background: linear-gradient(to bottom right, hsl(var(--background)), #080c18, #0c0e18);
+  }
   h1,h2,h3,h4,h5,h6 {
     font-family: 'Vazirmatn', sans-serif;
   }
@@ -66,11 +78,9 @@
 
 @layer components {
   .glassmorphic {
-    background-color: hsla(var(--card), 0.6);
-    -webkit-backdrop-filter: blur(16px);
+    background-color: hsl(var(--glass)) !important;
     backdrop-filter: blur(16px);
-    border: 1px solid hsla(var(--border), 0.2);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    border: 1px solid hsl(var(--glass-border)) !important;
+    box-shadow: var(--shadow-glass);
   }
 }
-    

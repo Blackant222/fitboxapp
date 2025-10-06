@@ -110,12 +110,12 @@ export default function OnboardingPage() {
   const step = steps[currentStep];
   const Icon = step.icon;
   
-  if (loading) {
+  if (loading && !user.onboarded) {
     return <div className="flex justify-center items-center h-full"><Loader2 className="w-12 h-12 text-primary animate-spin" /></div>
   }
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4">
       <div className="w-full max-w-md space-y-6">
         <Card className="text-center p-8 glassmorphic">
           <CardHeader>
@@ -268,10 +268,10 @@ export default function OnboardingPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <Button onClick={handleBack} variant="outline" disabled={currentStep === 0 || isSubmitting}>
+          <Button onClick={handleBack} variant="outline" className="glassmorphic" disabled={currentStep === 0 || isSubmitting}>
             قبلی
           </Button>
-          <Button onClick={handleNext} className="w-full" disabled={isSubmitting}>
+          <Button onClick={handleNext} className="w-full glassmorphic" disabled={isSubmitting}>
             {isSubmitting ? <Loader2 className="ml-2 h-4 w-4 animate-spin"/> : null}
             {currentStep === steps.length - 1 ? (isSubmitting ? 'در حال آماده‌سازی...' : 'اتمام') : 'بعدی'}
           </Button>
@@ -280,5 +280,3 @@ export default function OnboardingPage() {
     </div>
   );
 }
-
-    

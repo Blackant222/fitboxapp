@@ -19,10 +19,9 @@ export default function RootLayout({
   const pathname = usePathname();
   const noNavRoutes = [
     '/onboarding',
+    '/invite'
   ];
-  const isNoNavRoute = noNavRoutes.some(path => {
-    return pathname === path;
-  });
+  const isNoNavRoute = noNavRoutes.some(path => pathname.startsWith(path));
 
 
   return (
@@ -37,7 +36,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -51,20 +50,18 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <DataProvider>
-            <div className="relative flex min-h-screen flex-col">
-              <div className="max-w-md mx-auto flex flex-col min-h-screen w-full">
+            <div className="max-w-md mx-auto flex flex-col min-h-screen w-full">
                 {!isNoNavRoute && <SiteHeader />}
                 <main
                   className={cn(
                     'flex-1 overflow-y-auto w-full px-4',
-                    isNoNavRoute ? 'pt-8' : 'pb-20 pt-20'
+                    isNoNavRoute ? 'py-8' : 'pb-20 pt-20'
                   )}
                 >
                   {children}
                 </main>
                 {!isNoNavRoute && <BottomNav />}
               </div>
-            </div>
             <Toaster />
           </DataProvider>
         </ThemeProvider>
