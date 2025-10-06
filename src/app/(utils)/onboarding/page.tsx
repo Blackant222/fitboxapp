@@ -147,133 +147,135 @@ export default function OnboardingPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {currentStep === 0 && (
-                <p className='text-muted-foreground'>بیایید با چند سوال ساده، برنامه را برای شما شخصی‌سازی کنیم.</p>
-            )}
-            {currentStep === 1 && (
-              <div className="space-y-4 text-right">
-                <div>
-                  <Label htmlFor="name">نام</Label>
-                  <Input id="name" {...register('name', { required: true })} className="bg-background/20" />
-                  {errors.name && <p className="text-destructive text-xs mt-1">لطفا نام خود را وارد کنید.</p>}
-                </div>
-                 <div className="grid grid-cols-2 gap-4">
+            <form>
+              {currentStep === 0 && (
+                  <p className='text-muted-foreground'>بیایید با چند سوال ساده، برنامه را برای شما شخصی‌سازی کنیم.</p>
+              )}
+              {currentStep === 1 && (
+                <div className="space-y-4 text-right">
                   <div>
-                    <Label htmlFor="age">سن</Label>
-                    <Input id="age" type="number" {...register('age', { required: true, min: 18, max: 100 })} className="bg-background/20 text-center" />
-                    {errors.age && <p className="text-destructive text-xs mt-1">سن معتبر</p>}
+                    <Label htmlFor="name">نام</Label>
+                    <Input id="name" {...register('name', { required: true })} className="bg-background/20" />
+                    {errors.name && <p className="text-destructive text-xs mt-1">لطفا نام خود را وارد کنید.</p>}
                   </div>
-                  <div>
-                    <Label htmlFor="gender">جنسیت</Label>
-                     <Select onValueChange={(val) => setValue('gender', val as any)} defaultValue={watch('gender')}>
-                      <SelectTrigger className="bg-background/20">
-                        <SelectValue placeholder="انتخاب کنید" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="male">مرد</SelectItem>
-                        <SelectItem value="female">زن</SelectItem>
-                      </SelectContent>
-                    </Select>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="age">سن</Label>
+                      <Input id="age" type="number" {...register('age', { required: true, min: 18, max: 100 })} className="bg-background/20 text-center" />
+                      {errors.age && <p className="text-destructive text-xs mt-1">سن معتبر</p>}
+                    </div>
+                    <div>
+                      <Label htmlFor="gender">جنسیت</Label>
+                      <Select onValueChange={(val) => setValue('gender', val as any)} defaultValue={watch('gender')}>
+                        <SelectTrigger className="bg-background/20">
+                          <SelectValue placeholder="انتخاب کنید" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="male">مرد</SelectItem>
+                          <SelectItem value="female">زن</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
-                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                    <div>
-                        <Label htmlFor="weight">وزن (کیلوگرم)</Label>
-                        <Input id="weight" type="number" {...register('weight', { required: true, min: 30, max: 300 })} className="bg-background/20 text-center" />
-                        {errors.weight && <p className="text-destructive text-xs mt-1">وزن معتبر</p>}
-                    </div>
-                    <div>
-                        <Label htmlFor="height">قد (سانتی‌متر)</Label>
-                        <Input id="height" type="number" {...register('height', { required: true, min: 100, max: 250 })} className="bg-background/20 text-center" />
-                        {errors.height && <p className="text-destructive text-xs mt-1">قد معتبر</p>}
-                    </div>
+                  <div className="grid grid-cols-2 gap-4">
+                      <div>
+                          <Label htmlFor="weight">وزن (کیلوگرم)</Label>
+                          <Input id="weight" type="number" {...register('weight', { required: true, min: 30, max: 300 })} className="bg-background/20 text-center" />
+                          {errors.weight && <p className="text-destructive text-xs mt-1">وزن معتبر</p>}
+                      </div>
+                      <div>
+                          <Label htmlFor="height">قد (سانتی‌متر)</Label>
+                          <Input id="height" type="number" {...register('height', { required: true, min: 100, max: 250 })} className="bg-background/20 text-center" />
+                          {errors.height && <p className="text-destructive text-xs mt-1">قد معتبر</p>}
+                      </div>
+                  </div>
                 </div>
-              </div>
-            )}
-            {currentStep === 2 && (
-              <RadioGroup onValueChange={(val) => setValue('fitnessLevel', val as any)} defaultValue={watch('fitnessLevel')} className="space-y-2" dir='rtl'>
-                <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
-                    <RadioGroupItem value="beginner" id="beginner" />
-                    <span>تازه‌کار: به تازگی شروع کرده‌ام</span>
-                </Label>
-                <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
-                    <RadioGroupItem value="intermediate" id="intermediate" />
-                    <span>متوسط: گاهی ورزش می‌کنم</span>
-                </Label>
-                <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
-                    <RadioGroupItem value="advanced" id="advanced" />
-                    <span>پیشرفته: به طور منظم ورزش می‌کنم</span>
-                </Label>
-              </RadioGroup>
-            )}
-            {currentStep === 3 && (
-                <div className="space-y-2 text-right">
-                    {goalOptions.map(goal => (
-                        <div key={goal.id} className="flex items-center space-x-2 space-x-reverse p-3 rounded-lg bg-card/80 border border-border">
-                             <Checkbox 
-                                id={goal.id}
-                                defaultChecked={watch('goals').includes(goal.id)}
-                                onCheckedChange={(checked) => {
-                                    const currentGoals = watch('goals');
-                                    if(checked) {
-                                        setValue('goals', [...currentGoals, goal.id]);
-                                    } else {
-                                        setValue('goals', currentGoals.filter(g => g !== goal.id));
-                                    }
-                                }}
-                             />
-                             <Label htmlFor={goal.id} className="flex-1 cursor-pointer">{goal.label}</Label>
-                        </div>
-                    ))}
-                </div>
-            )}
-            {currentStep === 4 && (
-                 <div className="space-y-6 text-right">
-                    <div>
-                        <Label htmlFor="diet">ترجیحات غذایی</Label>
-                         <Select onValueChange={(val) => setValue('diet', val as any)} defaultValue={watch('diet')}>
-                          <SelectTrigger className="bg-background/20">
-                            <SelectValue placeholder="انتخاب کنید" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="omnivore">همه‌چیزخوار</SelectItem>
-                            <SelectItem value="vegetarian">گیاه‌خوار</SelectItem>
-                            <SelectItem value="vegan">وگان</SelectItem>
-                            <SelectItem value="keto">کتوژنیک</SelectItem>
-                          </SelectContent>
-                        </Select>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg border p-4">
-                        <Label htmlFor="fasting-interest">علاقه به روزه‌داری متناوب</Label>
-                        <Switch id="fasting-interest" defaultChecked={watch('fasting')} onCheckedChange={(checked) => setValue('fasting', checked)} />
-                    </div>
-                     <div>
-                        <Label htmlFor="notifications">ترجیح نوتیفیکیشن</Label>
-                         <Select onValueChange={(val) => setValue('notifications', val as any)} defaultValue={watch('notifications')}>
-                          <SelectTrigger className="bg-background/20">
-                            <SelectValue placeholder="انتخاب کنید" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="push">پوش نوتیفیکیشن</SelectItem>
-                            <SelectItem value="email">ایمیل</SelectItem>
-                             <SelectItem value="none">هیچکدام</SelectItem>
-                          </SelectContent>
-                        </Select>
-                    </div>
-                 </div>
-            )}
-             {currentStep === 5 && (
-                <div className="text-center space-y-4">
-                    {isSubmitting ? (
-                        <>
-                            <Loader2 className="h-12 w-12 text-primary mx-auto animate-spin" />
-                            <p className='text-muted-foreground'>در حال شخصی‌سازی برنامه شما...</p>
-                        </>
-                    ) : (
-                         <p className='text-muted-foreground'>شما همیشه می‌توانید این موارد را در تنظیمات تغییر دهید.</p>
-                    )}
-                </div>
-            )}
+              )}
+              {currentStep === 2 && (
+                <RadioGroup onValueChange={(val) => setValue('fitnessLevel', val as any)} defaultValue={watch('fitnessLevel')} className="space-y-2" dir='rtl'>
+                  <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
+                      <RadioGroupItem value="beginner" id="beginner" />
+                      <span>تازه‌کار: به تازگی شروع کرده‌ام</span>
+                  </Label>
+                  <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
+                      <RadioGroupItem value="intermediate" id="intermediate" />
+                      <span>متوسط: گاهی ورزش می‌کنم</span>
+                  </Label>
+                  <Label className="flex items-center space-x-2 space-x-reverse p-4 rounded-lg bg-card/80 border border-border cursor-pointer">
+                      <RadioGroupItem value="advanced" id="advanced" />
+                      <span>پیشرفته: به طور منظم ورزش می‌کنم</span>
+                  </Label>
+                </RadioGroup>
+              )}
+              {currentStep === 3 && (
+                  <div className="space-y-2 text-right">
+                      {goalOptions.map(goal => (
+                          <div key={goal.id} className="flex items-center space-x-2 space-x-reverse p-3 rounded-lg bg-card/80 border border-border">
+                              <Checkbox 
+                                  id={goal.id}
+                                  checked={watch('goals').includes(goal.id)}
+                                  onCheckedChange={(checked) => {
+                                      const currentGoals = watch('goals');
+                                      if(checked) {
+                                          setValue('goals', [...currentGoals, goal.id]);
+                                      } else {
+                                          setValue('goals', currentGoals.filter(g => g !== goal.id));
+                                      }
+                                  }}
+                              />
+                              <Label htmlFor={goal.id} className="flex-1 cursor-pointer">{goal.label}</Label>
+                          </div>
+                      ))}
+                      {errors.goals && <p className="text-destructive text-xs mt-1">حداقل یک هدف را انتخاب کنید.</p>}
+                  </div>
+              )}
+              {currentStep === 4 && (
+                  <div className="space-y-6 text-right">
+                      <div>
+                          <Label htmlFor="diet">ترجیحات غذایی</Label>
+                          <Select onValueChange={(val) => setValue('diet', val as any)} defaultValue={watch('diet')}>
+                            <SelectTrigger className="bg-background/20">
+                              <SelectValue placeholder="انتخاب کنید" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="omnivore">همه‌چیزخوار</SelectItem>
+                              <SelectItem value="vegetarian">گیاه‌خوار</SelectItem>
+                              <SelectItem value="vegan">وگان</SelectItem>
+                              <SelectItem value="keto">کتوژنیک</SelectItem>
+                            </SelectContent>
+                          </Select>
+                      </div>
+                      <div className="flex items-center justify-between rounded-lg border p-4">
+                          <Label htmlFor="fasting-interest">علاقه به روزه‌داری متناوب</Label>
+                          <Switch id="fasting-interest" checked={watch('fasting')} onCheckedChange={(checked) => setValue('fasting', checked)} />
+                      </div>
+                      <div>
+                          <Label htmlFor="notifications">ترجیح نوتیفیکیشن</Label>                          <Select onValueChange={(val) => setValue('notifications', val as any)} defaultValue={watch('notifications')}>
+                            <SelectTrigger className="bg-background/20">
+                              <SelectValue placeholder="انتخاب کنید" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="push">پوش نوتیفیکیشن</SelectItem>
+                              <SelectItem value="email">ایمیل</SelectItem>
+                              <SelectItem value="none">هیچکدام</SelectItem>
+                            </SelectContent>
+                          </Select>
+                      </div>
+                  </div>
+              )}
+              {currentStep === 5 && (
+                  <div className="text-center space-y-4">
+                      {isSubmitting ? (
+                          <>
+                              <Loader2 className="h-12 w-12 text-primary mx-auto animate-spin" />
+                              <p className='text-muted-foreground'>در حال شخصی‌سازی برنامه شما...</p>
+                          </>
+                      ) : (
+                          <p className='text-muted-foreground'>شما همیشه می‌توانید این موارد را در تنظیمات تغییر دهید.</p>
+                      )}
+                  </div>
+              )}
+            </form>
           </CardContent>
         </Card>
 

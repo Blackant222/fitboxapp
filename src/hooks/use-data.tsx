@@ -1,9 +1,11 @@
+// src/hooks/use-data.tsx
 "use client";
 
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 import type { User, Meal, Recipe, MealPlan, Challenge, FastingLog, Workout, Team } from '@/lib/types';
-import { getInitialData, updateDb, type AppData } from '@/lib/data';
+import { getInitialData, updateDb, type AppData, resetDb } from '@/lib/data';
 import { generateMotivationalTip } from '@/ai/flows/generate-motivational-tip';
+import { recommendChallenges } from '@/ai/flows/recommend-challenges';
 
 
 // Define the context value
@@ -19,6 +21,7 @@ interface DataContextType extends AppData {
   removeRecipe: (recipeId: string) => Promise<void>;
   addRecipeToPlan: (planId: string, recipeId: string) => Promise<void>;
   setFastingState: (state: "idle" | "fasting" | "eating") => Promise<void>;
+  getRecommendedChallenges: () => Promise<Challenge[]>;
   fetchData: () => Promise<void>;
 }
 
@@ -68,6 +71,26 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     fetchData();
   }, [fetchData]);
   
+  const getRecommendedChallenges = async (): Promise<Challenge[]> => {
+     if (!data.user.onboarded) {
+        return [];
+     }
+     const { challenges: recs } = await recommendChallenges({
+        bmi: data.user.bmi,
+        fitnessLevel: data.user.fitnessLevel,
+        goals: data.user.goals,
+    });
+     // The AI might return more data than we need for the entity, so we map it.
+    return recs.map(c => ({
+        id: `rec-${crypto.randomUUID()}`, // temp id
+        name: c.name,
+        description: c.description,
+        difficulty: c.difficulty,
+        totalDays: c.totalDays,
+        dailyTask: c.dailyTask, // Assuming the prompt provides the first task
+        progress: 0,
+    }));
+  };
 
   const completeOnboarding = async (onboardingData: Partial<User>) => {
     const updatedUser = { ...data.user, ...onboardingData, onboarded: true };
@@ -162,7 +185,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
               const newLog: FastingLog = {
                   id: crypto.randomUUID(),
                   date: new Date().toISOString(),
-                  duration: `${hours}:${minutes}:${seconds}`,
+                  duration: `${'${hours}'}:${'${minutes}'}:${'${seconds}'}`,
                   schedule: '16:8' // This should be dynamic
               };
               newLogs.push(newLog);
@@ -193,6 +216,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     removeRecipe,
     addRecipeToPlan,
     setFastingState,
+    getRecommendedChallenges,
     fetchData,
   };
   

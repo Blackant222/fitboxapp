@@ -9,6 +9,8 @@ import {SiteHeader} from '@/components/site-header';
 import {BottomNav} from '@/components/bottom-nav';
 import {DataProvider} from '@/hooks/use-data';
 import {usePathname} from 'next/navigation';
+import {AuthHeader} from '@/components/auth-header';
+
 
 export default function RootLayout({
   children,
@@ -16,8 +18,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  const noNavRoutes = ['/onboarding'];
+  const noNavRoutes = [
+    '/onboarding',
+  ];
   const isNoNavRoute = noNavRoutes.includes(pathname);
+
 
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
@@ -47,11 +52,11 @@ export default function RootLayout({
           <DataProvider>
             <div className="relative flex min-h-screen flex-col">
               <div className="max-w-md mx-auto flex flex-col min-h-screen w-full">
-                {!isNoNavRoute && <SiteHeader />}
+                {isNoNavRoute ? <AuthHeader /> : <SiteHeader />}
                 <main
                   className={cn(
                     'flex-1 overflow-y-auto w-full px-4',
-                    isNoNavRoute ? 'pt-8' : 'pb-20 pt-20'
+                    isNoNavRoute ? 'pt-20' : 'pb-20 pt-20'
                   )}
                 >
                   {children}

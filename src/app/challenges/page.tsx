@@ -12,11 +12,10 @@ import Image from 'next/image';
 import { useData } from '@/hooks/use-data';
 import { useToast } from '@/hooks/use-toast';
 import type { Challenge } from '@/lib/types';
-import { recommendChallenges } from '@/ai/flows/recommend-challenges';
 
 export default function FitnessChallengesPage() {
   const [showConfetti, setShowConfetti] = useState(false);
-  const { user, challenges, updateChallenge, addChallenge, motivationalTip, loading } = useData();
+  const { user, challenges, updateChallenge, addChallenge, getRecommendedChallenges, motivationalTip, loading } = useData();
   const [recommended, setRecommended] = useState<Challenge[]>([]);
   const [isLoadingRecs, setIsLoadingRecs] = useState(false);
   const { toast } = useToast();
@@ -25,23 +24,8 @@ export default function FitnessChallengesPage() {
     if (!user.onboarded) return;
     setIsLoadingRecs(true);
     try {
-        const { challenges: recs } = await recommendChallenges({
-            bmi: user.bmi,
-            fitnessLevel: user.fitnessLevel,
-            goals: user.goals,
-        });
-
-        // The AI might return more data than we need for the entity, so we map it.
-        const formattedRecs = recs.map(c => ({
-            id: `rec-${crypto.randomUUID()}`, // temp id
-            name: c.name,
-            description: c.description,
-            difficulty: c.difficulty,
-            totalDays: c.totalDays,
-            dailyTask: c.dailyTask, // Assuming the prompt provides the first task
-            progress: 0,
-        }));
-        setRecommended(formattedRecs);
+        const result = await getRecommendedChallenges();
+        setRecommended(result);
     } catch (error) {
         console.error("Failed to fetch recommended challenges:", error);
         toast({ title: "خطا", description: "امکان دریافت چالش‌های پیشنهادی وجود ندارد.", variant: "destructive" });
@@ -52,10 +36,10 @@ export default function FitnessChallengesPage() {
 
   useEffect(() => {
     // Fetch on initial load if no recommendations are present
-    if (user.onboarded && recommended.length === 0) {
+    if (user.onboarded && recommended.length === 0 && challenges.length === 0) {
       fetchRecommendations();
     }
-  }, [user.onboarded]);
+  }, [user.onboarded, challenges.length]);
 
   const handleTaskComplete = async (challengeId: string) => {
     const challenge = challenges.find(c => c.id === challengeId);
@@ -142,7 +126,7 @@ export default function FitnessChallengesPage() {
                 <p className='mr-2'>در حال یافتن چالش مناسب...</p>
               </div>
             )}
-            {!isLoadingRecs && recommended.length === 0 && (
+            {!isLoadingRecs && recommended.length === 0 && challenges.length === 0 && (
                 <Button onClick={fetchRecommendations} className='w-full glassmorphic'>
                     <Sparkles className="ml-2 h-4 w-4"/>
                     دریافت پیشنهاد چالش با هوش مصنوعی
