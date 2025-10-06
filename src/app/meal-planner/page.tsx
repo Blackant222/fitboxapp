@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
-import { generateRecipesFromIngredients, type GenerateRecipesOutput } from "@/ai/flows/generate-recipes-from-ingredients";
+import type { GenerateRecipesOutput } from "@/app/api/generate-recipes-from-ingredients/route";
 
 
 export default function MealPlannerPage() {
@@ -38,7 +38,13 @@ export default function MealPlannerPage() {
     setResult(null);
 
     try {
-      const recipesResult = await generateRecipesFromIngredients({ ingredients, dietaryPreferences: preferences });
+      const response = await fetch('/api/generate-recipes-from-ingredients', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ingredients, dietaryPreferences: preferences }),
+      });
+      if (!response.ok) throw new Error('Network response was not ok.');
+      const recipesResult: GenerateRecipesOutput = await response.json();
       setResult(recipesResult);
     } catch (error) {
       console.error(error);

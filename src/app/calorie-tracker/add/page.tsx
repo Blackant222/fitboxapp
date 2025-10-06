@@ -18,7 +18,8 @@ import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useData } from '@/hooks/use-data';
 import { useForm, SubmitHandler } from 'react-hook-form';
-import { estimateCaloriesFromPhoto, type CalorieEstimationFromPhotoOutput } from '@/ai/flows/calorie-estimation-from-photo';
+import type { CalorieEstimationFromPhotoOutput } from '@/app/api/calorie-estimation-from-photo/route';
+
 
 type ManualMealForm = {
   name: string;
@@ -55,8 +56,14 @@ export default function AddMealPage() {
     setResult(null);
 
     try {
-      const estimationResult = await estimateCaloriesFromPhoto({ photoDataUri });
-      setResult(estimationResult);
+        const response = await fetch('/api/calorie-estimation-from-photo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ photoDataUri }),
+        });
+        if (!response.ok) throw new Error('Network response was not ok.');
+        const estimationResult: CalorieEstimationFromPhotoOutput = await response.json();
+        setResult(estimationResult);
     } catch (error) {
       console.error(error);
       toast({

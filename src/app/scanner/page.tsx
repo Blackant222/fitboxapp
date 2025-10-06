@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { analyzeProductLabel, type AnalyzeProductLabelOutput } from "@/ai/flows/analyze-product-label";
+import type { AnalyzeProductLabelOutput } from "@/app/api/analyze-product-label/route";
 
 
 export default function LabelScannerPage() {
@@ -50,7 +50,13 @@ export default function LabelScannerPage() {
     setResult(null);
 
     try {
-      const analysisResult = await analyzeProductLabel({ photoDataUri: preview });
+      const response = await fetch('/api/analyze-product-label', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ photoDataUri: preview }),
+      });
+      if (!response.ok) throw new Error('Network response was not ok.');
+      const analysisResult = await response.json();
       setResult(analysisResult);
     } catch (error) {
       console.error(error);

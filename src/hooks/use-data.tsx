@@ -1,233 +1,252 @@
 // src/hooks/use-data.tsx
-"use client";
+'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
-import type { User, Meal, Recipe, MealPlan, Challenge, FastingLog, Workout, Team } from '@/lib/types';
-import { getInitialData, updateDb, type AppData, resetDb } from '@/lib/data';
-import { generateMotivationalTip } from '@/ai/flows/generate-motivational-tip';
-import { recommendChallenges } from '@/ai/flows/recommend-challenges';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import type { AppData } from '@/lib/data';
+import { getInitialData, updateDb, resetDb } from '@/lib/data';
+import type { User, Challenge, Meal, Recipe, MealPlan, Workout } from '@/lib/types';
+import { generateMotivationalTip } from '@/app/api/generate-motivational-tip/route';
+import { recommendCalorieGoal } from '@/app/api/recommend-calorie-goal/route';
 
-
-// Define the context value
 interface DataContextType extends AppData {
   loading: boolean;
-  updateUser: (newUserData: Partial<User>) => Promise<void>;
-  addMeal: (newMeal: Omit<Meal, 'id' | 'date'>) => Promise<void>;
-  removeMeal: (mealId: string) => Promise<void>;
-  updateChallenge: (challengeId: string, updates: Partial<Challenge>) => Promise<void>;
-  addChallenge: (newChallenge: Omit<Challenge, 'id'>) => Promise<void>;
-  completeOnboarding: (data: Partial<User>) => Promise<void>;
+  completeOnboarding: (userData: Omit<User, 'id' | 'onboarded' | 'teams'>) => Promise<void>;
+  addChallenge: (challenge: Omit<Challenge, 'id' | 'progress'>) => Promise<void>;
+  updateChallenge: (id: string, updates: Partial<Challenge>) => Promise<void>;
+  addMeal: (meal: Omit<Meal, 'id' | 'date'>) => Promise<void>;
+  removeMeal: (id: string) => Promise<void>;
   addRecipe: (recipe: Omit<Recipe, 'id'>) => Promise<void>;
-  removeRecipe: (recipeId: string) => Promise<void>;
+  removeRecipe: (id: string) => Promise<void>;
   addRecipeToPlan: (planId: string, recipeId: string) => Promise<void>;
-  setFastingState: (state: "idle" | "fasting" | "eating") => Promise<void>;
+  setFastingState: (state: 'idle' | 'fasting' | 'eating') => Promise<void>;
+  addWorkout: (workout: Omit<Workout, 'id' | 'date'>) => Promise<void>;
+  getMotivationalTip: () => Promise<string>;
   getRecommendedChallenges: () => Promise<Challenge[]>;
-  fetchData: () => Promise<void>;
 }
 
-// Create the context
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
-
-// Create the provider component
-export const DataProvider = ({ children }: { children: ReactNode }) => {
+export function DataProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<AppData>(getInitialData());
   const [loading, setLoading] = useState(true);
 
-  const fetchData = useCallback(async () => {
-    setLoading(true);
-    // In a real app, this would fetch from a persistent store (e.g., localStorage or an API)
-    // For now, we just use the in-memory store initialized from data.ts
-    const currentData = getInitialData();
-    
-    // Fetch motivational tip if user is onboarded
-    if (currentData.user.onboarded && currentData.user.name) {
+  useEffect(() => {
+    // Simulate loading data from an async source
+    const loadData = async () => {
       try {
-        const activeChallenge = currentData.challenges.find(c => c.progress < c.totalDays);
-        const { tip } = await generateMotivationalTip({
-            name: currentData.user.name,
-            goals: currentData.user.goals,
-            fitnessLevel: currentData.user.fitnessLevel,
-            progress: {
-                challenges: activeChallenge ? { name: activeChallenge.name, progress: activeChallenge.progress, totalDays: activeChallenge.totalDays } : undefined,
-                workouts: { count: currentData.workouts.length }
-            }
-        });
-        currentData.motivationalTip = tip;
-      } catch (error) {
-        console.error("Failed to generate motivational tip:", error);
-        // Use a default tip in case of an error
-        currentData.motivationalTip = "هر روز یک قدم به سوی هدف نزدیک‌تر شو!";
-      }
-    } else {
-        currentData.motivationalTip = "برای دریافت نکات شخصی‌سازی شده، پروفایل خود را کامل کنید.";
-    }
+        // In a real app, this might be an API call
+        const initialData = getInitialData();
+        setData(initialData);
 
-    setData(currentData);
-    setLoading(false);
+        if (initialData.user.onboarded) {
+          getMotivationalTip();
+        }
+
+      } catch (error) {
+        console.error("Failed to load data", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
   }, []);
 
+  // Whenever data changes, we update our "DB"
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
-  
+    updateDb(data);
+  }, [data]);
+
+  const getMotivationalTip = useCallback(async () => {
+    if(!data.user.name) return '';
+    try {
+      const response = await fetch('/api/generate-motivational-tip', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: data.user.name,
+          goals: data.user.goals,
+          fitnessLevel: data.user.fitnessLevel,
+        }),
+      });
+      if (!response.ok) throw new Error('Network response was not ok.');
+      const result = await response.json();
+      setData(prev => ({ ...prev, motivationalTip: result.tip }));
+      return result.tip;
+    } catch (error) {
+      console.error("Failed to get motivational tip", error);
+      setData(prev => ({ ...prev, motivationalTip: "You got this!" }));
+      return "You got this!";
+    }
+  }, [data.user]);
+
   const getRecommendedChallenges = async (): Promise<Challenge[]> => {
-     if (!data.user.onboarded) {
+    try {
+        const response = await fetch('/api/recommend-challenges', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                bmi: data.user.bmi,
+                fitnessLevel: data.user.fitnessLevel,
+                goals: data.user.goals,
+            }),
+        });
+        if (!response.ok) throw new Error('Network response was not ok.');
+        const result = await response.json();
+        return result.challenges;
+    } catch (error) {
+        console.error("Failed to fetch recommended challenges:", error);
         return [];
+    }
+  };
+
+  const completeOnboarding = async (userData: Omit<User, 'id' | 'onboarded' | 'teams'>) => {
+    
+     const bmi = userData.weight / ((userData.height / 100) ** 2);
+     let bmr;
+     if (userData.gender === 'male') {
+        bmr = 66 + (13.7 * userData.weight) + (5 * userData.height) - (6.8 * userData.age);
+     } else {
+        bmr = 655 + (9.6 * userData.weight) + (1.8 * userData.height) - (4.7 * userData.age);
      }
-     const { challenges: recs } = await recommendChallenges({
-        bmi: data.user.bmi,
-        fitnessLevel: data.user.fitnessLevel,
-        goals: data.user.goals,
-    });
-     // The AI might return more data than we need for the entity, so we map it.
-    return recs.map(c => ({
-        id: `rec-${crypto.randomUUID()}`, // temp id
-        name: c.name,
-        description: c.description,
-        difficulty: c.difficulty,
-        totalDays: c.totalDays,
-        dailyTask: c.dailyTask, // Assuming the prompt provides the first task
-        progress: 0,
+
+     const response = await fetch('/api/recommend-calorie-goal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+             bmi,
+             bmr,
+             goals: userData.goals,
+             activityLevel: 'moderate', // Assuming moderate for now
+        }),
+     });
+     const { goal: calorieGoal } = await response.json();
+    
+    setData(prev => ({
+        ...prev,
+        user: {
+            ...prev.user,
+            ...userData,
+            bmi,
+            bmr,
+            calorieGoal,
+            onboarded: true,
+            // Mock team data
+            teams: [
+                { id: 'friends-workout', name: 'گروه دوستان', progress: 75 },
+                { id: 'family-steps', name: 'چالش قدم خانوادگی', progress: 50 },
+            ]
+        }
     }));
   };
 
-  const completeOnboarding = async (onboardingData: Partial<User>) => {
-    const updatedUser = { ...data.user, ...onboardingData, onboarded: true };
-    const newData = { ...data, user: updatedUser };
-    updateDb(newData);
-    setData(newData);
-    // Re-fetch data to get a new motivational tip with the user's name
-    await fetchData();
-  };
-  
-  const updateUser = async (newUserData: Partial<User>) => {
-    const updatedUser = { ...data.user, ...newUserData };
-    const newData = { ...data, user: updatedUser };
-    updateDb(newData);
-    setData(newData);
+  const addChallenge = async (challenge: Omit<Challenge, 'id' | 'progress'>) => {
+    const newChallenge: Challenge = {
+        ...challenge,
+        id: `challenge-${Date.now()}`,
+        progress: 0,
+    };
+    setData(prev => ({...prev, challenges: [...prev.challenges, newChallenge]}));
   };
 
-  const addMeal = async (newMealData: Omit<Meal, 'id' | 'date'>) => {
+  const updateChallenge = async (id: string, updates: Partial<Challenge>) => {
+    setData(prev => ({
+        ...prev,
+        challenges: prev.challenges.map(c => c.id === id ? { ...c, ...updates} : c)
+    }));
+  };
+  
+  const addMeal = async (meal: Omit<Meal, 'id'|'date'>) => {
     const newMeal: Meal = {
-        ...newMealData,
-        id: crypto.randomUUID(),
+        ...meal,
+        id: `meal-${Date.now()}`,
         date: new Date().toISOString(),
-    }
-    const newMeals = [...data.meals, newMeal];
-    const newData = { ...data, meals: newMeals };
-    updateDb(newData);
-    setData(newData);
+    };
+    setData(prev => ({...prev, meals: [...prev.meals, newMeal]}));
   };
 
-  const removeMeal = async (mealId: string) => {
-    const newMeals = data.meals.filter(m => m.id !== mealId);
-    const newData = { ...data, meals: newMeals };
-    updateDb(newData);
-    setData(newData);
+  const removeMeal = async (id: string) => {
+    setData(prev => ({...prev, meals: prev.meals.filter(m => m.id !== id)}));
   };
 
-  const updateChallenge = async (challengeId: string, updates: Partial<Challenge>) => {
-    const newChallenges = data.challenges.map(c =>
-        c.id === challengeId ? { ...c, ...updates } : c
-    );
-    const newData = { ...data, challenges: newChallenges };
-    updateDb(newData);
-    setData(newData);
+  const addRecipe = async (recipe: Omit<Recipe, 'id'>) => {
+    const newRecipe: Recipe = {
+        ...recipe,
+        id: `recipe-${Date.now()}`,
+    };
+    setData(prev => ({...prev, recipes: [...prev.recipes, newRecipe]}));
   };
 
-  const addChallenge = async (newChallengeData: Omit<Challenge, 'id'>) => {
-    const newChallenge = { ...newChallengeData, id: crypto.randomUUID() };
-    const newChallenges = [...data.challenges, newChallenge];
-    const newData = { ...data, challenges: newChallenges };
-    updateDb(newData);
-    setData(newData);
+  const removeRecipe = async (id: string) => {
+    setData(prev => ({...prev, recipes: prev.recipes.filter(r => r.id !== id)}));
   };
   
-  const addRecipe = async (recipeData: Omit<Recipe, 'id'>) => {
-    const newRecipe: Recipe = { ...recipeData, id: crypto.randomUUID() };
-    const newRecipes = [...data.recipes, newRecipe];
-    const newData = { ...data, recipes: newRecipes };
-    updateDb(newData);
-    setData(newData);
-  };
-  
-  const removeRecipe = async (recipeId: string) => {
-    const newRecipes = data.recipes.filter(r => r.id !== recipeId);
-    const newData = { ...data, recipes: newRecipes };
-    updateDb(newData);
-    setData(newData);
-  };
-
   const addRecipeToPlan = async (planId: string, recipeId: string) => {
-    const newMealPlans = data.mealPlans.map(plan => 
-        plan.id === planId ? { ...plan, recipeIds: [...plan.recipeIds, recipeId] } : plan
-    );
-    const newData = { ...data, mealPlans: newMealPlans };
-    updateDb(newData);
-    setData(newData);
-  };
-
-  const setFastingState = async (state: "idle" | "fasting" | "eating") => {
-      let newFastingStartTime = data.fastingStartTime;
-      const newLogs = [...data.fastingLogs];
-
-      if (state === 'fasting') {
-          newFastingStartTime = Date.now();
-      } else if (state === 'eating') {
-          if (data.fastingStartTime) {
-              const durationMs = Date.now() - data.fastingStartTime;
-              const totalSeconds = Math.floor(durationMs / 1000);
-              const hours = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
-              const minutes = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
-              const seconds = (totalSeconds % 60).toString().padStart(2, '0');
-              
-              const newLog: FastingLog = {
-                  id: crypto.randomUUID(),
-                  date: new Date().toISOString(),
-                  duration: `${'${hours}'}:${'${minutes}'}:${'${seconds}'}`,
-                  schedule: '16:8' // This should be dynamic
-              };
-              newLogs.push(newLog);
-          }
-      } else { // idle
-          newFastingStartTime = null;
-      }
-      const newData: AppData = {
-        ...data, 
-        fastingState: state, 
-        fastingStartTime: newFastingStartTime,
-        fastingLogs: newLogs
-      };
-      updateDb(newData);
-      setData(newData);
+      setData(prev => ({
+          ...prev,
+          mealPlans: prev.mealPlans.map(plan => {
+              if (plan.id === planId && !plan.recipeIds.includes(recipeId)) {
+                  return { ...plan, recipeIds: [...plan.recipeIds, recipeId] };
+              }
+              return plan;
+          })
+      }));
   }
 
-  const value: DataContextType = {
+  const setFastingState = async (state: 'idle' | 'fasting' | 'eating') => {
+      if (state === 'fasting') {
+          const startTime = Date.now();
+          setData(prev => ({ ...prev, fastingState: 'fasting', fastingStartTime: startTime }));
+      } else if (state === 'eating') {
+          const endTime = Date.now();
+          if (data.fastingStartTime) {
+              const durationMs = endTime - data.fastingStartTime;
+              const durationStr = new Date(durationMs).toISOString().substr(11, 8);
+              const newLog = {
+                  id: `fast-${Date.now()}`,
+                  date: new Date().toISOString(),
+                  duration: durationStr,
+                  schedule: '16:8' // Mock schedule
+              };
+              setData(prev => ({ ...prev, fastingState: 'eating', fastingStartTime: null, fastingLogs: [...prev.fastingLogs, newLog] }));
+          }
+      } else { // idle
+          setData(prev => ({...prev, fastingState: 'idle', fastingStartTime: null}));
+      }
+  }
+
+  const addWorkout = async (workout: Omit<Workout, 'id' | 'date'>) => {
+      const newWorkout: Workout = {
+          ...workout,
+          id: `workout-${Date.now()}`,
+          date: new Date().toISOString(),
+      };
+      setData(prev => ({...prev, workouts: [...prev.workouts, newWorkout]}));
+  }
+
+  const value = {
     ...data,
     loading,
-    updateUser,
+    completeOnboarding,
+    addChallenge,
+    updateChallenge,
     addMeal,
     removeMeal,
-    updateChallenge,
-    addChallenge,
-    completeOnboarding,
     addRecipe,
     removeRecipe,
     addRecipeToPlan,
     setFastingState,
+    addWorkout,
+    getMotivationalTip,
     getRecommendedChallenges,
-    fetchData,
   };
-  
-  return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
-};
 
-// Create a custom hook for easy access to the context
-export const useData = (): DataContextType => {
+  return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
+}
+
+export function useData() {
   const context = useContext(DataContext);
   if (context === undefined) {
     throw new Error('useData must be used within a DataProvider');
   }
   return context;
-};
+}

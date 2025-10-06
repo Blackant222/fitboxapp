@@ -6,11 +6,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { suggestRecipes, RecipeSuggestionOutput } from "@/ai/flows/recipe-suggestion-based-on-ingredients";
 import { Input } from "@/components/ui/input";
-import Link from "next/link";
 import { useData } from "@/hooks/use-data";
 import type { Recipe } from "@/lib/types";
+import type { GenerateRecipesOutput } from "@/app/api/generate-recipes-from-ingredients/route";
 
 export default function AddIngredientsPage() {
   const [ingredients, setIngredients] = useState("");
@@ -34,8 +33,14 @@ export default function AddIngredientsPage() {
     setSuggestedRecipes(null);
 
     try {
-      const { recipes } = await suggestRecipes({ ingredients, dietaryPreferences: preferences });
-      setSuggestedRecipes(recipes);
+        const response = await fetch('/api/generate-recipes-from-ingredients', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ingredients, dietaryPreferences: preferences }),
+        });
+        if (!response.ok) throw new Error('Network response was not ok.');
+        const { recipes }: GenerateRecipesOutput = await response.json();
+        setSuggestedRecipes(recipes);
     } catch (error) {
       console.error(error);
       toast({

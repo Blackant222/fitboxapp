@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { Camera, Loader2, PlusCircle, Send } from "lucide-react";
 import {
   Card,
@@ -14,24 +14,18 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { estimateCaloriesFromPhoto, CalorieEstimationFromPhotoOutput } from "@/ai/flows/calorie-estimation-from-photo";
+import type { CalorieEstimationFromPhotoOutput } from "@/app/api/calorie-estimation-from-photo/route";
 import Image from "next/image";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function CalorieTrackerPage() {
-  const [photo, setPhoto] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [result, setResult] = useState<CalorieEstimationFromPhotoOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
-  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setPhoto(file);
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreview(reader.result as string);
@@ -55,7 +49,13 @@ export default function CalorieTrackerPage() {
     setResult(null);
 
     try {
-      const estimationResult = await estimateCaloriesFromPhoto({ photoDataUri: preview });
+      const response = await fetch('/api/calorie-estimation-from-photo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ photoDataUri: preview }),
+      });
+      if (!response.ok) throw new Error('Network response was not ok.');
+      const estimationResult = await response.json();
       setResult(estimationResult);
     } catch (error) {
       console.error(error);

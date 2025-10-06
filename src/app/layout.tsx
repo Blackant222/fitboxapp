@@ -9,8 +9,6 @@ import {SiteHeader} from '@/components/site-header';
 import {BottomNav} from '@/components/bottom-nav';
 import {DataProvider} from '@/hooks/use-data';
 import {usePathname} from 'next/navigation';
-import {AuthHeader} from '@/components/auth-header';
-
 
 export default function RootLayout({
   children,
@@ -20,8 +18,14 @@ export default function RootLayout({
   const pathname = usePathname();
   const noNavRoutes = [
     '/onboarding',
+    '/invite/[teamId]'
   ];
-  const isNoNavRoute = noNavRoutes.includes(pathname);
+  const isNoNavRoute = noNavRoutes.some(path => {
+    if (path.includes('[teamId]')) {
+      return new RegExp(`^${path.replace('[teamId]', '[^/]+')}$`).test(pathname);
+    }
+    return pathname === path;
+  });
 
 
   return (
@@ -52,11 +56,11 @@ export default function RootLayout({
           <DataProvider>
             <div className="relative flex min-h-screen flex-col">
               <div className="max-w-md mx-auto flex flex-col min-h-screen w-full">
-                {isNoNavRoute ? <AuthHeader /> : <SiteHeader />}
+                {!isNoNavRoute && <SiteHeader />}
                 <main
                   className={cn(
                     'flex-1 overflow-y-auto w-full px-4',
-                    isNoNavRoute ? 'pt-20' : 'pb-20 pt-20'
+                    isNoNavRoute ? 'pt-8' : 'pb-20 pt-20'
                   )}
                 >
                   {children}

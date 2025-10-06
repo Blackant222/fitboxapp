@@ -17,7 +17,6 @@ import { Switch } from '@/components/ui/switch';
 import { useData } from '@/hooks/use-data';
 import { useToast } from '@/hooks/use-toast';
 import type { User as UserType } from '@/lib/types';
-import { recommendCalorieGoal } from '@/ai/flows/recommend-calorie-goal';
 
 
 type FormValues = Omit<UserType, 'id' | 'onboarded' | 'teams' | 'bmi' | 'bmr' | 'calorieGoal'>;
@@ -63,23 +62,7 @@ export default function OnboardingPage() {
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
     setIsSubmitting(true);
     try {
-      const bmi = data.weight / ((data.height / 100) ** 2);
-      let bmr;
-      if (data.gender === 'male') {
-        bmr = 66 + (13.7 * data.weight) + (5 * data.height) - (6.8 * data.age);
-      } else {
-        bmr = 655 + (9.6 * data.weight) + (1.8 * data.height) - (4.7 * data.age);
-      }
-
-      const { goal: calorieGoal } = await recommendCalorieGoal({
-            bmi,
-            bmr,
-            goals: data.goals,
-            activityLevel: 'moderate', // Assuming moderate for now
-      });
-      
-      await completeOnboarding({ ...data, bmi, bmr, calorieGoal });
-
+      await completeOnboarding(data);
       toast({
         title: "خوش آمدید!",
         description: "پروفایل شما با موفقیت ساخته شد."

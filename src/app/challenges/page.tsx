@@ -12,10 +12,11 @@ import Image from 'next/image';
 import { useData } from '@/hooks/use-data';
 import { useToast } from '@/hooks/use-toast';
 import type { Challenge } from '@/lib/types';
+import type { RecommendChallengesOutput } from '@/app/api/recommend-challenges/route';
 
 export default function FitnessChallengesPage() {
   const [showConfetti, setShowConfetti] = useState(false);
-  const { user, challenges, updateChallenge, addChallenge, getRecommendedChallenges, motivationalTip, loading } = useData();
+  const { user, challenges, updateChallenge, addChallenge, motivationalTip, loading } = useData();
   const [recommended, setRecommended] = useState<Challenge[]>([]);
   const [isLoadingRecs, setIsLoadingRecs] = useState(false);
   const { toast } = useToast();
@@ -24,8 +25,18 @@ export default function FitnessChallengesPage() {
     if (!user.onboarded) return;
     setIsLoadingRecs(true);
     try {
-        const result = await getRecommendedChallenges();
-        setRecommended(result);
+        const response = await fetch('/api/recommend-challenges', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                bmi: user.bmi,
+                fitnessLevel: user.fitnessLevel,
+                goals: user.goals,
+            }),
+        });
+        if (!response.ok) throw new Error('Network response was not ok.');
+        const result: RecommendChallengesOutput = await response.json();
+        setRecommended(result.challenges);
     } catch (error) {
         console.error("Failed to fetch recommended challenges:", error);
         toast({ title: "خطا", description: "امکان دریافت چالش‌های پیشنهادی وجود ندارد.", variant: "destructive" });
